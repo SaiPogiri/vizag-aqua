@@ -1,5 +1,5 @@
 import React, { useMemo, useRef, useState } from 'react';
-import { ArrowRight, Building2, Minus, Plus, Store, Truck, User } from 'lucide-react';
+import { ArrowRight, Building2, Minus, Plus, Repeat, ShieldCheck, Store, Truck, User } from 'lucide-react';
 import { t } from '../../i18n/translations';
 import { calculateV2Quote, formatInr, PRICING_SLOTS } from '../../lib/pricing';
 import type {
@@ -13,8 +13,17 @@ import type {
   WaterSupplier,
   WaterType,
 } from '../../types/v2';
+import type {
+  CustomerSubscription,
+  DeliveryProofRecord,
+  SubscriptionPlan,
+} from '../../types/marketplace';
+import { getSupplierQualityProfile } from '../../services/marketplaceStore';
 import { bookingStatusStyle, ProvenanceTag } from '../common/ProvenanceTag';
+import { QualityBadge } from '../common/QualityBadge';
 import { B2BBulkQuotePanel, PartnerSellWithUsPanel } from './B2BMarketplace';
+import { DeliveryProofModal } from './DeliveryProofModal';
+import { SubscriptionsMarketplace } from '../subscriptions/SubscriptionsMarketplace';
 
 interface BookingModuleProps {
   lang: Language;
@@ -41,6 +50,14 @@ interface BookingModuleProps {
     waterTypes: WaterType[];
     operatingHours: string;
   }) => Promise<void>;
+  plans?: SubscriptionPlan[];
+  subscriptions?: CustomerSubscription[];
+  deliveryProofs?: Record<string, DeliveryProofRecord>;
+  onPublishPlan?: (plan: SubscriptionPlan) => void;
+  onCreateSubscription?: (sub: CustomerSubscription) => void;
+  onUpdateSubscription?: (subId: string, updater: (prev: CustomerSubscription) => CustomerSubscription) => void;
+  onDeleteSubscription?: (subId: string) => void;
+  onVerifyDeliveryProof?: (proof: DeliveryProofRecord) => Promise<void>;
 }
 
 export const BookingModule: React.FC<BookingModuleProps> = ({
@@ -55,8 +72,17 @@ export const BookingModule: React.FC<BookingModuleProps> = ({
   onCreateBooking,
   onCancelBooking,
   onRegisterSupplier,
+  plans = [],
+  subscriptions = [],
+  deliveryProofs = {},
+  onPublishPlan,
+  onCreateSubscription,
+  onUpdateSubscription,
+  onDeleteSubscription,
+  onVerifyDeliveryProof,
 }) => {
-  const [hubMode, setHubMode] = useState<'customer' | 'b2b' | 'partner'>('customer');
+  const [hubMode, setHubMode] = useState<'customer' | 'subscriptions' | 'b2b' | 'partner'>('customer');
+  const [proofBookingId, setProofBookingId] = useState<string | null>(null);
   const activeProducts = products.filter((p) => p.active);
   const [selectedProductId, setSelectedProductId] = useState(activeProducts[0]?.id ?? 'PRD-CAN20');
   const [localityId, setLocalityId] = useState(activeLocalityId);
@@ -212,33 +238,40 @@ export const BookingModule: React.FC<BookingModuleProps> = ({
         </div>
       </div>
 
-      {/* 3-Mode Marketplace Switch */}
+      {/* 4-Mode Marketplace Switch */}
       <div
         role="tablist"
         aria-label="Booking marketplace mode"
-        className="va-glass grid grid-cols-1 gap-1.5 rounded-2xl p-1.5 sm:grid-cols-3"
+        className="va-glass grid grid-cols-2 gap-1.5 rounded-2xl p-1.5 lg:grid-cols-4"
       >
         {(
           [
             {
               id: 'customer',
-              labelEn: 'Hub Pickup / Tankers',
-              labelTe: 'హబ్ పికప్ / ట్యాంకర్లు',
-              subEn: '₹15 Self-Pickup · Tankers',
+              labelEn: 'Hub / Tankers',
+              labelTe: 'హబ్ / ట్యాంకర్లు',
+              subEn: '₹15 Pickup · Tankers',
               icon: User,
             },
             {
+              id: 'subscriptions',
+              labelEn: 'Subscriptions',
+              labelTe: 'సబ్‌స్క్రిప్షన్లు',
+              subEn: 'Home & B2B Plans',
+              icon: Repeat,
+            },
+            {
               id: 'b2b',
-              labelEn: 'Companies & Communities',
-              labelTe: 'కంపెనీలు & కమ్యూనిటీలు',
-              subEn: 'B2B & Gated Bulk Delivery',
+              labelEn: 'B2B Bulk Quote',
+              labelTe: 'బల్క్ కొటేషన్',
+              subEn: 'Offices & Gated',
               icon: Building2,
             },
             {
               id: 'partner',
-              labelEn: 'Deliver / Sell With Us',
-              labelTe: 'డెలివరీ / సప్లయర్ పార్ట్‌నర్',
-              subEn: 'Suppliers & Delivery Partners',
+              labelEn: 'Deliver / Sell',
+              labelTe: 'డెలివరీ / విక్రయం',
+              subEn: 'Supplier Onboarding',
               icon: Store,
             },
           ] as const
@@ -269,6 +302,21 @@ export const BookingModule: React.FC<BookingModuleProps> = ({
           );
         })}
       </div>
+
+      {hubMode === 'subscriptions' && onPublishPlan && onCreateSubscription && onUpdateSubscription && onDeleteSubscription && (
+        <SubscriptionsMarketplace
+          lang={lang}
+          localities={localities}
+          suppliers={suppliers}
+          activeLocalityId={activeLocalityId}
+          plans={plans}
+          subscriptions={subscriptions}
+          onPublishPlan={onPublishPlan}
+          onCreateSubscription={onCreateSubscription}
+          onUpdateSubscription={onUpdateSubscription}
+          onDeleteSubscription={onDeleteSubscription}
+        />
+      )}
 
       {hubMode === 'b2b' && (
         <B2BBulkQuotePanel
@@ -386,6 +434,21 @@ export const BookingModule: React.FC<BookingModuleProps> = ({
               </select>
             </label>
           </div>
+
+          {supplier && (() => {
+            const q = getSupplierQualityProfile(supplier.id, supplier.waterTypes);
+            return (
+              <div className="rounded-2xl border border-white/10 bg-black/[0.03] px-3.5 py-2.5 dark:bg-white/[0.03]">
+                <QualityBadge
+                  sourceType={q.sourceType}
+                  tdsPpm={q.lastTestedTdsPpm}
+                  verificationStatus={q.verificationStatus}
+                  lastTestedDate={q.lastTestedDate}
+                  te={lang === 'te'}
+                />
+              </div>
+            );
+          })()}
 
           {effectiveMode === 'delivery' && (
             <label className="block space-y-1.5">
@@ -571,15 +634,29 @@ export const BookingModule: React.FC<BookingModuleProps> = ({
                         </p>
                       )}
                     </div>
-                    <div className="flex items-center gap-3">
+                    <div className="flex flex-wrap items-center gap-2">
+                      {deliveryProofs[b.id]?.verified && (
+                        <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/12 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-[#10B981]">
+                          <ShieldCheck className="h-3 w-3" /> OTP Verified
+                        </span>
+                      )}
                       <span className={`text-xs font-bold capitalize ${bookingStatusStyle(b.status)}`}>
                         {b.status.replace(/_/g, ' ')}
                       </span>
+                      {onVerifyDeliveryProof && ['pending', 'accepted', 'preparing', 'out_for_delivery'].includes(b.status) && (
+                        <button
+                          type="button"
+                          onClick={() => setProofBookingId(b.id)}
+                          className="min-h-[34px] rounded-full border border-cyan-500/35 bg-cyan-500/12 px-3 text-xs font-bold text-[#087CA7] dark:border-[#00F0FF]/35 dark:text-[#00F0FF] cursor-pointer"
+                        >
+                          Verify Delivery (OTP)
+                        </button>
+                      )}
                       {b.status === 'pending' && (
                         <button
                           type="button"
                           onClick={() => void onCancelBooking(b.id)}
-                          className="min-h-[34px] rounded-xl border border-red-300/80 px-2.5 text-xs font-semibold text-red-700 hover:bg-red-50 dark:border-red-800 dark:text-red-300 cursor-pointer"
+                          className="min-h-[34px] rounded-full border border-rose-300/80 px-2.5 text-xs font-semibold text-rose-700 hover:bg-rose-50 dark:border-rose-800 dark:text-rose-300 cursor-pointer"
                         >
                           {t(lang, 'cancelBooking')}
                         </button>
@@ -593,6 +670,16 @@ export const BookingModule: React.FC<BookingModuleProps> = ({
         )}
       </section>
       </>
+      )}
+
+      {proofBookingId && onVerifyDeliveryProof && (
+        <DeliveryProofModal
+          bookingId={proofBookingId}
+          address={bookings.find((b) => b.id === proofBookingId)?.address ?? 'Vizag Delivery Gate'}
+          existing={deliveryProofs[proofBookingId]}
+          onConfirm={onVerifyDeliveryProof}
+          onClose={() => setProofBookingId(null)}
+        />
       )}
     </div>
   );

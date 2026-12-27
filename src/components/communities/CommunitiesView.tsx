@@ -25,6 +25,8 @@ import type {
   UserProfile,
 } from '../../types/v2';
 import { ProvenanceTag } from '../common/ProvenanceTag';
+import { SocietyWatchmanPanel } from './SocietyWatchmanPanel';
+import type { SumpLevelState, TankerLedgerEntry } from '../../types/marketplace';
 
 interface CommunitiesViewProps {
   lang: Language;
@@ -41,6 +43,12 @@ interface CommunitiesViewProps {
   onVotePoll: (postId: string, optionId: string) => Promise<void>;
   onFlagPost: (postId: string) => Promise<void>;
   onModeratePost: (postId: string, status: 'visible' | 'hidden' | 'resolved') => Promise<void>;
+  sump?: SumpLevelState;
+  tankerLedger?: TankerLedgerEntry[];
+  onChangeSump?: (next: SumpLevelState) => void;
+  onAddLedgerEntry?: (entry: TankerLedgerEntry) => void;
+  onToggleLedgerBilled?: (id: string) => void;
+  onBookTanker?: () => void;
 }
 
 export const CommunitiesView: React.FC<CommunitiesViewProps> = ({
@@ -58,6 +66,12 @@ export const CommunitiesView: React.FC<CommunitiesViewProps> = ({
   onVotePoll,
   onFlagPost,
   onModeratePost,
+  sump,
+  tankerLedger,
+  onChangeSump,
+  onAddLedgerEntry,
+  onToggleLedgerBilled,
+  onBookTanker,
 }) => {
   const [typeFilter, setTypeFilter] = useState<'all' | CommunityType>('all');
   const [selectedCommunityId, setSelectedCommunityId] = useState<string>(communities[0]?.id ?? '');
@@ -773,6 +787,18 @@ export const CommunitiesView: React.FC<CommunitiesViewProps> = ({
           )}
         </section>
       </div>
+
+      {sump && tankerLedger && onChangeSump && onAddLedgerEntry && onToggleLedgerBilled && onBookTanker && (
+        <SocietyWatchmanPanel
+          lang={lang}
+          sump={sump}
+          ledger={tankerLedger}
+          onChangeSump={onChangeSump}
+          onAddLedgerEntry={onAddLedgerEntry}
+          onToggleBilled={onToggleLedgerBilled}
+          onBookTanker={onBookTanker}
+        />
+      )}
     </div>
   );
 };

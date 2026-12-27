@@ -33,7 +33,9 @@ import {
   GlassSearchBar,
 } from '../ui/GlassPrimitives';
 import { WeatherCompactCard } from '../weather/WeatherCompactCard';
+import { WardPulseAndCivicCard } from '../common/WardPulseAndCivicCard';
 import type { WeatherLoadResult } from '../../types/weather';
+import type { WardPulseReport, WardPulseStatus } from '../../types/marketplace';
 
 interface HomeDashboardProps {
   lang: Language;
@@ -52,6 +54,8 @@ interface HomeDashboardProps {
   weatherLoading: boolean;
   onRefreshWeather: () => void;
   onNavigate: (section: AppSection) => void;
+  wardReports?: WardPulseReport[];
+  onSubmitWardReport?: (localityKey: string, localityName: string, status: WardPulseStatus) => void;
 }
 
 function statusMeta(status: Locality['waterStatus']) {
@@ -96,6 +100,8 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
   weatherLoading,
   onRefreshWeather,
   onNavigate,
+  wardReports = [],
+  onSubmitWardReport,
 }) => {
   const te = lang === 'te';
   const [query, setQuery] = useState('');
@@ -132,6 +138,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
       { label: 'Water Knowledge Quiz & Myths', keys: 'quiz myth tds ph learn safety', section: 'awareness', sub: 'Learn' },
       { label: 'Aqua Weather & Rain Intelligence', keys: 'weather rain forecast cyclone uv humidity temp imd', section: 'weather', sub: 'Live Forecast' },
       { label: 'Vizag Water Map & List', keys: 'map hub location osm', section: 'map', sub: 'Explore' },
+      { label: 'Subscriptions Marketplace (Cans / Cases / Tankers)', keys: 'subscription recurring plan monthly gst case', section: 'book', sub: 'Recurring' },
       { label: 'Supplier Directory', keys: 'supplier vendor directory review', section: 'suppliers', sub: 'Services' },
     ];
     routes.forEach((r) => {
@@ -605,6 +612,15 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
           ))}
         </BentoGrid>
       </section>
+
+      {/* 7b. Hyperlocal Ward Status & GVMC Civic Fallback */}
+      {onSubmitWardReport && (
+        <WardPulseAndCivicCard
+          lang={lang}
+          wardReports={wardReports}
+          onSubmitReport={onSubmitWardReport}
+        />
+      )}
 
       {/* 8. Active Bookings & Quick Explore */}
       <BentoGrid>

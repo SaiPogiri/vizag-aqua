@@ -41,6 +41,16 @@ import {
   resetDemoData,
 } from './services/idbStore';
 import { loadPreferences, savePreferences } from './services/preferences';
+import { loadMarketplaceState, saveMarketplaceState } from './services/marketplaceStore';
+import type {
+  CustomerSubscription,
+  DeliveryProofRecord,
+  MarketplaceState,
+  SubscriptionPlan,
+  SumpLevelState,
+  TankerLedgerEntry,
+  WardPulseStatus,
+} from './types/marketplace';
 import type {
   AwarenessDataset,
   AwarenessProgressRecord,
@@ -98,6 +108,11 @@ export function App() {
   const [weatherResult, setWeatherResult] = useState<WeatherLoadResult | null>(null);
   const [weatherLoading, setWeatherLoading] = useState(false);
   const [monthlyHistory, setMonthlyHistory] = useState<MonthlyRainfallPoint[] | null>(null);
+  const [marketplace, setMarketplace] = useState<MarketplaceState>(() => loadMarketplaceState());
+
+  useEffect(() => {
+    saveMarketplaceState(marketplace);
+  }, [marketplace]);
   const [loadingHistory, setLoadingHistory] = useState(false);
   const [systemDark, setSystemDark] = useState(() =>
     typeof window !== 'undefined' && window.matchMedia
@@ -858,6 +873,24 @@ export function App() {
           weatherLoading={weatherLoading}
           onRefreshWeather={() => void fetchWeather(weatherLocation, true)}
           onNavigate={setActiveSection}
+          wardReports={marketplace.wardReports}
+          onSubmitWardReport={(localityKey, localityName, status: WardPulseStatus) => {
+            setMarketplace((prev) => ({
+              ...prev,
+              wardReports: [
+                {
+                  id: `WP-${Date.now()}`,
+                  localityKey,
+                  localityName,
+                  status,
+                  reporterLabel: 'You (Local)',
+                  createdAt: new Date().toISOString(),
+                },
+                ...prev.wardReports,
+              ].slice(0, 24),
+            }));
+            showToast(`Logged ${status.replace('_', ' ')} for ${localityName}.`);
+          }}
         />
       )}
 
@@ -891,6 +924,42 @@ export function App() {
           onCreateBooking={handleCreateBooking}
           onCancelBooking={(id) => handleUpdateBookingStatus(id, 'cancelled', 'Cancelled locally by resident.')}
           onRegisterSupplier={handleRegisterSupplier}
+          plans={marketplace.plans}
+          subscriptions={marketplace.subscriptions}
+          deliveryProofs={marketplace.deliveryProofs}
+          onPublishPlan={(plan: SubscriptionPlan) => {
+            setMarketplace((prev) => ({ ...prev, plans: [plan, ...prev.plans] }));
+            showToast(`Published subscription plan: ${plan.title}`);
+          }}
+          onCreateSubscription={(sub: CustomerSubscription) => {
+            setMarketplace((prev) => ({ ...prev, subscriptions: [sub, ...prev.subscriptions] }));
+            showToast(`Subscription ${sub.id} activated locally.`);
+          }}
+          onUpdateSubscription={(subId, updater) => {
+            setMarketplace((prev) => ({
+              ...prev,
+              subscriptions: prev.subscriptions.map((s) => (s.id === subId ? updater(s) : s)),
+            }));
+          }}
+          onDeleteSubscription={(subId) => {
+            setMarketplace((prev) => ({
+              ...prev,
+              subscriptions: prev.subscriptions.filter((s) => s.id !== subId),
+            }));
+            showToast(`Subscription ${subId} cancelled.`);
+          }}
+          onVerifyDeliveryProof={async (proof: DeliveryProofRecord) => {
+            setMarketplace((prev) => ({
+              ...prev,
+              deliveryProofs: { ...prev.deliveryProofs, [proof.bookingId]: proof },
+            }));
+            await handleUpdateBookingStatus(
+              proof.bookingId,
+              'completed',
+              `Verified with Gate OTP ${proof.otpCode}${proof.photoName ? ' + photo' : ''}.`,
+            );
+            showToast(`${proof.bookingId} marked Delivered with OTP proof.`);
+          }}
         />
       )}
 
@@ -922,6 +991,22 @@ export function App() {
           onVotePoll={handleVotePoll}
           onFlagPost={handleFlagPost}
           onModeratePost={handleModeratePost}
+          sump={marketplace.sump}
+          tankerLedger={marketplace.tankerLedger}
+          onChangeSump={(next: SumpLevelState) => setMarketplace((prev) => ({ ...prev, sump: next }))}
+          onAddLedgerEntry={(entry: TankerLedgerEntry) => {
+            setMarketplace((prev) => ({ ...prev, tankerLedger: [entry, ...prev.tankerLedger] }));
+            showToast(`Logged ${entry.capacityLiters.toLocaleString()}L tanker trip.`);
+          }}
+          onToggleLedgerBilled={(id) => {
+            setMarketplace((prev) => ({
+              ...prev,
+              tankerLedger: prev.tankerLedger.map((e) =>
+                e.id === id ? { ...e, billed: !e.billed } : e,
+              ),
+            }));
+          }}
+          onBookTanker={() => setActiveSection('book')}
         />
       )}
 

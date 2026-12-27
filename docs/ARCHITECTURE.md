@@ -18,6 +18,7 @@ src/
 ├── types/
 │   ├── v2.ts                            # Core 16-entity schemas & enums
 │   ├── awareness.ts                     # Aqua Awareness module schemas
+│   ├── marketplace.ts                   # Subscriptions, Quality/TDS, Delivery Proof, Sump/Ledger, Ward Pulse
 │   └── weather.ts                       # Provider-independent weather & advisory types
 ├── i18n/translations.ts                 # English & Telugu (en / te) dictionary (5-area IA)
 ├── lib/pricing.ts                       # Haversine distance, ₹15 hub pickup & tanker pricing engine
@@ -25,6 +26,7 @@ src/
 │   ├── preferences.ts                   # localStorage prefs (Light/Dark/System, EN/TE, Large Text)
 │   ├── idbStore.ts                      # IndexedDB v2 store, v1 migration, export/import
 │   ├── awarenessStore.ts                # IndexedDB vizag_aqua_awareness_v1 loader & progress store
+│   ├── marketplaceStore.ts              # localStorage aquav_marketplace_state_v1 (plans, subs, OTP, sump, ledger, ward pulse)
 │   ├── weatherProviders.ts              # Open-Meteo adapter (forecast, ERA5 archive, geocoding)
 │   ├── weatherService.ts                # Caching, offline/stale states, GPS helper, IMD links, tips
 │   └── aquaBuddyEngine.ts               # Offline open-source EN/TE chatbot trained on Vizag data
@@ -39,15 +41,19 @@ src/
 │   ├── PWAInstallButton.tsx             # Direct ./vizag-aqua.apk HEAD check + download
 │   ├── common/
 │   │   ├── ProvenanceTag.tsx            # Sample / User / Verified labels
+│   │   ├── QualityBadge.tsx             # Source type, last-tested TDS ppm & verification badge
+│   │   ├── WardPulseAndCivicCard.tsx    # Crowd-sourced ward status bar + GVMC Dial-a-Tanker (1800 425 0009)
 │   │   ├── TermsModal.tsx               # EN/TE Terms, dynamic pricing, fulfillment & copyright modal
-│   │   └── AnimatedSplash.tsx           # Floating logo + concentric water ripple launch intro
+│   │   └── AnimatedSplash.tsx           # Obsidian aurora Aqua -> V (AquaV) -> AquaVizag kinetic intro
 │   ├── chatbot/
 │   │   └── AquaBuddyWidget.tsx          # Compact 46px circular liquid-glass bot pinned above dock & glass drawer
-│   ├── resident/                        # Obsidian mesh-glass Hero, asymmetrical Bento Home, Booking (Pickup/B2B/Partner),
-│   │                                    # B2BMarketplace, Suppliers, Reports, Alerts, My Aqua
+│   ├── subscriptions/
+│   │   └── SubscriptionsMarketplace.tsx # Unified Home/B2B plans, publisher, schedule builder, Pause/Skip, deposits & GST
+│   ├── resident/                        # Obsidian mesh-glass Hero, asymmetrical Bento Home, Booking (4-mode hub),
+│   │                                    # DeliveryProofModal (4-digit OTP + photo), B2BMarketplace, Suppliers, My Aqua
 │   ├── weather/                         # Neutral-glass Bento WeatherCompactCard, AquaWeatherView, WeatherIcon
 │   ├── awareness/                       # Aqua Awareness Hub, home guides, RWH calculator, quizzes, challenges
-│   ├── communities/                     # Colony/Apartment/Ward communities & tanker splitter
+│   ├── communities/                     # Communities + SocietyWatchmanPanel (sump slider, CSV ledger, 2-3 split)
 │   ├── supplier/                        # Registration, vehicles, pricing, queue, reviews
 │   ├── admin/                           # Local admin console & Recharts analytics
 │   ├── intelligence/                    # Water status, TDS/pH quality, conservation
