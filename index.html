@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Vizag Aqua — Tanker & Water Can Booking</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --glass: rgba(255, 255, 255, 0.06);
+      --glass-strong: rgba(255, 255, 255, 0.11);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f5f9ff;
+      --muted: #93a4b8;
+      --cyan: #22d3ee;
+      --blue: #3b82f6;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --shadow: 0 12px 40px rgba(0, 0, 0, 0.65);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at 15% 10%, rgba(34, 211, 238, 0.14), transparent 36%),
+                  radial-gradient(circle at 85% 90%, rgba(59, 130, 246, 0.14), transparent 38%),
+                  var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 16px 12px 40px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .glass {
+      background: var(--glass);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Header */
+    header {
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      box-shadow: 0 0 20px rgba(34, 211, 238, 0.35);
+    }
+
+    .brand h1 {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .brand p {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .mode-switch {
+      display: flex;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-btn.active {
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.28), rgba(59, 130, 246, 0.32));
+      color: #fff;
+      border: 1px solid rgba(34, 211, 238, 0.4);
+    }
+
+    .card {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .product-tile {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .product-tile:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .product-tile.selected {
+      background: linear-gradient(145deg, rgba(34, 211, 238, 0.16), rgba(59, 130, 246, 0.14));
+      border-color: var(--cyan);
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.16);
+    }
+
+    .product-tile .emoji { font-size: 22px; }
+    .product-tile .name { font-size: 14px; font-weight: 600; }
+    .product-tile .meta { font-size: 11px; color: var(--muted); }
+    .product-tile .price { font-size: 15px; font-weight: 700; color: var(--cyan); margin-top: 4px; }
+
+    /* Inputs */
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    select, input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      padding: 11px 12px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    select option {
+      background: #0b111a;
+      color: #fff;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .qty-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px 10px;
+    }
+
+    .qty-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--glass-strong);
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #001018;
+      background: linear-gradient(135deg, var(--cyan), #60a5fa);
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(34, 211, 238, 0.28);
+      transition: transform 0.12s ease;
+    }
+
+    .btn-primary:active { transform: scale(0.98); }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-accept {
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      color: #6ee7b7;
+    }
+
+    .btn-reject {
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+
+    /* Live Tracker */
+    .order-item {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .order-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .badge-pending { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .badge-accepted { background: rgba(34, 211, 238, 0.18); color: #67e8f9; border: 1px solid rgba(34, 211, 238, 0.4); }
+    .badge-onway { background: rgba(59, 130, 246, 0.22); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.45); }
+    .badge-delivered { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
+
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .step-bar {
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .step.done .step-bar {
+      background: linear-gradient(90deg, var(--cyan), var(--blue));
+    }
+
+    .step.done {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Vendor Toggle */
+    .vendor-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .stat-box .label { font-size: 11px; color: var(--muted); }
+    .stat-box .val { font-size: 20px; font-weight: 700; margin-top: 2px; }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hidden { display: none !important; }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 16px 8px;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="glass">
+      <div class="brand">
+        <div class="logo">💧</div>
+        <div>
+          <h1>Vizag Aqua</h1>
+          <p>Madhurawada & Nearby</p>
+        </div>
+      </div>
+      <div class="mode-switch">
+        <button class="mode-btn active" id="btnCustomer" onclick="setMode('customer')">Customer</button>
+        <button class="mode-btn" id="btnVendor" onclick="setMode('vendor')">Vendor</button>
+      </div>
+    </header>
+
+    <!-- CUSTOMER VIEW -->
+    <main id="customerView" style="display:flex; flex-direction:column; gap:16px;">
+      <section class="card glass">
+        <div class="section-title">1. Choose Water Supply</div>
+        <div class="product-grid" id="productGrid"></div>
+
+        <div class="field">
+          <label for="areaSelect">Area / Locality</label>
+          <select id="areaSelect">
+            <option>Madhurawada (Chandrampalem)</option>
+            <option>Srinivasa Nagar</option>
+            <option>PM Palem</option>
+            <option>Yendada</option>
+            <option>Rushikonda</option>
+            <option>Kommadi</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="addressInput">Apartment / Flat / Landmark</label>
+          <input id="addressInput" type="text" placeholder="e.g., Sai Residency, Flat 302" />
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="slotSelect">Delivery Slot</label>
+            <select id="slotSelect">
+              <option>Urgent / ASAP</option>
+              <option>Today, 4 PM – 6 PM</option>
+              <option>Today, 6 PM – 8 PM</option>
+              <option>Tomorrow, 7 AM – 9 AM</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Quantity</label>
+            <div class="qty-bar">
+              <button class="qty-btn" onclick="changeQty(-1)">−</button>
+              <span id="qtyValue" style="font-weight:700;">1</span>
+              <button class="qty-btn" onclick="changeQty(1)">+</button>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-primary" id="bookBtn" onclick="placeOrder()">
+          Book Now • ₹60
+        </button>
+      </section>
+
+      <section class="card glass">
+        <div class="section-title">Live Orders</div>
+        <div id="customerOrders" style="display:flex; flex-direction:column; gap:10px;"></div>
+      </section>
+    </main>
+
+    <!-- VENDOR VIEW -->
+    <main id="vendorView" class="hidden" style="display:flex; flex-direction:column; gap:16px;">
+      <section class="card glass">
+        <div class="vendor-header">
+          <div>
+            <div class="section-title">Driver / Supplier Hub</div>
+            <h2 style="font-size:17px; margin-top:2px;">Sri Sai Water Supply</h2>
+          </div>
+          <div class="status-pill" id="onlineToggle" onclick="toggleOnline()">
+            <span class="dot" id="onlineDot" style="background:var(--green);"></span>
+            <span id="onlineText">Online</span>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat-box">
+            <div class="label">Today's Deliveries</div>
+            <div class="val" id="statDelivered">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">Estimated Earnings</div>
+            <div class="val" id="statEarnings" style="color:var(--cyan);">₹0</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card glass">
+        <div class="section-title">Incoming & Active Requests</div>
+        <div id="vendorOrders" style="display:flex; flex-direction:column; gap:10px;"></div>
+      </section>
+    </main>
+
+    <div class="footer-note">
+      Vizag Aqua Prototype • Local browser state (Customer & Vendor sync in this tab)
+    </div>
+  </div>
+
+  <script>
+    const PRODUCTS = [
+      { id: "can20", emoji: "🫙", name: "20L Drinking Can", meta: "RO Purified • 30 min", price: 60 },
+      { id: "tanker3k", emoji: "🚚", name: "3,000L Mini Tanker", meta: "Home / Small Apt", price: 450 },
+      { id: "tanker5k", emoji: "🚛", name: "5,000L Tanker", meta: "Standard Apt", price: 700 },
+      { id: "tanker10k", emoji: "💧", name: "10,000L Tanker", meta: "Bulk / Society", price: 1300 }
+    ];
+
+    const STEPS = ["Pending", "Accepted", "On the Way", "Delivered"];
+
+    let selectedProduct = PRODUCTS[0];
+    let qty = 1;
+    let vendorOnline = true;
+    let orders = [];
+
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      grid.innerHTML = PRODUCTS.map(p => `
+        <div class="product-tile ${p.id === selectedProduct.id ? 'selected' : ''}" onclick="selectProduct('${p.id}')">
+          <div class="emoji">${p.emoji}</div>
+          <div class="name">${p.name}</div>
+          <div class="meta">${p.meta}</div>
+          <div class="price">₹${p.price}</div>
+        </div>
+      `).join("");
+      updateBookButton();
+    }
+
+    function selectProduct(id) {
+      selectedProduct = PRODUCTS.find(p => p.id === id);
+      renderProducts();
+    }
+
+    function changeQty(delta) {
+      qty = Math.max(1, Math.min(20, qty + delta));
+      document.getElementById("qtyValue").textContent = qty;
+      updateBookButton();
+    }
+
+    function updateBookButton() {
+      const total = selectedProduct.price * qty;
+      document.getElementById("bookBtn").textContent = `Book Now • ₹${total}`;
+    }
+
+    function setMode(mode) {
+      document.getElementById("customerView").classList.toggle("hidden", mode !== "customer");
+      document.getElementById("vendorView").classList.toggle("hidden", mode !== "vendor");
+      document.getElementById("btnCustomer").classList.toggle("active", mode === "customer");
+      document.getElementById("btnVendor").classList.toggle("active", mode === "vendor");
+      renderOrders();
+    }
+
+    function toggleOnline() {
+      vendorOnline = !vendorOnline;
+      document.getElementById("onlineDot").style.background = vendorOnline ? "var(--green)" : "var(--red)";
+      document.getElementById("onlineText").textContent = vendorOnline ? "Online" : "Offline";
+    }
+
+    function placeOrder() {
+      const area = document.getElementById("areaSelect").value;
+      const address = document.getElementById("addressInput").value.trim() || "Main Road, Gate 1";
+      const slot = document.getElementById("slotSelect").value;
+      const order = {
+        id: "VA-" + Math.floor(1000 + Math.random() * 9000),
+        item: selectedProduct.name,
+        qty,
+        total: selectedProduct.price * qty,
+        area,
+        address,
+        slot,
+        status: 0, // 0: Pending, 1: Accepted, 2: On the Way, 3: Delivered
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+      };
+      orders.unshift(order);
+      document.getElementById("addressInput").value = "";
+      renderOrders();
+    }
+
+    function updateStatus(id, nextStatus) {
+      const o = orders.find(x => x.id === id);
+      if (o) {
+        o.status = nextStatus;
+        renderOrders();
+      }
+    }
+
+    function rejectOrder(id) {
+      orders = orders.filter(x => x.id !== id);
+      renderOrders();
+    }
+
+    function badgeClass(status) {
+      return ["badge-pending", "badge-accepted", "badge-onway", "badge-delivered"][status];
+    }
+
+    function renderOrders() {
+      const cBox = document.getElementById("customerOrders");
+      const vBox = document.getElementById("vendorOrders");
+
+      const delivered = orders.filter(o => o.status === 3);
+      document.getElementById("statDelivered").textContent = delivered.length;
+      document.getElementById("statEarnings").textContent = "₹" + delivered.reduce((s, o) => s + o.total, 0);
+
+      if (orders.length === 0) {
+        cBox.innerHTML = `<div class="empty">No active bookings yet. Place an order above.</div>`;
+        vBox.innerHTML = `<div class="empty">No incoming requests yet. Switch to Customer mode to book.</div>`;
+        return;
+      }
+
+      cBox.innerHTML = orders.map(o => `
+        <div class="order-item">
+          <div class="order-top">
+            <div>
+              <strong>${o.qty}× ${o.item}</strong>
+              <div style="font-size:12px; color:var(--muted); margin-top:2px;">${o.area} • ${o.slot}</div>
+              <div style="font-size:11px; color:var(--muted);">${o.id} • ${o.time} • ₹${o.total} (COD / UPI)</div>
+            </div>
+            <span class="badge ${badgeClass(o.status)}">${STEPS[o.status]}</span>
+          </div>
+          <div class="stepper">
+            ${STEPS.map((label, idx) => `
+              <div class="step ${idx <= o.status ? 'done' : ''}">
+                <div class="step-bar"></div>
+                <span>${label}</span>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      vBox.innerHTML = orders.map(o => {
+        let btns = "";
+        if (o.status === 0) {
+          btns = `
+            <button class="btn-secondary btn-accept" onclick="updateStatus('${o.id}', 1)">Accept Order</button>
+            <button class="btn-secondary btn-reject" onclick="rejectOrder('${o.id}')">Reject</button>
+          `;
+        } else if (o.status === 1) {
+          btns = `<button class="btn-secondary btn-accept" onclick="updateStatus('${o.id}', 2)">Start Delivery</button>`;
+        } else if (o.status === 2) {
+          btns = `<button class="btn-secondary btn-accept" onclick="updateStatus('${o.id}', 3)">Mark Delivered</button>`;
+        }
+        return `
+          <div class="order-item">
+            <div class="order-top">
+              <div>
+                <strong>${o.qty}× ${o.item} • ₹${o.total}</strong>
+                <div style="font-size:12px; color:var(--muted); margin-top:2px;">📍 ${o.address}, ${o.area}</div>
+                <div style="font-size:11px; color:var(--muted);">${o.id} • ${o.slot}</div>
+              </div>
+              <span class="badge ${badgeClass(o.status)}">${STEPS[o.status]}</span>
+            </div>
+            <div class="actions">
+              ${btns}
+              <a class="btn-secondary" style="text-decoration:none;" target="_blank"
+                 href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.address + ' ' + o.area + ' Visakhapatnam')}">
+                Open Map
+              </a>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    renderProducts();
+    renderOrders();
+  </script>
+</body>
+</html>
