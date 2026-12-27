@@ -11,6 +11,20 @@ import { NotificationsView, ProfilePreferences } from './components/resident/Not
 import { ReportModule } from './components/resident/ReportModule';
 import { SupplierDirectory } from './components/resident/SupplierDirectory';
 import { SupplierPortal } from './components/supplier/SupplierPortal';
+import { AnimatedSplash } from './components/common/AnimatedSplash';
+import { AquaBuddyWidget } from './components/chatbot/AquaBuddyWidget';
+import { AquaWeatherView } from './components/weather/AquaWeatherView';
+import {
+  getPreferredWeatherLocation,
+  setPreferredWeatherLocation,
+  VIZAG_CITY_LOCATION,
+  weatherService,
+} from './services/weatherService';
+import type {
+  MonthlyRainfallPoint,
+  WeatherLoadResult,
+  WeatherLocation,
+} from './types/weather';
 import {
   createEmptyAwarenessProgress,
   fetchAwarenessDataset,
@@ -70,6 +84,21 @@ export function App() {
   const [error, setError] = useState<string | null>(null);
   const [activeSection, setActiveSection] = useState<AppSection>('home');
   const [toast, setToast] = useState<string | null>(null);
+  const [showSplash, setShowSplash] = useState<boolean>(() => {
+    try {
+      return sessionStorage.getItem('va_splash_seen') !== '1';
+    } catch {
+      return false;
+    }
+  });
+  const [preferredWeatherLoc, setPreferredWeatherLocState] = useState<WeatherLocation | null>(() =>
+    getPreferredWeatherLocation(),
+  );
+  const [manualWeatherLoc, setManualWeatherLoc] = useState<WeatherLocation | null>(null);
+  const [weatherResult, setWeatherResult] = useState<WeatherLoadResult | null>(null);
+  const [weatherLoading, setWeatherLoading] = useState(false);
+  const [monthlyHistory, setMonthlyHistory] = useState<MonthlyRainfallPoint[] | null>(null);
+  const [loadingHistory, setLoadingHistory] = useState(false);
   const [systemDark, setSystemDark] = useState(() =>
     typeof window !== 'undefined' && window.matchMedia
       ? window.matchMedia('(prefers-color-scheme: dark)').matches
@@ -148,6 +177,69 @@ export function App() {
     );
   }, [dataset, prefs.activeLocalityId]);
 
+  const weatherLocation = useMemo<WeatherLocation>(() => {
+    if (manualWeatherLoc) return manualWeatherLoc;
+    if (preferredWeatherLoc) return preferredWeatherLoc;
+    if (activeLocality) {
+      return {
+        id: activeLocality.id,
+        nameEn: activeLocality.nameEn,
+        nameTe: activeLocality.nameTe,
+        lat: activeLocality.lat,
+        lng: activeLocality.lng,
+        source: 'locality',
+      };
+    }
+    return VIZAG_CITY_LOCATION;
+  }, [manualWeatherLoc, preferredWeatherLoc, activeLocality]);
+
+  const fetchWeather = useCallback(
+    async (loc: WeatherLocation, forceRefresh = false) => {
+      setWeatherLoading(true);
+      try {
+        const res = await weatherService.loadWeather(loc, { forceRefresh });
+        setWeatherResult(res);
+        if (res.data?.monthlyHistory) {
+          setMonthlyHistory(res.data.monthlyHistory);
+        }
+      } finally {
+        setWeatherLoading(false);
+      }
+    },
+    [],
+  );
+
+  useEffect(() => {
+    if (loading) return;
+    void fetchWeather(weatherLocation, false);
+  }, [loading, weatherLocation, fetchWeather]);
+
+  useEffect(() => {
+    if (activeSection !== 'weather' || loading) return;
+    let active = true;
+    setLoadingHistory(true);
+    void weatherService
+      .loadMonthlyRainfallHistory(weatherLocation)
+      .then((hist) => {
+        if (active && hist) setMonthlyHistory(hist);
+      })
+      .finally(() => {
+        if (active) setLoadingHistory(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [activeSection, loading, weatherLocation]);
+
+  const handleSetPreferredWeather = useCallback(
+    (loc: WeatherLocation | null) => {
+      setPreferredWeatherLocation(loc);
+      setPreferredWeatherLocState(loc);
+      showToast(loc ? `Saved ${loc.nameEn} as your preferred weather location.` : 'Preferred weather location cleared.');
+    },
+    [showToast],
+  );
+
   const unreadCount = useMemo(
     () => (dataset ? dataset.notifications.filter((n) => !n.isRead).length : 0),
     [dataset],
@@ -203,13 +295,13 @@ export function App() {
       });
       await addNotification({
         category: 'booking',
-        titleEn: `Demo Booking Placed (${payload.booking.id})`,
-        titleTe: `డెమో బుకింగ్ నమోదైంది (${payload.booking.id})`,
-        bodyEn: `${payload.item.qty}× ${payload.item.productName} scheduled (${payload.booking.fulfillmentMode}). Simulated only.`,
-        bodyTe: `${payload.item.qty}× ${payload.item.productName} షెడ్యూల్ చేయబడింది (డెమో మాత్రమే).`,
+        titleEn: `Booking Placed (${payload.booking.id})`,
+        titleTe: `బుకింగ్ నమోదైంది (${payload.booking.id})`,
+        bodyEn: `${payload.item.qty}× ${payload.item.productName} scheduled (${payload.booking.fulfillmentMode === 'pickup' ? 'Hub Pickup' : 'Partner Delivery'}).`,
+        bodyTe: `${payload.item.qty}× ${payload.item.productName} షెడ్యూల్ చేయబడింది.`,
         relatedId: payload.booking.id,
       });
-      showToast(`Demo booking ${payload.booking.id} saved locally (+${payload.ecoPoints} Aqua Drops).`);
+      showToast(`Booking ${payload.booking.id} saved (+${payload.ecoPoints} Aqua Drops).`);
     },
     [addNotification, showToast],
   );
@@ -529,7 +621,7 @@ export function App() {
         address: input.address,
         isOnline: true,
         isVerifiedSample: false,
-        availabilityNote: 'Newly registered local demo supplier.',
+        availabilityNote: 'Active partner supplier.',
         unavailableDates: [],
         ratingAvg: 5.0,
         reviewCount: 0,
@@ -694,7 +786,7 @@ export function App() {
     const [next, freshAw] = await Promise.all([resetDemoData(), resetAwarenessProgress()]);
     setDataset(next);
     setAwarenessProgress(freshAw);
-    showToast('Demo data restored to original V2 sample state.');
+    showToast('Local data restored to initial sample dataset.');
   }, [showToast]);
 
   if (loading) {
@@ -762,6 +854,26 @@ export function App() {
           learningCompleted={learningCompleted}
           learningTotal={learningTotal}
           badgesEarned={badgesEarned}
+          weatherResult={weatherResult}
+          weatherLoading={weatherLoading}
+          onRefreshWeather={() => void fetchWeather(weatherLocation, true)}
+          onNavigate={setActiveSection}
+        />
+      )}
+
+      {activeSection === 'weather' && (
+        <AquaWeatherView
+          lang={prefs.language}
+          localities={dataset.localities}
+          selectedLocation={weatherLocation}
+          preferredLocation={preferredWeatherLoc}
+          result={weatherResult}
+          monthlyHistory={monthlyHistory}
+          loadingHistory={loadingHistory}
+          loading={weatherLoading}
+          onSelectLocation={(loc) => setManualWeatherLoc(loc)}
+          onSetPreferred={handleSetPreferredWeather}
+          onRefresh={() => void fetchWeather(weatherLocation, true)}
           onNavigate={setActiveSection}
         />
       )}
@@ -778,6 +890,7 @@ export function App() {
           deliveryUpdates={dataset.deliveryUpdates}
           onCreateBooking={handleCreateBooking}
           onCancelBooking={(id) => handleUpdateBookingStatus(id, 'cancelled', 'Cancelled locally by resident.')}
+          onRegisterSupplier={handleRegisterSupplier}
         />
       )}
 
@@ -926,10 +1039,34 @@ export function App() {
       {toast && (
         <div
           role="status"
-          className="fixed bottom-24 right-4 z-50 rounded-2xl border border-[#19C7D8]/30 bg-[#071B35]/95 px-4 py-2.5 text-xs font-medium text-white shadow-xl backdrop-blur-md lg:bottom-6"
+          className="fixed bottom-40 right-4 z-50 rounded-2xl border border-[#19C7D8]/30 bg-[#071B35]/95 px-4 py-2.5 text-xs font-medium text-white shadow-xl backdrop-blur-md lg:bottom-22 lg:right-6"
         >
           {toast}
         </div>
+      )}
+
+      <AquaBuddyWidget
+        context={{
+          lang: prefs.language,
+          dataset,
+          awareness: awarenessData,
+          weather: weatherResult,
+        }}
+        onNavigate={setActiveSection}
+      />
+
+      {showSplash && (
+        <AnimatedSplash
+          lang={prefs.language}
+          onFinish={() => {
+            try {
+              sessionStorage.setItem('va_splash_seen', '1');
+            } catch {
+              // ignore storage errors
+            }
+            setShowSplash(false);
+          }}
+        />
       )}
     </AppShell>
   );

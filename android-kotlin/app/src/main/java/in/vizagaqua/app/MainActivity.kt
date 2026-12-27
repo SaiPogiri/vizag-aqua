@@ -24,7 +24,12 @@ import `in`.vizagaqua.app.data.AwarenessProgress
 import `in`.vizagaqua.app.data.AwarenessProgressStore
 import `in`.vizagaqua.app.data.PreferencesStore
 import `in`.vizagaqua.app.data.SeedLoader
+import `in`.vizagaqua.app.data.VIZAG_WEATHER_DEFAULT
 import `in`.vizagaqua.app.data.VizagAquaDatabase
+import `in`.vizagaqua.app.data.WeatherLoadState
+import `in`.vizagaqua.app.data.WeatherLocationModel
+import `in`.vizagaqua.app.data.WeatherRepository
+import `in`.vizagaqua.app.ui.AnimatedSplashScreen
 import `in`.vizagaqua.app.ui.VizagAquaApp
 import `in`.vizagaqua.app.ui.VizagAquaTheme
 import `in`.vizagaqua.app.work.LocalMaintenanceWorker
@@ -41,6 +46,7 @@ class MainActivity : ComponentActivity() {
         val dao = db.dao()
         val prefsStore = PreferencesStore(applicationContext)
         val awarenessProgressStore = AwarenessProgressStore(applicationContext)
+        val weatherRepo = WeatherRepository(applicationContext)
         LocalMaintenanceWorker.schedule(applicationContext)
 
         setContent {
@@ -53,6 +59,10 @@ class MainActivity : ComponentActivity() {
             }
             val awarenessProgress by awarenessProgressStore.progressFlow.collectAsState(initial = AwarenessProgress())
             var awarenessDataset by remember { mutableStateOf<AwarenessDataset?>(null) }
+            var weatherLocation by remember { mutableStateOf(VIZAG_WEATHER_DEFAULT) }
+            var weatherState by remember { mutableStateOf(WeatherLoadState()) }
+            var weatherLoading by remember { mutableStateOf(false) }
+            var showSplash by remember { mutableStateOf(true) }
             var ready by remember { mutableStateOf(false) }
             val scope = rememberCoroutineScope()
 
@@ -62,6 +72,13 @@ class MainActivity : ComponentActivity() {
                     awarenessDataset = runCatching { AwarenessLoader.loadFromAssets(applicationContext) }.getOrNull()
                 }
                 ready = true
+            }
+
+            LaunchedEffect(ready, weatherLocation) {
+                if (!ready) return@LaunchedEffect
+                weatherLoading = true
+                weatherState = weatherRepo.load(weatherLocation, forceRefresh = false)
+                weatherLoading = false
             }
 
             VizagAquaTheme(darkMode = resolvedDark, largeText = prefs.largeText) {
@@ -96,6 +113,17 @@ class MainActivity : ComponentActivity() {
                         content = content,
                         awarenessDataset = awarenessDataset,
                         awarenessProgress = awarenessProgress,
+                        weatherLocation = weatherLocation,
+                        weatherState = weatherState,
+                        weatherLoading = weatherLoading,
+                        onSelectWeatherLocation = { loc -> weatherLocation = loc },
+                        onRefreshWeather = {
+                            scope.launch {
+                                weatherLoading = true
+                                weatherState = weatherRepo.load(weatherLocation, forceRefresh = true)
+                                weatherLoading = false
+                            }
+                        },
                         onSaveAwarenessProgress = { next ->
                             scope.launch(Dispatchers.IO) { awarenessProgressStore.save(next) }
                         },
@@ -167,6 +195,13 @@ class MainActivity : ComponentActivity() {
                                 SeedLoader.resetDemoData(applicationContext, dao)
                             }
                         }
+                    )
+                }
+
+                if (showSplash) {
+                    AnimatedSplashScreen(
+                        te = prefs.language == "te",
+                        onFinished = { showSplash = false }
                     )
                 }
             }

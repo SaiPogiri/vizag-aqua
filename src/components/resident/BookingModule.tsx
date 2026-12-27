@@ -1,5 +1,5 @@
 import React, { useMemo, useRef, useState } from 'react';
-import { Minus, Plus } from 'lucide-react';
+import { ArrowRight, Building2, Minus, Plus, Store, Truck, User } from 'lucide-react';
 import { t } from '../../i18n/translations';
 import { calculateV2Quote, formatInr, PRICING_SLOTS } from '../../lib/pricing';
 import type {
@@ -11,8 +11,10 @@ import type {
   Locality,
   WaterProduct,
   WaterSupplier,
+  WaterType,
 } from '../../types/v2';
 import { bookingStatusStyle, ProvenanceTag } from '../common/ProvenanceTag';
+import { B2BBulkQuotePanel, PartnerSellWithUsPanel } from './B2BMarketplace';
 
 interface BookingModuleProps {
   lang: Language;
@@ -30,6 +32,15 @@ interface BookingModuleProps {
     ecoPoints: number;
   }) => Promise<void>;
   onCancelBooking: (bookingId: string) => Promise<void>;
+  onRegisterSupplier?: (input: {
+    businessName: string;
+    ownerName: string;
+    phoneDisplay: string;
+    address: string;
+    serviceLocalityIds: string[];
+    waterTypes: WaterType[];
+    operatingHours: string;
+  }) => Promise<void>;
 }
 
 export const BookingModule: React.FC<BookingModuleProps> = ({
@@ -43,18 +54,19 @@ export const BookingModule: React.FC<BookingModuleProps> = ({
   deliveryUpdates,
   onCreateBooking,
   onCancelBooking,
+  onRegisterSupplier,
 }) => {
+  const [hubMode, setHubMode] = useState<'customer' | 'b2b' | 'partner'>('customer');
   const activeProducts = products.filter((p) => p.active);
   const [selectedProductId, setSelectedProductId] = useState(activeProducts[0]?.id ?? 'PRD-CAN20');
-  const [mode, setMode] = useState<FulfillmentMode>('pickup');
   const [localityId, setLocalityId] = useState(activeLocalityId);
   const [supplierId, setSupplierId] = useState(suppliers[0]?.id ?? 'SUP-01');
   const [slotId, setSlotId] = useState(PRICING_SLOTS[0].id);
   const [qty, setQty] = useState(1);
   const [address, setAddress] = useState('');
   const [notes, setNotes] = useState('');
-  const [returnedEmptyCan, setReturnedEmptyCan] = useState(true);
-  const [liftAvailable, setLiftAvailable] = useState(true);
+  const [returnedEmptyCan] = useState(true);
+  const [liftAvailable] = useState(true);
   const [historyFilter, setHistoryFilter] = useState<'all' | 'active' | 'completed' | 'cancelled'>('all');
   const [feedback, setFeedback] = useState<{ kind: 'success' | 'error'; text: string } | null>(null);
   const lastSubmitRef = useRef<{ sig: string; at: number } | null>(null);
@@ -76,7 +88,7 @@ export const BookingModule: React.FC<BookingModuleProps> = ({
     [slotId],
   );
 
-  const effectiveMode: FulfillmentMode = product?.supportsPickup ? mode : 'delivery';
+  const effectiveMode: FulfillmentMode = product?.supportsPickup ? 'pickup' : 'delivery';
 
   const quote = useMemo(() => {
     if (!product || !locality || !supplier) return null;
@@ -146,7 +158,7 @@ export const BookingModule: React.FC<BookingModuleProps> = ({
       id: `DLV-${Date.now()}`,
       bookingId,
       status: 'pending',
-      message: 'Demo booking saved locally in IndexedDB. No real payment charged.',
+      message: 'Booking saved on this device.',
       actorRole: 'resident',
       createdAt: now,
       recordSource: 'user',
@@ -158,7 +170,7 @@ export const BookingModule: React.FC<BookingModuleProps> = ({
     setNotes('');
     setFeedback({
       kind: 'success',
-      text: `${bookingId} saved locally (${formatInr(quote.totalAmount)} demo order · +${quote.ecoPointsEarned} Aqua Drops).`,
+      text: `${bookingId} confirmed locally (${formatInr(quote.totalAmount)} est. · +${quote.ecoPointsEarned} Aqua Drops).`,
     });
   };
 
@@ -177,17 +189,109 @@ export const BookingModule: React.FC<BookingModuleProps> = ({
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-[#0b2545] dark:text-[#f0f6fc]">{t(lang, 'navBook')}</h1>
-          <p className="text-sm text-[#475569] dark:text-[#b6c6d8]">
-            Demo bookings only — saved locally in IndexedDB, no real payment processed.
+          <h1 className="text-2xl font-extrabold tracking-tight text-[#071B35] dark:text-[#eef7fb]">
+            {hubMode === 'b2b'
+              ? lang === 'te'
+                ? 'కంపెనీలు & గేటెడ్ కమ్యూనిటీల బల్క్ (B2B)'
+                : 'Companies & Gated Communities (B2B)'
+              : hubMode === 'partner'
+                ? lang === 'te'
+                  ? 'డెలివరీ / సప్లయర్ పార్ట్‌నర్'
+                  : 'Deliver / Sell on Vizag Aqua'
+                : lang === 'te'
+                  ? '₹15 హబ్ పికప్ & ట్యాంకర్లు'
+                  : 'Hub Pickup & Tankers'}
+          </h1>
+          <p className="mt-0.5 text-sm text-[#637989] dark:text-[#8fb0c4]">
+            {hubMode === 'b2b'
+              ? 'Partner-delivered bulk water quotes & contracts for IT parks, companies, apartments & gated communities.'
+              : hubMode === 'partner'
+                ? 'Join as an RO plant, tanker fleet, bottled distributor, or local delivery partner delivering via Vizag Aqua.'
+                : 'Flat ₹15 RO hub self-pickup for individuals (no home delivery). Partner delivery is available for tankers & bulk orders.'}
           </p>
         </div>
       </div>
 
+      {/* 3-Mode Marketplace Switch */}
+      <div
+        role="tablist"
+        aria-label="Booking marketplace mode"
+        className="va-glass grid grid-cols-1 gap-1.5 rounded-2xl p-1.5 sm:grid-cols-3"
+      >
+        {(
+          [
+            {
+              id: 'customer',
+              labelEn: 'Hub Pickup / Tankers',
+              labelTe: 'హబ్ పికప్ / ట్యాంకర్లు',
+              subEn: '₹15 Self-Pickup · Tankers',
+              icon: User,
+            },
+            {
+              id: 'b2b',
+              labelEn: 'Companies & Communities',
+              labelTe: 'కంపెనీలు & కమ్యూనిటీలు',
+              subEn: 'B2B & Gated Bulk Delivery',
+              icon: Building2,
+            },
+            {
+              id: 'partner',
+              labelEn: 'Deliver / Sell With Us',
+              labelTe: 'డెలివరీ / సప్లయర్ పార్ట్‌నర్',
+              subEn: 'Suppliers & Delivery Partners',
+              icon: Store,
+            },
+          ] as const
+        ).map((tab) => {
+          const Icon = tab.icon;
+          const active = hubMode === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => setHubMode(tab.id)}
+              className={`flex min-h-[50px] items-center justify-center gap-2 rounded-xl px-3 py-2 text-left transition cursor-pointer ${
+                active
+                  ? 'bg-[#071B35] text-white shadow-md dark:bg-[#19C7D8] dark:text-[#071B35]'
+                  : 'text-[#475569] hover:bg-white/60 dark:text-[#a7c2d6] dark:hover:bg-white/5'
+              }`}
+            >
+              <Icon className="h-4 w-4 shrink-0" />
+              <div className="leading-tight">
+                <div className="text-xs font-bold sm:text-sm">
+                  {lang === 'te' ? tab.labelTe : tab.labelEn}
+                </div>
+                <div className="text-[10px] opacity-75">{tab.subEn}</div>
+              </div>
+            </button>
+          );
+        })}
+      </div>
+
+      {hubMode === 'b2b' && (
+        <B2BBulkQuotePanel
+          lang={lang}
+          localities={localities}
+          defaultLocalityName={localities.find((l) => l.id === activeLocalityId)?.nameEn}
+        />
+      )}
+
+      {hubMode === 'partner' && (
+        <PartnerSellWithUsPanel
+          lang={lang}
+          localities={localities}
+          onRegisterSupplier={onRegisterSupplier}
+        />
+      )}
+
+      {hubMode === 'customer' && (
+      <>
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         <form
           onSubmit={(e) => void handleSubmit(e)}
-          className="lg:col-span-7 rounded-xl border border-[#dde6ef] bg-white p-5 sm:p-6 space-y-5 dark:border-[#1e3552] dark:bg-[#0f2138]"
+          className="va-glass lg:col-span-7 rounded-3xl p-5 sm:p-6 space-y-5"
         >
           {/* Product Selector */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -198,21 +302,22 @@ export const BookingModule: React.FC<BookingModuleProps> = ({
                   key={p.id}
                   type="button"
                   onClick={() => setSelectedProductId(p.id)}
-                  className={`text-left rounded-lg border p-4 transition-colors cursor-pointer ${
+                  className={`text-left rounded-2xl border p-4 transition cursor-pointer ${
                     selected
-                      ? 'border-[#0369a1] bg-[#f0f9ff] dark:border-[#38bdf8] dark:bg-[#133252]'
-                      : 'border-[#dde6ef] bg-white hover:bg-[#f8fafc] dark:border-[#1e3552] dark:bg-[#0b1a2e] dark:hover:bg-[#132944]'
+                      ? 'border-[#087CA7] bg-[#E7F8FA]/80 shadow-xs dark:border-[#19C7D8] dark:bg-[#19C7D8]/15'
+                      : 'border-[#087CA7]/15 bg-white/55 hover:border-[#087CA7]/35 dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10'
                   }`}
                 >
-                  <p className="text-sm font-semibold text-[#0b2545] dark:text-[#f0f6fc]">
+                  <p className="text-sm font-bold text-[#071B35] dark:text-[#eef7fb]">
                     {lang === 'te' ? p.nameTe : p.nameEn}
                   </p>
-                  <p className="mt-1 text-xs text-[#5b7188] dark:text-[#93adc8] tabular-nums">
-                    {p.volumeLiters.toLocaleString('en-IN')} L
+                  <p className="mt-0.5 text-xs text-[#637989] dark:text-[#8fb0c4] tabular-nums">
+                    {p.volumeLiters.toLocaleString('en-IN')} L ·{' '}
+                    {p.supportsPickup ? 'RO Hub Self-Pickup' : 'Partner Bulk Delivery'}
                   </p>
-                  <p className="mt-2 text-sm font-bold text-[#0369a1] dark:text-[#38bdf8] tabular-nums">
+                  <p className="mt-2 text-sm font-extrabold text-[#087CA7] dark:text-[#19C7D8] tabular-nums">
                     {p.supportsPickup
-                      ? `₹${p.pickupPrice ?? 15} pickup · ₹${p.baseDeliveryPrice}–₹${p.maxDeliveryPrice}`
+                      ? `Flat ₹${p.pickupPrice ?? 15} pickup`
                       : `${formatInr(p.baseDeliveryPrice)} – ${formatInr(p.maxDeliveryPrice)}`}
                   </p>
                 </button>
@@ -220,40 +325,43 @@ export const BookingModule: React.FC<BookingModuleProps> = ({
             })}
           </div>
 
-          {product?.supportsPickup && (
-            <div className="grid grid-cols-2 gap-1 rounded-lg bg-[#eef3f8] p-1 dark:bg-[#071324]">
+          {product?.supportsPickup ? (
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#19C7D8]/30 bg-[#E7F8FA]/70 px-4 py-3 dark:bg-[#087CA7]/15">
+              <div className="text-xs leading-relaxed text-[#142D40] dark:text-[#d6eaf4]">
+                <strong className="font-bold text-[#071B35] dark:text-white">
+                  {lang === 'te' ? 'హోమ్ డెలివరీ లేదు · ₹15 హబ్ పికప్ మాత్రమే.' : 'Hub Self-Pickup Only (No Home Delivery).'}
+                </strong>{' '}
+                {lang === 'te'
+                  ? 'కంపెనీలు, గేటెడ్ కమ్యూనిటీలు & అపార్ట్‌మెంట్లకు పార్ట్‌నర్ డెలివరీ అందుబాటులో ఉంది.'
+                  : 'Need delivery for a company, IT park, or gated community? Use partner bulk delivery.'}
+              </div>
               <button
                 type="button"
-                onClick={() => setMode('pickup')}
-                className={`min-h-[42px] rounded-md text-xs sm:text-sm font-semibold cursor-pointer ${
-                  effectiveMode === 'pickup'
-                    ? 'bg-white text-[#0b2545] shadow-xs dark:bg-[#132944] dark:text-[#f0f6fc]'
-                    : 'text-[#475569] dark:text-[#93adc8]'
-                }`}
+                onClick={() => setHubMode('b2b')}
+                className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-[#071B35] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#087CA7] dark:bg-[#19C7D8] dark:text-[#071B35] cursor-pointer"
               >
-                {t(lang, 'pickupFlat')}
+                {lang === 'te' ? 'B2B బల్క్' : 'Bulk Delivery'}
+                <ArrowRight className="h-3.5 w-3.5" />
               </button>
-              <button
-                type="button"
-                onClick={() => setMode('delivery')}
-                className={`min-h-[42px] rounded-md text-xs sm:text-sm font-semibold cursor-pointer ${
-                  effectiveMode === 'delivery'
-                    ? 'bg-white text-[#0b2545] shadow-xs dark:bg-[#132944] dark:text-[#f0f6fc]'
-                    : 'text-[#475569] dark:text-[#93adc8]'
-                }`}
-              >
-                {t(lang, 'homeDelivery')}
-              </button>
+            </div>
+          ) : (
+            <div className="flex items-center gap-2.5 rounded-2xl border border-[#087CA7]/20 bg-[#E7F8FA]/60 px-4 py-3 text-xs font-medium text-[#142D40] dark:bg-[#087CA7]/15 dark:text-[#d6eaf4]">
+              <Truck className="h-4 w-4 shrink-0 text-[#087CA7] dark:text-[#19C7D8]" />
+              <span>
+                {lang === 'te'
+                  ? 'ఈ ట్యాంకర్ మా పార్ట్‌నర్లు కంపెనీలు, గేటెడ్ కమ్యూనిటీలు & అపార్ట్‌మెంట్లకు డెలివరీ చేస్తారు.'
+                  : 'Partner-delivered directly to companies, gated communities, apartments, and events.'}
+              </span>
             </div>
           )}
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <label className="block space-y-1.5">
-              <span className="text-xs font-medium text-[#475569] dark:text-[#b6c6d8]">Locality</span>
+              <span className="text-xs font-semibold text-[#142D40] dark:text-[#d0e1ee]">Locality</span>
               <select
                 value={localityId}
                 onChange={(e) => setLocalityId(e.target.value)}
-                className="min-h-[44px] w-full rounded-lg border border-[#cbd5e1] bg-white px-3 text-sm text-[#0b2545] dark:border-[#2a4361] dark:bg-[#071324] dark:text-[#f0f6fc]"
+                className="min-h-[44px] w-full rounded-xl border border-[#087CA7]/20 bg-white/85 px-3 text-sm text-[#071B35] focus:border-[#087CA7] focus:outline-none dark:border-white/15 dark:bg-[#071B35]/75 dark:text-[#eef7fb]"
               >
                 {localities.map((loc) => (
                   <option key={loc.id} value={loc.id}>
@@ -264,11 +372,11 @@ export const BookingModule: React.FC<BookingModuleProps> = ({
             </label>
 
             <label className="block space-y-1.5">
-              <span className="text-xs font-medium text-[#475569] dark:text-[#b6c6d8]">Supplier / Hub</span>
+              <span className="text-xs font-semibold text-[#142D40] dark:text-[#d0e1ee]">Supplier / RO Hub</span>
               <select
                 value={supplierId}
                 onChange={(e) => setSupplierId(e.target.value)}
-                className="min-h-[44px] w-full rounded-lg border border-[#cbd5e1] bg-white px-3 text-sm text-[#0b2545] dark:border-[#2a4361] dark:bg-[#071324] dark:text-[#f0f6fc]"
+                className="min-h-[44px] w-full rounded-xl border border-[#087CA7]/20 bg-white/85 px-3 text-sm text-[#071B35] focus:border-[#087CA7] focus:outline-none dark:border-white/15 dark:bg-[#071B35]/75 dark:text-[#eef7fb]"
               >
                 {suppliers.map((s) => (
                   <option key={s.id} value={s.id}>
@@ -281,26 +389,26 @@ export const BookingModule: React.FC<BookingModuleProps> = ({
 
           {effectiveMode === 'delivery' && (
             <label className="block space-y-1.5">
-              <span className="text-xs font-medium text-[#475569] dark:text-[#b6c6d8]">
-                Flat / Apartment / Landmark
+              <span className="text-xs font-semibold text-[#142D40] dark:text-[#d0e1ee]">
+                Company / Gated Community / Gate Address
               </span>
               <input
                 type="text"
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
-                placeholder="e.g., Sai Residency, Flat 302"
-                className="min-h-[44px] w-full rounded-lg border border-[#cbd5e1] bg-white px-3 text-sm text-[#0b2545] dark:border-[#2a4361] dark:bg-[#071324] dark:text-[#f0f6fc]"
+                placeholder="e.g., Rushikonda IT Park Block B or Green Meadows Gate 2"
+                className="min-h-[44px] w-full rounded-xl border border-[#087CA7]/20 bg-white/85 px-3 text-sm text-[#071B35] focus:border-[#087CA7] focus:outline-none dark:border-white/15 dark:bg-[#071B35]/75 dark:text-[#eef7fb]"
               />
             </label>
           )}
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <label className="block space-y-1.5">
-              <span className="text-xs font-medium text-[#475569] dark:text-[#b6c6d8]">Slot</span>
+              <span className="text-xs font-semibold text-[#142D40] dark:text-[#d0e1ee]">Slot</span>
               <select
                 value={slotId}
                 onChange={(e) => setSlotId(e.target.value)}
-                className="min-h-[44px] w-full rounded-lg border border-[#cbd5e1] bg-white px-3 text-sm text-[#0b2545] dark:border-[#2a4361] dark:bg-[#071324] dark:text-[#f0f6fc]"
+                className="min-h-[44px] w-full rounded-xl border border-[#087CA7]/20 bg-white/85 px-3 text-sm text-[#071B35] focus:border-[#087CA7] focus:outline-none dark:border-white/15 dark:bg-[#071B35]/75 dark:text-[#eef7fb]"
               >
                 {PRICING_SLOTS.map((s) => (
                   <option key={s.id} value={s.id}>
@@ -311,13 +419,13 @@ export const BookingModule: React.FC<BookingModuleProps> = ({
             </label>
 
             <div className="space-y-1.5">
-              <span className="block text-xs font-medium text-[#475569] dark:text-[#b6c6d8]">Quantity</span>
-              <div className="flex min-h-[44px] items-center justify-between rounded-lg border border-[#cbd5e1] bg-white px-2 dark:border-[#2a4361] dark:bg-[#071324]">
+              <span className="block text-xs font-semibold text-[#142D40] dark:text-[#d0e1ee]">Quantity</span>
+              <div className="flex min-h-[44px] items-center justify-between rounded-xl border border-[#087CA7]/20 bg-white/85 px-2 dark:border-white/15 dark:bg-[#071B35]/75">
                 <button
                   type="button"
                   aria-label="Decrease"
                   onClick={() => setQty((q) => Math.max(1, q - 1))}
-                  className="h-9 w-9 inline-flex items-center justify-center rounded hover:bg-[#f1f5f9] dark:hover:bg-[#132944] cursor-pointer"
+                  className="h-9 w-9 inline-flex items-center justify-center rounded-lg hover:bg-[#E7F8FA] dark:hover:bg-white/10 cursor-pointer"
                 >
                   <Minus className="h-4 w-4" />
                 </button>
@@ -326,7 +434,7 @@ export const BookingModule: React.FC<BookingModuleProps> = ({
                   type="button"
                   aria-label="Increase"
                   onClick={() => setQty((q) => Math.min(50, q + 1))}
-                  className="h-9 w-9 inline-flex items-center justify-center rounded hover:bg-[#f1f5f9] dark:hover:bg-[#132944] cursor-pointer"
+                  className="h-9 w-9 inline-flex items-center justify-center rounded-lg hover:bg-[#E7F8FA] dark:hover:bg-white/10 cursor-pointer"
                 >
                   <Plus className="h-4 w-4" />
                 </button>
@@ -334,40 +442,21 @@ export const BookingModule: React.FC<BookingModuleProps> = ({
             </div>
           </div>
 
-          {product?.productType === 'can20' && effectiveMode === 'delivery' && (
-            <div className="flex flex-wrap gap-5 text-xs text-[#334155] dark:text-[#cbd5e1]">
-              <label className="inline-flex items-center gap-2 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={returnedEmptyCan}
-                  onChange={(e) => setReturnedEmptyCan(e.target.checked)}
-                  className="h-4 w-4 accent-[#0d9488]"
-                />
-                <span>Return empty can (−₹1)</span>
-              </label>
-              <label className="inline-flex items-center gap-2 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={liftAvailable}
-                  onChange={(e) => setLiftAvailable(e.target.checked)}
-                  className="h-4 w-4 accent-[#0369a1]"
-                />
-                <span>Lift / ground floor</span>
-              </label>
-            </div>
-          )}
-
           <input
             type="text"
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
-            placeholder="Optional note (e.g., call at gate)"
-            className="min-h-[42px] w-full rounded-lg border border-[#cbd5e1] bg-white px-3 text-sm text-[#0b2545] dark:border-[#2a4361] dark:bg-[#071324] dark:text-[#f0f6fc]"
+            placeholder={
+              effectiveMode === 'pickup'
+                ? 'Optional note (e.g., bringing 2 empty cans)'
+                : 'Optional note (e.g., security gate contact)'
+            }
+            className="min-h-[42px] w-full rounded-xl border border-[#087CA7]/20 bg-white/85 px-3 text-sm text-[#071B35] focus:border-[#087CA7] focus:outline-none dark:border-white/15 dark:bg-[#071B35]/75 dark:text-[#eef7fb]"
           />
 
           <button
             type="submit"
-            className="min-h-[46px] w-full rounded-lg bg-[#0369a1] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#075985] dark:bg-[#0284c7] cursor-pointer"
+            className="va-gradient-cta min-h-[48px] w-full rounded-2xl px-4 py-3 text-sm font-bold text-white shadow-lg transition hover:opacity-95 active:scale-[0.99] cursor-pointer"
           >
             {t(lang, 'bookNowDemo')} · {quote ? formatInr(quote.totalAmount) : ''}
           </button>
@@ -375,10 +464,10 @@ export const BookingModule: React.FC<BookingModuleProps> = ({
           {feedback && (
             <p
               role="status"
-              className={`rounded-lg px-3.5 py-2.5 text-xs font-medium ${
+              className={`rounded-xl px-3.5 py-2.5 text-xs font-semibold ${
                 feedback.kind === 'error'
-                  ? 'border border-red-300 bg-red-50 text-red-900 dark:border-red-800 dark:bg-red-950/60 dark:text-red-200'
-                  : 'border border-emerald-300 bg-emerald-50 text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200'
+                  ? 'border border-red-300/70 bg-red-50/90 text-red-900 dark:border-red-800 dark:bg-red-950/60 dark:text-red-200'
+                  : 'border border-emerald-300/70 bg-emerald-50/90 text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200'
               }`}
             >
               {feedback.text}
@@ -388,77 +477,65 @@ export const BookingModule: React.FC<BookingModuleProps> = ({
 
         {/* Price Summary */}
         {quote && (
-          <aside className="lg:col-span-5 rounded-xl border border-[#dde6ef] bg-white p-5 space-y-4 dark:border-[#1e3552] dark:bg-[#0f2138]">
+          <aside className="va-glass lg:col-span-5 rounded-3xl p-5 space-y-4">
             <div className="flex items-start justify-between">
               <div>
-                <h2 className="text-base font-semibold text-[#0b2545] dark:text-[#f0f6fc]">Transparent Estimate</h2>
-                <p className="text-xs text-[#5b7188] dark:text-[#93adc8]">
-                  {quote.demandTier} · {quote.distanceKm} km from hub
+                <h2 className="text-base font-bold text-[#071B35] dark:text-[#eef7fb]">Transparent Estimate</h2>
+                <p className="text-xs text-[#637989] dark:text-[#8fb0c4]">
+                  {effectiveMode === 'pickup' ? 'RO Hub Self-Pickup' : `${quote.demandTier} · ${quote.distanceKm} km`}
                 </p>
               </div>
-              <span className="text-2xl font-bold text-[#0369a1] dark:text-[#38bdf8] tabular-nums">
+              <span className="text-2xl font-extrabold text-[#087CA7] dark:text-[#19C7D8] tabular-nums">
                 {formatInr(quote.unitPrice)}
               </span>
             </div>
 
-            <div className="divide-y divide-[#eef3f8] text-sm dark:divide-[#1e3552]">
+            <div className="divide-y divide-[#087CA7]/10 text-sm dark:divide-white/10">
               <div className="flex justify-between py-2">
-                <span className="text-[#475569] dark:text-[#b6c6d8]">Base rate</span>
+                <span className="text-[#637989] dark:text-[#8fb0c4]">Base rate</span>
                 <span className="font-mono tabular-nums">{formatInr(quote.baseRate)}</span>
               </div>
               {effectiveMode === 'delivery' && (
                 <>
                   <div className="flex justify-between py-2">
-                    <span className="text-[#475569] dark:text-[#b6c6d8]">Demand &amp; slot addon</span>
+                    <span className="text-[#637989] dark:text-[#8fb0c4]">Demand &amp; slot addon</span>
                     <span className="font-mono tabular-nums">+{formatInr(quote.demandAddon)}</span>
                   </div>
                   <div className="flex justify-between py-2">
-                    <span className="text-[#475569] dark:text-[#b6c6d8]">Distance addon</span>
+                    <span className="text-[#637989] dark:text-[#8fb0c4]">Distance addon</span>
                     <span className="font-mono tabular-nums">+{formatInr(quote.distanceAddon)}</span>
                   </div>
-                  {quote.stairsAddon > 0 && (
-                    <div className="flex justify-between py-2">
-                      <span className="text-[#475569] dark:text-[#b6c6d8]">Walk-up support</span>
-                      <span className="font-mono tabular-nums">+{formatInr(quote.stairsAddon)}</span>
-                    </div>
-                  )}
-                  {quote.discountAmount > 0 && (
-                    <div className="flex justify-between py-2 text-[#0f766e] dark:text-[#2dd4bf]">
-                      <span>Empty can rebate</span>
-                      <span className="font-mono tabular-nums">-{formatInr(quote.discountAmount)}</span>
-                    </div>
-                  )}
                 </>
               )}
-              <div className="flex justify-between py-2 font-semibold text-[#0b2545] dark:text-[#f0f6fc]">
-                <span>Demo Total ({qty}×)</span>
-                <span className="font-mono tabular-nums">{formatInr(quote.totalAmount)}</span>
+              <div className="flex justify-between py-2.5 text-base font-extrabold text-[#071B35] dark:text-[#eef7fb]">
+                <span>Estimated Total ({qty}×)</span>
+                <span className="font-mono text-[#087CA7] dark:text-[#19C7D8] tabular-nums">{formatInr(quote.totalAmount)}</span>
               </div>
             </div>
 
-            <p className="text-xs text-[#5b7188] dark:text-[#93adc8]">
-              Simulated Aqua Eco Fund: <strong className="text-[#0d9488] dark:text-[#2dd4bf]">{formatInr(quote.ecoFundContribution)}</strong> · Earns {quote.ecoPointsEarned} Aqua Drops
+            <p className="text-xs text-[#637989] dark:text-[#8fb0c4]">
+              Aqua Eco Fund: <strong className="text-teal-600 dark:text-[#2dd4bf]">{formatInr(quote.ecoFundContribution)}</strong> · Earns {quote.ecoPointsEarned} Aqua Drops · Prices may vary on demand.
             </p>
           </aside>
         )}
       </div>
 
       {/* Booking History */}
-      <section className="rounded-xl border border-[#dde6ef] bg-white p-5 space-y-4 dark:border-[#1e3552] dark:bg-[#0f2138]">
+      <section className="va-glass rounded-3xl p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-base font-semibold text-[#0b2545] dark:text-[#f0f6fc]">
+          <h2 className="text-base font-bold text-[#071B35] dark:text-[#eef7fb]">
             {t(lang, 'bookingHistory')} ({filteredBookings.length})
           </h2>
-          <div className="flex flex-wrap gap-1 rounded-lg bg-[#eef3f8] p-1 dark:bg-[#071324]">
+          <div className="flex flex-wrap gap-1 rounded-xl bg-[#E7F8FA]/70 p-1 dark:bg-white/5">
             {(['all', 'active', 'completed', 'cancelled'] as const).map((f) => (
               <button
                 key={f}
                 type="button"
                 onClick={() => setHistoryFilter(f)}
-                className={`min-h-[34px] rounded-md px-3 text-xs font-semibold capitalize cursor-pointer ${
+                className={`min-h-[34px] rounded-lg px-3 text-xs font-semibold capitalize cursor-pointer ${
                   historyFilter === f
-                    ? 'bg-white text-[#0b2545] shadow-xs dark:bg-[#132944] dark:text-[#f0f6fc]'
-                    : 'text-[#475569] dark:text-[#93adc8]'
+                    ? 'bg-[#071B35] text-white shadow-xs dark:bg-[#19C7D8] dark:text-[#071B35]'
+                    : 'text-[#637989] dark:text-[#9cb6c9]'
                 }`}
               >
                 {f}
@@ -468,9 +545,9 @@ export const BookingModule: React.FC<BookingModuleProps> = ({
         </div>
 
         {filteredBookings.length === 0 ? (
-          <p className="py-6 text-center text-sm text-[#5b7188] dark:text-[#93adc8]">{t(lang, 'noBookings')}</p>
+          <p className="py-6 text-center text-sm text-[#637989] dark:text-[#8fb0c4]">{t(lang, 'noBookings')}</p>
         ) : (
-          <div className="divide-y divide-[#eef3f8] dark:divide-[#1e3552]">
+          <div className="divide-y divide-[#087CA7]/10 dark:divide-white/10">
             {filteredBookings.map((b) => {
               const items = bookingItems.filter((it) => it.bookingId === b.id);
               const updates = deliveryUpdates
@@ -480,29 +557,29 @@ export const BookingModule: React.FC<BookingModuleProps> = ({
                 <article key={b.id} className="py-4 space-y-2">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
-                      <p className="text-sm font-semibold text-[#0b2545] dark:text-[#f0f6fc]">
+                      <p className="text-sm font-bold text-[#071B35] dark:text-[#eef7fb]">
                         <span className="font-mono">{b.id}</span> ·{' '}
                         {items.map((it) => `${it.qty}× ${it.productName}`).join(', ') || 'Water order'} ·{' '}
                         <span className="tabular-nums">{formatInr(b.totalAmount)}</span>
                       </p>
-                      <p className="text-xs text-[#5b7188] dark:text-[#93adc8]">
-                        {b.address} · {b.slotLabel} · <ProvenanceTag source={b.recordSource} lang={lang} />
+                      <p className="text-xs text-[#637989] dark:text-[#8fb0c4]">
+                        {b.fulfillmentMode === 'pickup' ? 'Hub Pickup' : 'Partner Delivery'} · {b.address} · {b.slotLabel} · <ProvenanceTag source={b.recordSource} lang={lang} />
                       </p>
                       {updates[0] && (
-                        <p className="text-xs text-[#475569] dark:text-[#b6c6d8] mt-1">
+                        <p className="text-xs text-[#142D40] dark:text-[#b6c6d8] mt-1 opacity-85">
                           Latest: {updates[0].message}
                         </p>
                       )}
                     </div>
                     <div className="flex items-center gap-3">
-                      <span className={`text-xs font-semibold capitalize ${bookingStatusStyle(b.status)}`}>
+                      <span className={`text-xs font-bold capitalize ${bookingStatusStyle(b.status)}`}>
                         {b.status.replace(/_/g, ' ')}
                       </span>
                       {b.status === 'pending' && (
                         <button
                           type="button"
                           onClick={() => void onCancelBooking(b.id)}
-                          className="min-h-[34px] rounded-md border border-red-300 px-2.5 text-xs font-semibold text-red-700 hover:bg-red-50 dark:border-red-800 dark:text-red-300 cursor-pointer"
+                          className="min-h-[34px] rounded-xl border border-red-300/80 px-2.5 text-xs font-semibold text-red-700 hover:bg-red-50 dark:border-red-800 dark:text-red-300 cursor-pointer"
                         >
                           {t(lang, 'cancelBooking')}
                         </button>
@@ -515,6 +592,8 @@ export const BookingModule: React.FC<BookingModuleProps> = ({
           </div>
         )}
       </section>
+      </>
+      )}
     </div>
   );
 };

@@ -3,8 +3,10 @@ import {
   Activity,
   AlertTriangle,
   Bell,
+  CloudSun,
   Download,
   Droplets,
+  FileText,
   MapPin,
   Monitor,
   Moon,
@@ -27,6 +29,7 @@ import type {
   UserRole,
 } from '../../types/v2';
 import { ProvenanceTag } from '../common/ProvenanceTag';
+import { TermsModal } from '../common/TermsModal';
 import { GlassCard, GlassServiceCard, GlassStatusChip } from '../ui/GlassPrimitives';
 
 interface NotificationsViewProps {
@@ -130,6 +133,7 @@ export const ProfilePreferences: React.FC<ProfilePreferencesProps> = ({
 }) => {
   const [nameInput, setNameInput] = useState(profile.name);
   const [confirmingReset, setConfirmingReset] = useState(false);
+  const [termsOpen, setTermsOpen] = useState(false);
   const [status, setStatus] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement | null>(null);
   const lang = prefs.language;
@@ -169,7 +173,7 @@ export const ProfilePreferences: React.FC<ProfilePreferencesProps> = ({
               </h1>
               <p className="text-xs text-[#637989] dark:text-[#8fb0c4]">
                 {activeLocality ? (te ? activeLocality.nameTe : activeLocality.nameEn) : 'Visakhapatnam'} ·{' '}
-                {prefs.activeRole.charAt(0).toUpperCase() + prefs.activeRole.slice(1)} (Demo)
+                {prefs.activeRole.charAt(0).toUpperCase() + prefs.activeRole.slice(1)}
               </p>
             </div>
           </div>
@@ -194,6 +198,13 @@ export const ProfilePreferences: React.FC<ProfilePreferencesProps> = ({
           {te ? 'మరిన్ని సేవలు & సాధనాలు' : 'Explore Services & Tools'}
         </h2>
         <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+          <GlassServiceCard
+            title={t(lang, 'navWeather')}
+            subtitle={te ? 'ప్రత్యక్ష వాతావరణం, 7 రోజుల అంచనా & IMD లింక్‌లు' : 'Live forecast, rain intelligence & IMD links'}
+            icon={CloudSun}
+            accent="cyan"
+            onClick={() => onNavigate('weather')}
+          />
           <GlassServiceCard
             title={t(lang, 'navMap')}
             subtitle={te ? 'విశాఖ RO హబ్స్, సప్లయర్ల మ్యాప్' : 'OpenStreetMap of hubs, suppliers & reports'}
@@ -232,14 +243,14 @@ export const ProfilePreferences: React.FC<ProfilePreferencesProps> = ({
           />
           <GlassServiceCard
             title={t(lang, 'navSupplierPortal')}
-            subtitle={te ? 'డెలివరీ క్యూ, వాహనాలు & ధరలు' : 'Fleet, pricing & delivery queue demo'}
+            subtitle={te ? 'డెలివరీ క్యూ, వాహనాలు & ధరలు' : 'Fleet, pricing & fulfillment queue'}
             icon={Store}
             accent="navy"
             onClick={() => onNavigate('supplier_portal')}
           />
           <GlassServiceCard
             title={t(lang, 'navAdmin')}
-            subtitle={te ? 'ప్రాంతాల స్థితి & మోడరేషన్ డెమో' : 'Locality matrix, moderation & charts'}
+            subtitle={te ? 'ప్రాంతాల స్థితి & మోడరేషన్' : 'Locality matrix, moderation & analytics'}
             icon={Shield}
             accent="navy"
             onClick={() => onNavigate('admin_demo')}
@@ -311,7 +322,7 @@ export const ProfilePreferences: React.FC<ProfilePreferencesProps> = ({
 
           <label className="block space-y-1.5">
             <span className="text-xs font-semibold text-[#637989] dark:text-[#9cb6c7]">
-              {te ? 'డెమో పాత్ర' : 'Demo Role'}
+              {te ? 'యాప్ వీక్షణ పాత్ర' : 'Active Role'}
             </span>
             <select
               value={prefs.activeRole}
@@ -321,7 +332,7 @@ export const ProfilePreferences: React.FC<ProfilePreferencesProps> = ({
               <option value="resident">{t(lang, 'roleResident')}</option>
               <option value="supplier">{t(lang, 'roleSupplier')}</option>
               <option value="moderator">{t(lang, 'roleModerator')}</option>
-              <option value="admin">{t(lang, 'roleAdmin')} (Local Demo)</option>
+              <option value="admin">{t(lang, 'roleAdmin')}</option>
             </select>
           </label>
 
@@ -421,7 +432,7 @@ export const ProfilePreferences: React.FC<ProfilePreferencesProps> = ({
                 type="button"
                 onClick={() => {
                   setConfirmingReset(false);
-                  void onResetDemo().then(() => setStatus('Demo data restored cleanly.'));
+                  void onResetDemo().then(() => setStatus('Local data restored cleanly.'));
                 }}
                 className="min-h-[44px] rounded-2xl bg-rose-600 px-4 text-xs font-semibold text-white cursor-pointer"
               >
@@ -444,6 +455,30 @@ export const ProfilePreferences: React.FC<ProfilePreferencesProps> = ({
           </p>
         )}
       </GlassCard>
+
+      {/* Terms, Pricing Notice & Copyright */}
+      <GlassCard className="flex flex-wrap items-center justify-between gap-4 p-5">
+        <div className="space-y-1">
+          <h2 className="flex items-center gap-2 text-sm font-bold text-[#071B35] dark:text-[#eef7fb]">
+            <FileText className="h-4 w-4 text-[#087CA7] dark:text-[#19C7D8]" />
+            {te ? 'నిబంధనలు, షరతులు & కాపీరైట్' : 'Terms & Conditions & Copyright'}
+          </h2>
+          <p className="text-xs text-[#637989] dark:text-[#8fb0c4]">
+            {te
+              ? 'ధరలు డిమాండ్ ఆధారంగా మారవచ్చు · © 2026 వైజాగ్ ఆక్వా.'
+              : 'Prices may vary on demand · Prototype preview · © 2026 Vizag Aqua.'}
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => setTermsOpen(true)}
+          className="min-h-[40px] rounded-2xl border border-[#087CA7]/25 bg-[#E7F8FA]/70 px-4 text-xs font-bold text-[#087CA7] hover:bg-[#E7F8FA] dark:border-[#19C7D8]/30 dark:bg-[#087CA7]/20 dark:text-[#7de6f0] cursor-pointer"
+        >
+          {te ? 'వివరాలు చూడండి' : 'View Terms'}
+        </button>
+      </GlassCard>
+
+      <TermsModal open={termsOpen} lang={lang} onClose={() => setTermsOpen(false)} />
     </div>
   );
 };

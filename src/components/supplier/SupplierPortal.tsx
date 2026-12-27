@@ -53,10 +53,10 @@ interface SupplierPortalProps {
 }
 
 const NEXT_ACTIONS: { status: BookingStatus; label: string; msg: string }[] = [
-  { status: 'accepted', label: 'Accept', msg: 'Supplier accepted demo booking.' },
+  { status: 'accepted', label: 'Accept', msg: 'Supplier accepted booking.' },
   { status: 'preparing', label: 'Preparing', msg: 'Water cans / tanker being prepared at hub.' },
-  { status: 'out_for_delivery', label: 'Dispatch', msg: 'Dispatched locally (demo status update).' },
-  { status: 'completed', label: 'Complete', msg: 'Demo delivery completed.' },
+  { status: 'out_for_delivery', label: 'Dispatch', msg: 'Dispatched from supplier hub.' },
+  { status: 'completed', label: 'Complete', msg: 'Fulfillment completed.' },
   { status: 'rejected', label: 'Reject', msg: 'Supplier unavailable for selected slot.' },
 ];
 
@@ -145,12 +145,12 @@ export const SupplierPortal: React.FC<SupplierPortalProps> = ({
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 className="text-2xl font-bold tracking-tight text-[#0b2545] dark:text-[#f0f6fc]">
-            {lang === 'te' ? 'సప్లయర్ హబ్ (లోకల్ డెమో)' : 'Supplier Hub (Local Demo)'}
+            {lang === 'te' ? 'సప్లయర్ హబ్' : 'Supplier Hub'}
           </h2>
           <p className="mt-1 text-sm text-[#5b7188] dark:text-[#93adc8]">
             {lang === 'te'
               ? 'వాహనాలు, ధరలు, బుకింగ్ క్యూ మరియు లభ్యత క్యాలెండర్‌ను నిర్వహించండి.'
-              : 'Manage fleet, pricing, delivery areas, unavailable dates, and demo booking queue.'}
+              : 'Manage fleet, pricing, delivery areas, unavailable dates, and booking queue.'}
           </p>
         </div>
 
@@ -244,7 +244,7 @@ export const SupplierPortal: React.FC<SupplierPortalProps> = ({
         <div className="space-y-4">
           {activeQueue.length === 0 ? (
             <div className="rounded-xl border border-[#d8e3ee] bg-white p-8 text-center text-sm text-[#5b7188] dark:border-[#1e3552] dark:bg-[#0f2138] dark:text-[#93adc8]">
-              No active bookings in queue. Place a demo order in Book Water to test fulfillment.
+              No active bookings in queue. Place an order in Book Water to see fulfillment updates here.
             </div>
           ) : (
             activeQueue.map((b) => {
@@ -279,7 +279,7 @@ export const SupplierPortal: React.FC<SupplierPortalProps> = ({
                       <div className="text-lg font-bold tabular-nums text-[#0b2545] dark:text-[#f0f6fc]">
                         {formatInr(b.totalAmount)}
                       </div>
-                      <div className="text-[11px] text-[#5b7188] dark:text-[#93adc8]">Simulated</div>
+                      <div className="text-[11px] text-[#5b7188] dark:text-[#93adc8]">Estimated</div>
                     </div>
                   </div>
 
@@ -546,7 +546,7 @@ export const SupplierPortal: React.FC<SupplierPortalProps> = ({
             <div className="space-y-2 pt-1">
               {supplier.unavailableDates.length === 0 ? (
                 <p className="text-xs text-[#5b7188] dark:text-[#93adc8]">
-                  All upcoming dates are open for demo orders.
+                  All upcoming dates are open for bookings.
                 </p>
               ) : (
                 supplier.unavailableDates.map((d) => (
@@ -633,7 +633,7 @@ export const SupplierPortal: React.FC<SupplierPortalProps> = ({
             await onRegisterSupplier({
               businessName: regBiz.trim(),
               ownerName: regOwner.trim(),
-              phoneDisplay: regPhone.trim() || '+91 98480 00000 (Demo)',
+              phoneDisplay: regPhone.trim() || '+91 98480 00000',
               address: regAddr.trim() || 'Visakhapatnam',
               serviceLocalityIds: regLocIds.length ? regLocIds : ['LOC-MDW'],
               waterTypes: regWaterTypes.length ? regWaterTypes : ['ro_drinking'],
@@ -648,10 +648,10 @@ export const SupplierPortal: React.FC<SupplierPortalProps> = ({
           className="max-w-2xl space-y-4 rounded-xl border border-[#d8e3ee] bg-white p-5 dark:border-[#1e3552] dark:bg-[#0f2138]"
         >
           <h4 className="font-semibold text-[#0b2545] dark:text-[#f0f6fc]">
-            Local Supplier Registration (Demo Only)
+            Supplier Registration
           </h4>
           <p className="text-xs text-[#5b7188] dark:text-[#93adc8]">
-            Adds a new supplier record to this device&apos;s IndexedDB catalogue. No verification backend is connected.
+            Adds a new supplier record to this device&apos;s local catalogue.
           </p>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <input
@@ -674,7 +674,7 @@ export const SupplierPortal: React.FC<SupplierPortalProps> = ({
               type="text"
               value={regPhone}
               onChange={(e) => setRegPhone(e.target.value)}
-              placeholder="Masked / Demo Phone"
+              placeholder="Contact Phone"
               className="rounded-lg border border-[#d8e3ee] bg-[#f6f9fc] px-3 py-2 text-sm dark:border-[#1e3552] dark:bg-[#071324] dark:text-[#f0f6fc]"
             />
             <input
@@ -744,7 +744,7 @@ export const SupplierPortal: React.FC<SupplierPortalProps> = ({
             type="submit"
             className="rounded-lg bg-[#0369a1] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#025686] dark:bg-[#38bdf8] dark:text-[#071324]"
           >
-            Register Demo Supplier
+            Register Supplier
           </button>
         </form>
       )}

@@ -4,6 +4,7 @@ import {
   AlertTriangle,
   Bell,
   BookOpen,
+  CloudSun,
   Compass,
   Droplets,
   MapPin,
@@ -20,6 +21,7 @@ import { t } from '../i18n/translations';
 import type { AppSection, Language, ThemeMode } from '../types/v2';
 import { OfflineIndicator } from './OfflineIndicator';
 import { PWAInstallButton } from './PWAInstallButton';
+import { TermsModal } from './common/TermsModal';
 
 interface AppShellProps {
   lang: Language;
@@ -48,6 +50,7 @@ const PRIMARY_NAV: NavItem[] = [
 ];
 
 const UTILITY_NAV: NavItem[] = [
+  { id: 'weather', labelKey: 'navWeather', icon: CloudSun },
   { id: 'map', labelKey: 'navMap', icon: MapPin },
   { id: 'intelligence', labelKey: 'navIntelligence', icon: Activity },
   { id: 'suppliers', labelKey: 'navSuppliers', icon: Truck },
@@ -69,6 +72,7 @@ export const AppShell: React.FC<AppShellProps> = ({
   children,
 }) => {
   const te = lang === 'te';
+  const [termsOpen, setTermsOpen] = React.useState(false);
 
   const isPrimaryActive = (id: AppSection) => {
     if (activeSection === id) return true;
@@ -202,13 +206,13 @@ export const AppShell: React.FC<AppShellProps> = ({
         {children}
       </main>
 
-      {/* Modern Footer: Get APK + Demo Mode Notice (Ideal bottom placement) */}
+      {/* Modern Footer: Get APK + Terms, Copyright & Prototype Notice */}
       <footer className="mx-auto max-w-7xl px-4 pb-28 pt-4 sm:px-6 lg:pb-12">
         <div className="va-glass rounded-3xl p-6 sm:p-7">
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div className="max-w-xl space-y-2">
               <div className="inline-flex items-center gap-2 rounded-full border border-[#087CA7]/20 bg-[#E7F8FA] px-3 py-1 text-[11px] font-bold text-[#087CA7] dark:border-[#19C7D8]/30 dark:bg-[#087CA7]/25 dark:text-[#7de6f0]">
-                {te ? 'లోకల్-ఫస్ట్ డెమో మోడ్' : 'Local-First Demo Mode'}
+                {te ? 'ప్రోటోటైప్ · లోకల్-ఫస్ట్ ప్రివ్యూ' : 'Prototype · Local-First Preview'}
               </div>
               <h2 className="text-base font-bold text-[#071B35] dark:text-[#eef7fb]">
                 {te
@@ -226,7 +230,7 @@ export const AppShell: React.FC<AppShellProps> = ({
           </div>
 
           <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#087CA7]/10 pt-4 text-xs text-[#637989] dark:border-white/10 dark:text-[#8fb0c4]">
-            <span>Visakhapatnam · Civic-Tech Water &amp; Conservation Platform</span>
+            <span>© 2026 Vizag Aqua. All rights reserved.</span>
             <div className="flex flex-wrap gap-4">
               {UTILITY_NAV.slice(0, 4).map((item) => (
                 <button
@@ -240,6 +244,13 @@ export const AppShell: React.FC<AppShellProps> = ({
               ))}
               <button
                 type="button"
+                onClick={() => setTermsOpen(true)}
+                className="font-semibold text-[#087CA7] hover:underline dark:text-[#7de6f0] cursor-pointer"
+              >
+                {te ? 'నిబంధనలు & కాపీరైట్' : 'Terms & Conditions'}
+              </button>
+              <button
+                type="button"
                 onClick={() => onSelectSection('profile')}
                 className="font-medium hover:text-[#087CA7] dark:hover:text-[#19C7D8] cursor-pointer"
               >
@@ -247,8 +258,15 @@ export const AppShell: React.FC<AppShellProps> = ({
               </button>
             </div>
           </div>
+          <p className="mt-2.5 text-[11px] text-[#637989]/85 dark:text-[#8fb0c4]/80">
+            {te
+              ? 'ధరలు డిమాండ్, దూరం & పార్ట్‌నర్ లభ్యత ఆధారంగా మారవచ్చు. పూర్తి వివరాలకు నిబంధనలు & షరతులు చూడండి.'
+              : 'Prices may vary based on demand, distance, slot, and partner availability. See Terms & Conditions for details.'}
+          </p>
         </div>
       </footer>
+
+      <TermsModal open={termsOpen} lang={lang} onClose={() => setTermsOpen(false)} />
 
       {/* Mobile Floating Translucent Bottom Navigation Dock */}
       <nav

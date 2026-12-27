@@ -78,7 +78,7 @@ export const AdminDemoView: React.FC<AdminDemoViewProps> = ({
   const [qPh, setQPh] = useState(7.3);
   const [qCl, setQCl] = useState(0.25);
   const [qTurb, setQTurb] = useState(0.4);
-  const [qSource, setQSource] = useState('Local Test Kit (Demo)');
+  const [qSource, setQSource] = useState('Local Test Kit');
   const [qNotes, setQNotes] = useState('');
 
   // CMS form
@@ -194,7 +194,7 @@ export const AdminDemoView: React.FC<AdminDemoViewProps> = ({
 
           <div className="rounded-xl border border-[#d8e3ee] bg-white p-5 dark:border-[#1e3552] dark:bg-[#0f2138]">
             <h3 className="text-sm font-semibold text-[#0b2545] dark:text-[#f0f6fc]">
-              Bookings by Status (Simulated)
+              Bookings by Status
             </h3>
             <div className="mt-4 h-64">
               {bookingsByStatus.length === 0 ? (
@@ -404,7 +404,7 @@ export const AdminDemoView: React.FC<AdminDemoViewProps> = ({
               <select
                 value={b.status}
                 onChange={(e) =>
-                  onUpdateBookingStatus(b.id, e.target.value as BookingStatus, `Admin Demo set status to ${e.target.value}.`)
+                  onUpdateBookingStatus(b.id, e.target.value as BookingStatus, `Admin Console set status to ${e.target.value}.`)
                 }
                 className={`rounded-lg border border-[#d8e3ee] bg-[#f6f9fc] px-3 py-1.5 text-xs font-semibold dark:border-[#1e3552] dark:bg-[#071324] ${bookingStatusStyle(b.status)}`}
               >
@@ -455,7 +455,7 @@ export const AdminDemoView: React.FC<AdminDemoViewProps> = ({
                 chlorineMgL: qCl,
                 turbidityNtu: qTurb,
                 testedAt: new Date().toISOString(),
-                sourceLabel: qSource.trim() || 'Local Test Kit (Demo)',
+                sourceLabel: qSource.trim() || 'Local Test Kit',
                 notes: qNotes.trim(),
               });
               setQNotes('');

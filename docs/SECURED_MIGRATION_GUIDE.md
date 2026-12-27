@@ -11,7 +11,7 @@ Everything in Vizag Aqua V2 is isolated behind clean local-first repositories:
 - **Web App (Today)**: React 19 + TypeScript + Vite + Tailwind CSS v4 + `vite-plugin-pwa` (zero backend DB, zero API routes — structured data in **IndexedDB** via `src/services/idbStore.ts`, preferences in **`localStorage`** via `src/services/preferences.ts`, seed data in `public/data/vizag_seed_v2.json`)
 - **Native Android App (Today)**: Complete Kotlin + Jetpack Compose project inside `/android-kotlin/` using **Room**, **DataStore**, **WorkManager**, and `assets/data/vizag_seed_v2.json` (build APK via Android Studio or `.github/workflows/build-android-apk.yml`)
 - **Maps**: Leaflet + OpenStreetMap tiles (BSD / ODbL — zero API keys)
-- **Pricing Engine**: `src/lib/pricing.ts` (transparent ₹15 pickup, ₹20–₹30 demand-priced delivery, tanker pricing)
+- **Pricing Engine**: `src/lib/pricing.ts` (flat ₹15 RO hub self-pickup, tanker pricing, plus tiered B2B / gated community partner-delivery quotes in `B2BMarketplace.tsx`)
 
 Because all reads/writes pass through `src/services/idbStore.ts` on web (and `VizagAquaDatabase` DAOs in `android-kotlin/`), **moving to a real secured database or auth provider later requires replacing only the repository layer**, without rewriting UI screens.
 
@@ -57,7 +57,7 @@ Because all reads/writes pass through `src/services/idbStore.ts` on web (and `Vi
 Never trust a price sent from the user's phone once real money flows:
 
 1. Client sends only `{ productId, mode, qty, hubId, slot, returnedEmptyCan }`.
-2. Backend (Edge Function / Express route) fetches current hub demand & calculates the exact `₹15` pickup or `₹20–₹30` delivery price.
+2. Backend (Edge Function / Express route) validates whether the order is a flat `₹15` hub self-pickup or a partner-delivered B2B / gated community / tanker order and recalculates unit pricing server-side.
 3. Backend creates a Razorpay Order (`amount` in paise) and returns `order_id`.
 4. After UPI payment succeeds, **verify the HMAC-SHA256 webhook signature** on the server using `RAZORPAY_WEBHOOK_SECRET` before marking the order `paid`.
 5. Keep **Cash / UPI on Handover** enabled for first-time customers in Vizag to maximize trust.
@@ -111,10 +111,10 @@ npx cap sync
 
 ## 5. Revenue & Sustainability Guardrails (Vizag Model)
 
-1. **₹15 Self-Pickup Flywheel**: Zero rider cost, high repeat frequency, brings foot traffic directly to partner RO hubs, cuts 100% last-mile fuel emissions.
+1. **₹15 Self-Pickup Flywheel**: Zero rider cost, high repeat frequency, brings foot traffic directly to partner RO hubs, cuts 100% last-mile fuel emissions (no individual home delivery).
    - Typical split on ₹15: ₹9 RO plant + maintenance · ₹3 hub partner margin · ₹2 platform fee · ₹1 Aqua Eco Fund (leak fixes & RWH grants).
-2. **₹20–₹30 Demand-Priced Home Delivery**: Fair transparent surge encourages flexible households to shift to off-peak hours (₹20–₹22) while paying riders properly during Vizag summer spikes (₹27–₹30).
-   - Typical split on ₹25 avg delivery: ₹9 water cost · ₹10 rider delivery payout · ₹4 platform margin · ₹1 hub handling · ₹1 Aqua Eco Fund.
+2. **Partner Delivery for Companies & Gated Communities (B2B)**: Instead of costly single-can home deliveries, verified suppliers and local delivery partners fulfill consolidated bulk drops to IT parks, offices, apartments, gated communities, hotels, hospitals, and events.
+   - Tiered bulk 20L can estimates: ₹22 (1–49), ₹19 (50–199), ₹16 (200+ / monthly contract).
 3. **High-Margin Growth Engines**:
    - **Monthly Can Subscription Pass** (30 cans locked rate, guaranteed morning slot, predictable recurring cash flow).
    - **Apartment / RWA Tanker Pooling** (commission ₹50–₹120 per 5k/10k L tanker + digital meter receipt).

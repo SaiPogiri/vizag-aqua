@@ -17,7 +17,7 @@ npm run build   # Vite production build + PWA manifest & service worker generati
 - [ ] Offline banner displays cleanly when connectivity drops; app shell stays usable.
 
 ### Modules
-- [ ] **Resident**: Book ₹15 RO hub pickup, ₹20–₹30 demand-priced delivery, and tanker; rapid double-click blocked by idempotency key; filter history; cancel pending booking; submit supplier review; report shortage/leakage.
+- [ ] **Hub Pickup, B2B & Partner Onboarding**: Verify individual 20L RO cans are flat ₹15 Hub Self-Pickup (no home delivery toggle); book partner-delivered tanker; submit B2B / Gated Community quote with volume tier & GST estimate; verify quote tracker persistence; register a Delivery Partner / Supplier and confirm it appears in the Supplier Directory; rapid double-click blocked by idempotency key.
 - [ ] **Aqua Communities**: Switch Colony/Apartment/Ward filters; join/leave community; create post/comment; react/confirm; vote in poll; calculate shared tanker contribution per household; flag & moderate post.
 - [ ] **Supplier**: Register/update profile; add/toggle vehicle capacity; edit product pricing; toggle availability dates; accept/progress/complete/reject booking with timeline updates.
 - [ ] **Admin Demo**: Verify local-demo notice; update locality water status; toggle supplier verified-sample flag; resolve water report; moderate flagged post; create/toggle conservation content; inspect Recharts analytics.

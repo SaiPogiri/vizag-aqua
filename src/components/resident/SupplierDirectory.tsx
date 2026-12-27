@@ -58,7 +58,7 @@ export const SupplierDirectory: React.FC<SupplierDirectoryProps> = ({
         <div>
           <h1 className="text-2xl font-bold text-[#0b2545] dark:text-[#f0f6fc]">Supplier Directory</h1>
           <p className="text-sm text-[#475569] dark:text-[#b6c6d8]">
-            Demo local RO plants and tanker operators across Visakhapatnam
+            Verified-style local RO plants and tanker operators across Visakhapatnam
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -110,7 +110,7 @@ export const SupplierDirectory: React.FC<SupplierDirectoryProps> = ({
                 </div>
                 <p className="text-xs text-[#475569] dark:text-[#b6c6d8]">{s.availabilityNote}</p>
                 <p className="text-xs text-[#5b7188] dark:text-[#93adc8]">
-                  Hours: {s.operatingHours} · {s.isOnline ? 'Accepting Demo Orders' : 'Paused'} ·{' '}
+                  Hours: {s.operatingHours} · {s.isOnline ? 'Accepting Bookings' : 'Paused'} ·{' '}
                   {sVehicles.length > 0 ? `${sVehicles.map((v) => `${v.capacityLiters}L`).join(', ')}` : 'Counter Refill'}
                 </p>
 

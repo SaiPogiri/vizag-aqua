@@ -328,6 +328,7 @@ export type AppSection =
   | 'suppliers'
   | 'reports'
   | 'alerts'
+  | 'weather'
   | 'profile'
   | 'supplier_portal'
   | 'admin_demo';

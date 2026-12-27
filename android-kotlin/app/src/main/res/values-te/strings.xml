@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">వైజాగ్ ఆక్వా</string>
-    <string name="demo_banner">లోకల్-ఫస్ట్ డెమో · డేటా ఈ ఫోన్‌లోనే ఉంటుంది · నమూనా డేటా నిజమైన చెల్లింపులు కాదు.</string>
+    <string name="demo_banner">ప్రోటోటైప్ · లోకల్-ఫస్ట్ ప్రివ్యూ · డేటా ఈ ఫోన్‌లోనే ఉంటుంది · ధరలు డిమాండ్ ఆధారంగా మారవచ్చు.</string>
     <string name="nav_home">హోమ్</string>
     <string name="nav_book">బుకింగ్</string>
     <string name="nav_communities">సమూహాలు</string>
     <string name="nav_intel">సమాచారం</string>
     <string name="nav_more">మరిన్ని</string>
     <string name="hero_title">విశాఖపట్నం కోసం స్వచ్ఛమైన తాగునీరు &amp; నీటి సంరక్షణ.</string>
-    <string name="hero_subtitle">RO హబ్ వద్ద ₹15 పికప్, ₹20–₹30 హోమ్ డెలివరీ, ట్యాంకర్ బుకింగ్, లీక్ నివేదికలు మరియు ఆక్వా కమ్యూనిటీలు.</string>
-    <string name="single_device_notice">సింగిల్-డివైస్ లోకల్ డెమో: పోస్ట్‌లు మరియు ఓట్లు ఈ ఫోన్‌లోని Room డేటాబేస్‌లోనే సేవ్ అవుతాయి.</string>
-    <string name="admin_notice">లోకల్ అడ్మిన్ డెమో మాత్రమే — సురక్షిత ప్రొడక్షన్ అడ్మిన్ ప్యానెల్ కాదు.</string>
+    <string name="hero_subtitle">వ్యక్తుల కోసం RO హబ్ వద్ద ₹15 పికప్, కంపెనీలు &amp; గేటెడ్ కమ్యూనిటీలకు పార్ట్‌నర్ బల్క్ డెలివరీ, ట్యాంకర్లు &amp; ఆక్వా కమ్యూనిటీలు.</string>
+    <string name="single_device_notice">కమ్యూనిటీ పోస్ట్‌లు మరియు ఓట్లు ఈ ఫోన్‌లోని Room డేటాబేస్‌లో సురక్షితంగా సేవ్ అవుతాయి.</string>
+    <string name="admin_notice">లోకల్ అడ్మిన్ కన్సోల్ — ప్రోటోటైప్ ప్రివ్యూ మోడ్.</string>
+    <string name="copyright_notice">© 2026 Vizag Aqua. All rights reserved.</string>
 </resources>

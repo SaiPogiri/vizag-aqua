@@ -17,13 +17,17 @@
 src/
 ├── types/
 │   ├── v2.ts                            # Core 16-entity schemas & enums
-│   └── awareness.ts                     # Aqua Awareness module schemas
+│   ├── awareness.ts                     # Aqua Awareness module schemas
+│   └── weather.ts                       # Provider-independent weather & advisory types
 ├── i18n/translations.ts                 # English & Telugu (en / te) dictionary (5-area IA)
-├── lib/pricing.ts                       # Haversine distance & ₹15 / ₹20–₹30 engine
+├── lib/pricing.ts                       # Haversine distance, ₹15 hub pickup & tanker pricing engine
 ├── services/
 │   ├── preferences.ts                   # localStorage prefs (Light/Dark/System, EN/TE, Large Text)
 │   ├── idbStore.ts                      # IndexedDB v2 store, v1 migration, export/import
-│   └── awarenessStore.ts                # IndexedDB vizag_aqua_awareness_v1 loader & progress store
+│   ├── awarenessStore.ts                # IndexedDB vizag_aqua_awareness_v1 loader & progress store
+│   ├── weatherProviders.ts              # Open-Meteo adapter (forecast, ERA5 archive, geocoding)
+│   ├── weatherService.ts                # Caching, offline/stale states, GPS helper, IMD links, tips
+│   └── aquaBuddyEngine.ts               # Offline open-source EN/TE chatbot trained on Vizag data
 ├── hooks/
 │   ├── useOnlineStatus.ts               # Browser connectivity listener
 │   └── usePWAInstall.ts                 # Web install prompt + iOS Safari guide
@@ -33,8 +37,15 @@ src/
 │   ├── AppShell.tsx                     # Frosted top bar, mobile floating dock, bottom APK/demo footer
 │   ├── OfflineIndicator.tsx             # Offline connectivity notice
 │   ├── PWAInstallButton.tsx             # Direct ./vizag-aqua.apk HEAD check + download
-│   ├── common/ProvenanceTag.tsx         # Sample / User / Verified labels
-│   ├── resident/                        # Discover Bento Home, Booking, Suppliers, Reports, Alerts, My Aqua
+│   ├── common/
+│   │   ├── ProvenanceTag.tsx            # Sample / User / Verified labels
+│   │   ├── TermsModal.tsx               # EN/TE Terms, dynamic pricing, fulfillment & copyright modal
+│   │   └── AnimatedSplash.tsx           # Floating logo + concentric water ripple launch intro
+│   ├── chatbot/
+│   │   └── AquaBuddyWidget.tsx          # Compact 48px icon-only mascot launcher & glass chat drawer
+│   ├── resident/                        # Discover Bento Home, Booking (Pickup/B2B/Partner),
+│   │                                    # B2BMarketplace, Suppliers, Reports, Alerts, My Aqua
+│   ├── weather/                         # WeatherCompactCard, AquaWeatherView, WeatherIcon
 │   ├── awareness/                       # Aqua Awareness Hub, home guides, RWH calculator, quizzes, challenges
 │   ├── communities/                     # Colony/Apartment/Ward communities & tanker splitter
 │   ├── supplier/                        # Registration, vehicles, pricing, queue, reviews
@@ -53,20 +64,29 @@ app/src/main/
 ├── assets/data/
 │   ├── vizag_seed_v2.json               # Core V2 seed dataset (exact mirror of Web)
 │   └── aqua_awareness_v1.json           # Awareness dataset (exact mirror of Web)
-├── res/values/strings.xml               # English strings
-├── res/values-te/strings.xml            # Telugu strings
+├── res/
+│   ├── drawable/                        # aqua_buddy_mascot.png & vizag_aqua_logo.png
+│   ├── mipmap-anydpi-v26/               # Adaptive ic_launcher.xml & ic_launcher_round.xml
+│   ├── mipmap-mdpi..xxxhdpi/            # Density-scaled launcher icons & adaptive foregrounds
+│   ├── values/                          # English strings.xml & ic_launcher_background color
+│   └── values-te/strings.xml            # Telugu strings
 └── java/in/vizagaqua/app/
-    ├── MainActivity.kt                  # enableEdgeToEdge(), Light/Dark/System theme resolver
+    ├── MainActivity.kt                  # enableEdgeToEdge(), Light/Dark/System, AnimatedSplashScreen
     ├── data/
     │   ├── Models.kt                    # Room entities, DAOs, VizagAquaDatabase
     │   ├── AwarenessModels.kt           # Awareness dataset loader & DataStore progress store
+    │   ├── WeatherService.kt            # Open-Meteo adapter, DataStore cache & water advisories
+    │   ├── AquaBuddyEngine.kt           # Offline open-source EN/TE chatbot engine
     │   ├── PreferencesStore.kt          # DataStore Preferences (themeMode, language, largeText)
     │   └── SeedLoader.kt                # JSON seed importer & v1 migration
     ├── work/
     │   └── LocalMaintenanceWorker.kt    # WorkManager deferred local checks
     └── ui/
         ├── Theme.kt                     # V3 tokens (#071B35, #087CA7, #19C7D8, #E7F8FA, #F4FAFC)
-        ├── VizagAquaScreens.kt          # 5-area shell (Discover, Book, Community, Learn, My Aqua)
+        ├── AnimatedSplashScreen.kt      # Animated logo + concentric ripple + title splash intro
+        ├── AquaBuddyOverlay.kt          # Compact 48dp icon-only mascot FAB & ModalBottomSheet chat
+        ├── VizagAquaScreens.kt          # 5-area shell, 3-mode Booking, Terms/Copyright dialog & Prototype footer
+        ├── WeatherScreen.kt             # CompactWeatherRow & full Weather/Rain/Alerts screen
         └── AwarenessScreen.kt           # Native Aqua Awareness screens & RWH calculator
 ```
 
@@ -74,3 +94,4 @@ app/src/main/
 
 - `vite.config.ts` sets `base: './'` so assets, JSON seeds, PWA icons, and `./vizag-aqua.apk` resolve correctly on both root domains and `/vizag-aqua/`.
 - Workbox precaches JS/CSS/HTML/SVG/JSON (`maximumFileSizeToCacheInBytes: 5 MiB`), caches OpenStreetMap tiles with `StaleWhileRevalidate`, and excludes `.apk` files from `navigateFallback` via `navigateFallbackDenylist: [/^\/api\//, /\.apk$/i]`.
+- Legal, dynamic pricing (*prices may vary on demand*), fulfillment policy, and `© 2026 Vizag Aqua. All rights reserved.` live in `docs/TERMS_AND_PRIVACY.md` and are surfaced via `TermsModal.tsx` (Web) and the `AlertDialog` in `MoreScreen` (Android).

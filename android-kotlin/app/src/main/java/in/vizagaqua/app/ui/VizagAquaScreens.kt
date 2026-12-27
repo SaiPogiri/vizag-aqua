@@ -1,6 +1,11 @@
 package `in`.vizagaqua.app.ui
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -11,11 +16,17 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BrightnessAuto
+import androidx.compose.material.icons.filled.CloudQueue
 import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.Groups
@@ -23,6 +34,7 @@ import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.WaterDrop
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -54,8 +66,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import `in`.vizagaqua.app.R
 import `in`.vizagaqua.app.data.AppPrefs
 import `in`.vizagaqua.app.data.BookingEntity
 import `in`.vizagaqua.app.data.CommunityEntity
@@ -69,6 +84,8 @@ import `in`.vizagaqua.app.data.ProductEntity
 import `in`.vizagaqua.app.data.SupplierEntity
 import `in`.vizagaqua.app.data.WaterQualityEntity
 import `in`.vizagaqua.app.data.WaterReportEntity
+import `in`.vizagaqua.app.data.WeatherLoadState
+import `in`.vizagaqua.app.data.WeatherLocationModel
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -99,6 +116,11 @@ fun VizagAquaApp(
     content: List<ContentEntity>,
     awarenessDataset: AwarenessDataset?,
     awarenessProgress: AwarenessProgress,
+    weatherLocation: WeatherLocationModel,
+    weatherState: WeatherLoadState,
+    weatherLoading: Boolean,
+    onSelectWeatherLocation: (WeatherLocationModel) -> Unit,
+    onRefreshWeather: () -> Unit,
     onSaveAwarenessProgress: (AwarenessProgress) -> Unit,
     onToggleLanguage: () -> Unit,
     onSelectThemeMode: (String) -> Unit,
@@ -119,6 +141,8 @@ fun VizagAquaApp(
     onResetDemo: () -> Unit
 ) {
     var selectedTab by remember { mutableIntStateOf(0) }
+    var moreSubTab by remember { mutableIntStateOf(0) } // 0=Prefs, 1=Intel&Map, 2=Weather
+    var showBuddy by remember { mutableStateOf(false) }
     val te = prefs.language == "te"
     val activeLocality = localities.find { it.id == prefs.activeLocalityId } ?: localities.firstOrNull()
     val themeIcon = when (prefs.themeMode) {
@@ -128,23 +152,39 @@ fun VizagAquaApp(
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
+        floatingActionButton = {
+            AquaBuddyFab(te = te, onClick = { showBuddy = true })
+        },
         topBar = {
             TopAppBar(
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.92f)
+                    containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f)
                 ),
                 title = {
-                    Column {
-                        Text(
-                            text = if (te) "వైజాగ్ ఆక్వా" else "Vizag Aqua",
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.ExtraBold
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Image(
+                            painter = painterResource(id = R.drawable.aqua_buddy_mascot),
+                            contentDescription = "Vizag Aqua Logo",
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier
+                                .size(34.dp)
+                                .clip(RoundedCornerShape(10.dp))
                         )
-                        Text(
-                            text = if (te) "విశాఖపట్నం" else "Visakhapatnam",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
+                        Column {
+                            Text(
+                                text = if (te) "వైజాగ్ ఆక్వా" else "Vizag Aqua",
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.ExtraBold
+                            )
+                            Text(
+                                text = if (te) "విశాఖపట్నం" else "Visakhapatnam",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
                     }
                 },
                 actions = {
@@ -198,12 +238,15 @@ fun VizagAquaApp(
             }
         }
     ) { padding ->
-        Column(
+        AnimatedContent(
+            targetState = selectedTab,
+            transitionSpec = { fadeIn() togetherWith fadeOut() },
             modifier = Modifier
                 .fillMaxSize()
-                .padding(padding)
-        ) {
-            when (selectedTab) {
+                .padding(padding),
+            label = "tabTransition"
+        ) { tab ->
+            when (tab) {
                 0 -> HomeScreen(
                     te = te,
                     localities = localities,
@@ -211,6 +254,13 @@ fun VizagAquaApp(
                     bookings = bookings,
                     reports = reports,
                     suppliers = suppliers,
+                    weatherState = weatherState,
+                    weatherLoading = weatherLoading,
+                    onRefreshWeather = onRefreshWeather,
+                    onOpenWeather = {
+                        moreSubTab = 2
+                        selectedTab = 4
+                    },
                     onSelectLocality = onSelectLocality,
                     onNavigate = { selectedTab = it }
                 )
@@ -240,7 +290,6 @@ fun VizagAquaApp(
                     )
                 }
                 else -> {
-                    var showIntel by remember { mutableStateOf(false) }
                     Column(modifier = Modifier.fillMaxSize()) {
                         Row(
                             modifier = Modifier
@@ -249,26 +298,40 @@ fun VizagAquaApp(
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             FilterChip(
-                                selected = !showIntel,
-                                onClick = { showIntel = false },
-                                label = { Text(if (te) "సేవలు & ప్రొఫైల్" else "Services & Prefs") }
+                                selected = moreSubTab == 0,
+                                onClick = { moreSubTab = 0 },
+                                label = { Text(if (te) "సేవలు" else "Services") }
                             )
                             FilterChip(
-                                selected = showIntel,
-                                onClick = { showIntel = true },
-                                label = { Text(if (te) "నీటి సమాచారం & మ్యాప్" else "Water Intel & Map") }
+                                selected = moreSubTab == 1,
+                                onClick = { moreSubTab = 1 },
+                                label = { Text(if (te) "సమాచారం & మ్యాప్" else "Intel & Map") }
+                            )
+                            FilterChip(
+                                selected = moreSubTab == 2,
+                                onClick = { moreSubTab = 2 },
+                                label = { Text(if (te) "వాతావరణం" else "Weather") }
                             )
                         }
-                        if (showIntel) {
-                            IntelAndMapListScreen(
+                        when (moreSubTab) {
+                            2 -> WeatherScreen(
+                                te = te,
+                                localities = localities,
+                                selectedLocation = weatherLocation,
+                                state = weatherState,
+                                loading = weatherLoading,
+                                onSelectLocation = onSelectWeatherLocation,
+                                onRefresh = onRefreshWeather,
+                                onOpenLearn = { selectedTab = 3 }
+                            )
+                            1 -> IntelAndMapListScreen(
                                 te = te,
                                 localities = localities,
                                 qualityReports = qualityReports,
                                 reports = reports,
                                 content = content
                             )
-                        } else {
-                            MoreScreen(
+                            else -> MoreScreen(
                                 te = te,
                                 prefs = prefs,
                                 localities = localities,
@@ -294,6 +357,24 @@ fun VizagAquaApp(
             }
         }
     }
+
+    if (showBuddy) {
+        AquaBuddySheet(
+            te = te,
+            localities = localities,
+            suppliers = suppliers,
+            weatherState = weatherState,
+            onNavigateTarget = { target ->
+                if (target == 5) {
+                    moreSubTab = 2
+                    selectedTab = 4
+                } else {
+                    selectedTab = target
+                }
+            },
+            onDismiss = { showBuddy = false }
+        )
+    }
 }
 
 @Composable
@@ -304,6 +385,10 @@ private fun HomeScreen(
     bookings: List<BookingEntity>,
     reports: List<WaterReportEntity>,
     suppliers: List<SupplierEntity>,
+    weatherState: WeatherLoadState,
+    weatherLoading: Boolean,
+    onRefreshWeather: () -> Unit,
+    onOpenWeather: () -> Unit,
     onSelectLocality: (String) -> Unit,
     onNavigate: (Int) -> Unit
 ) {
@@ -338,7 +423,7 @@ private fun HomeScreen(
                         color = Color.White
                     )
                     Text(
-                        text = if (te) "RO హబ్ వద్ద ₹15 పికప్ · ₹20–₹30 హోమ్ డెలివరీ · ట్యాంకర్లు · ఆక్వా కమ్యూనిటీలు." else "₹15 RO hub self-pickup · ₹20–₹30 demand-priced delivery · tankers · Aqua Communities.",
+                        text = if (te) "RO హబ్ వద్ద ₹15 పికప్ · కంపెనీలు & గేటెడ్ కమ్యూనిటీలకు పార్ట్‌నర్ బల్క్ డెలివరీ · ట్యాంకర్లు." else "₹15 RO hub self-pickup · Partner bulk delivery for companies & gated communities · Tankers.",
                         style = MaterialTheme.typography.bodySmall,
                         color = Color.White.copy(alpha = 0.88f)
                     )
@@ -360,6 +445,67 @@ private fun HomeScreen(
                             shape = RoundedCornerShape(16.dp)
                         ) {
                             Text(if (te) "నేర్చుకోండి" else "Learn")
+                        }
+                    }
+                }
+            }
+        }
+        // Compact single-row weather widget (never takes over Discover)
+        item {
+            CompactWeatherRow(
+                te = te,
+                state = weatherState,
+                loading = weatherLoading,
+                onOpenWeather = onOpenWeather,
+                onRefresh = onRefreshWeather
+            )
+        }
+        // Interactive Quick Action Tiles
+        item {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                listOf(
+                    Triple(if (te) "₹15 క్యాన్" else "₹15 Can", Icons.Filled.WaterDrop) { onNavigate(1) },
+                    Triple(if (te) "వాతావరణం" else "Weather", Icons.Filled.CloudQueue) { onOpenWeather() },
+                    Triple(if (te) "RWH ల్యాబ్" else "RWH Lab", Icons.Filled.MenuBook) { onNavigate(3) },
+                    Triple(if (te) "కమ్యూనిటీ" else "Groups", Icons.Filled.Groups) { onNavigate(2) }
+                ).forEach { (label, icon, action) ->
+                    Card(
+                        modifier = Modifier.weight(1f),
+                        shape = RoundedCornerShape(20.dp),
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                        onClick = action
+                    ) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 12.dp, horizontal = 6.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .size(36.dp)
+                                    .clip(RoundedCornerShape(12.dp))
+                                    .background(MaterialTheme.colorScheme.primaryContainer),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Icon(
+                                    imageVector = icon,
+                                    contentDescription = label,
+                                    tint = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.size(20.dp)
+                                )
+                            }
+                            Text(
+                                text = label,
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.Bold,
+                                maxLines = 1
+                            )
                         }
                     }
                 }
@@ -478,14 +624,25 @@ private fun HomeScreen(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(12.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
+                        .padding(14.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
+                    val statusDot = when (loc.waterStatus) {
+                        "critical" -> Color(0xFFB91C1C)
+                        "limited" -> Color(0xFFB45309)
+                        else -> Color(0xFF0F766E)
+                    }
+                    Box(
+                        modifier = Modifier
+                            .size(10.dp)
+                            .clip(CircleShape)
+                            .background(statusDot)
+                    )
                     Column(modifier = Modifier.weight(1f)) {
-                        Text(if (te) loc.nameTe else loc.nameEn, fontWeight = FontWeight.SemiBold)
+                        Text(if (te) loc.nameTe else loc.nameEn, fontWeight = FontWeight.Bold)
                         Text(
-                            "Ward ${loc.wardNumber} · ${loc.dailySupplyHours}h · ${loc.recordSource}",
+                            "Ward ${loc.wardNumber} · ${loc.dailySupplyHours}h/day · ${loc.recordSource}",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -493,11 +650,8 @@ private fun HomeScreen(
                     Text(
                         text = loc.waterStatus.uppercase(),
                         style = MaterialTheme.typography.labelSmall,
-                        color = when (loc.waterStatus) {
-                            "critical" -> Color(0xFFB91C1C)
-                            "limited" -> Color(0xFFB45309)
-                            else -> Color(0xFF0F766E)
-                        }
+                        fontWeight = FontWeight.Bold,
+                        color = statusDot
                     )
                 }
             }
@@ -517,17 +671,38 @@ private fun BookingScreen(
     onCancelBooking: (BookingEntity) -> Unit
 ) {
     val activeProducts = products.filter { it.active }
+    var hubTab by remember { mutableIntStateOf(0) } // 0=Pickup/Tankers, 1=B2B/Gated, 2=Partner
     var selectedProduct by remember(activeProducts) { mutableStateOf(activeProducts.firstOrNull()) }
-    var isPickup by remember { mutableStateOf(true) }
     var qty by remember { mutableIntStateOf(1) }
     var address by remember { mutableStateOf("") }
     var feedback by remember { mutableStateOf<String?>(null) }
 
-    val unitPrice = remember(selectedProduct, isPickup) {
+    // B2B / Gated Community quote state
+    var b2bOrg by remember { mutableStateOf("") }
+    var b2bOrgType by remember { mutableStateOf("Company / IT Park") }
+    var b2bVolume by remember { mutableIntStateOf(60) }
+    var b2bIncludeGst by remember { mutableStateOf(true) }
+
+    // Partner / Delivery onboarding state
+    var partnerName by remember { mutableStateOf("") }
+    var partnerRole by remember { mutableStateOf("Delivery Partner") }
+    var partnerPhone by remember { mutableStateOf("") }
+    var partnerZones by remember { mutableStateOf("Madhurawada, Rushikonda") }
+
+    val isPickupOnly = selectedProduct?.supportsPickup == true
+    val unitPrice = remember(selectedProduct, isPickupOnly) {
         val p = selectedProduct ?: return@remember 15
-        if (isPickup && p.supportsPickup) p.pickupPrice else p.baseDeliveryPrice
+        if (isPickupOnly) p.pickupPrice else p.baseDeliveryPrice
     }
     val total = unitPrice * qty
+
+    val b2bUnitRate = when {
+        b2bVolume >= 200 -> 16
+        b2bVolume >= 50 -> 19
+        else -> 22
+    }
+    val b2bSubtotal = b2bVolume * b2bUnitRate
+    val b2bTotal = if (b2bIncludeGst) (b2bSubtotal * 1.18).toInt() else b2bSubtotal
 
     LazyColumn(
         modifier = Modifier
@@ -536,88 +711,285 @@ private fun BookingScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item { Spacer(Modifier.height(4.dp)) }
+        // 3-Mode Marketplace Switch
         item {
-            Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
-                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text(
-                        text = if (te) "₹15 పికప్ / ₹20–30 డెలివరీ / ట్యాంకర్లు" else "₹15 Pickup / ₹20–30 Delivery / Tankers",
-                        style = MaterialTheme.typography.titleMedium
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                listOf(
+                    0 to (if (te) "పికప్ / ట్యాంకర్" else "Pickup / Tanker"),
+                    1 to (if (te) "B2B / గేటెడ్" else "B2B / Gated"),
+                    2 to (if (te) "పార్ట్‌నర్" else "Partner")
+                ).forEach { (idx, label) ->
+                    FilterChip(
+                        modifier = Modifier.weight(1f),
+                        selected = hubTab == idx,
+                        onClick = { hubTab = idx; feedback = null },
+                        label = { Text(label, maxLines = 1, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold) }
                     )
-                    activeProducts.forEach { prod ->
-                        FilterChip(
-                            selected = selectedProduct?.id == prod.id,
-                            onClick = {
-                                selectedProduct = prod
-                                if (!prod.supportsPickup) isPickup = false
-                            },
-                            label = { Text(if (te) prod.nameTe else prod.nameEn) }
+                }
+            }
+        }
+
+        if (hubTab == 0) {
+            item {
+                Card(
+                    shape = RoundedCornerShape(22.dp),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+                ) {
+                    Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Text(
+                            text = if (te) "₹15 హబ్ పికప్ / ట్యాంకర్ డెలివరీ" else "₹15 Hub Pickup & Tankers",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold
                         )
-                    }
-                    if (selectedProduct?.supportsPickup == true) {
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(
+                            text = if (te)
+                                "హోమ్ డెలివరీ లేదు. 20L క్యాన్లు RO హబ్‌లో ₹15 పికప్ మాత్రమే. కంపెనీలు & గేటెడ్ కమ్యూనిటీలకు పార్ట్‌నర్ డెలివరీ."
+                            else
+                                "No individual home delivery. 20L cans are flat ₹15 RO hub self-pickup. Partner delivery is for companies, gated communities & tankers.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        activeProducts.forEach { prod ->
                             FilterChip(
-                                selected = isPickup,
-                                onClick = { isPickup = true },
-                                label = { Text("Pickup · ₹${selectedProduct?.pickupPrice ?: 15}") }
-                            )
-                            FilterChip(
-                                selected = !isPickup,
-                                onClick = { isPickup = false },
-                                label = { Text("Delivery · ₹${selectedProduct?.baseDeliveryPrice ?: 20}–${selectedProduct?.maxDeliveryPrice ?: 30}") }
+                                selected = selectedProduct?.id == prod.id,
+                                onClick = { selectedProduct = prod },
+                                label = {
+                                    Text(
+                                        if (prod.supportsPickup) "${if (te) prod.nameTe else prod.nameEn} · ₹${prod.pickupPrice} Pickup"
+                                        else "${if (te) prod.nameTe else prod.nameEn} · Partner Delivery"
+                                    )
+                                }
                             )
                         }
-                    }
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        OutlinedButton(onClick = { if (qty > 1) qty-- }) { Text("−") }
-                        Text("Qty: $qty", fontWeight = FontWeight.Bold)
-                        OutlinedButton(onClick = { if (qty < 10) qty++ }) { Text("+") }
-                        Spacer(Modifier.weight(1f))
-                        Text("₹$total", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
-                    }
-                    if (!isPickup) {
-                        OutlinedTextField(
-                            value = address,
-                            onValueChange = { address = it },
-                            label = { Text(if (te) "డెలివరీ చిరునామా" else "Delivery Address") },
+                        if (isPickupOnly) {
+                            OutlinedButton(
+                                onClick = { hubTab = 1 },
+                                shape = RoundedCornerShape(14.dp),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Text(if (te) "కంపెనీ / గేటెడ్ కమ్యూనిటీ బల్క్ డెలివరీ →" else "Need bulk delivery for company / gated community? →")
+                            }
+                        } else {
+                            OutlinedTextField(
+                                value = address,
+                                onValueChange = { address = it },
+                                label = { Text(if (te) "కంపెనీ / గేటెడ్ కమ్యూనిటీ చిరునామా" else "Company / Gated Community Address") },
+                                modifier = Modifier.fillMaxWidth(),
+                                singleLine = true,
+                                shape = RoundedCornerShape(14.dp)
+                            )
+                        }
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            OutlinedButton(onClick = { if (qty > 1) qty-- }, shape = RoundedCornerShape(12.dp)) { Text("−") }
+                            Text("Qty: $qty", fontWeight = FontWeight.Bold)
+                            OutlinedButton(onClick = { if (qty < 10) qty++ }, shape = RoundedCornerShape(12.dp)) { Text("+") }
+                            Spacer(Modifier.weight(1f))
+                            Text("₹$total", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
+                        }
+                        Button(
                             modifier = Modifier.fillMaxWidth(),
-                            singleLine = true
-                        )
-                    }
-                    Button(
-                        modifier = Modifier.fillMaxWidth(),
-                        onClick = {
-                            val prod = selectedProduct ?: return@Button
-                            val locId = activeLocality?.id ?: localities.firstOrNull()?.id ?: "LOC-MDW"
-                            val id = "BKG-${(1000..9999).random()}"
-                            onCreateBooking(
-                                BookingEntity(
-                                    id = id,
-                                    supplierId = prod.supplierId,
-                                    localityId = locId,
-                                    productName = prod.nameEn,
-                                    qty = qty,
-                                    fulfillmentMode = if (isPickup) "pickup" else "delivery",
-                                    slotLabel = "Next Available Slot",
-                                    address = if (isPickup) "RO Hub Self Pickup" else address.ifBlank { "Vizag Locality" },
-                                    returnedEmptyCan = true,
-                                    totalAmount = total,
-                                    status = "pending",
-                                    isDemoTransaction = true,
-                                    createdAt = utcNowIso(),
-                                    recordSource = "user"
+                            shape = RoundedCornerShape(16.dp),
+                            onClick = {
+                                val prod = selectedProduct ?: return@Button
+                                val locId = activeLocality?.id ?: localities.firstOrNull()?.id ?: "LOC-MDW"
+                                val id = "BKG-${(1000..9999).random()}"
+                                onCreateBooking(
+                                    BookingEntity(
+                                        id = id,
+                                        supplierId = prod.supplierId,
+                                        localityId = locId,
+                                        productName = prod.nameEn,
+                                        qty = qty,
+                                        fulfillmentMode = if (isPickupOnly) "pickup" else "delivery",
+                                        slotLabel = "Next Available Slot",
+                                        address = if (isPickupOnly) "RO Hub Self Pickup (No Home Delivery)" else address.ifBlank { "Company / Gated Community Gate" },
+                                        returnedEmptyCan = true,
+                                        totalAmount = total,
+                                        status = "pending",
+                                        isDemoTransaction = true,
+                                        createdAt = utcNowIso(),
+                                        recordSource = "user"
+                                    )
                                 )
-                            )
-                            feedback = "Demo booking $id saved locally in Room."
-                            address = ""
+                                feedback = "Booking $id saved on this device."
+                                address = ""
+                            }
+                        ) {
+                            Text(if (te) "బుకింగ్ చేయండి (₹$total)" else "Place Booking (₹$total)")
                         }
-                    ) {
-                        Text(if (te) "డెమో బుకింగ్ చేయండి (₹$total)" else "Place Demo Booking (₹$total)")
+                        Text(
+                            text = if (te) "ధరలు డిమాండ్, దూరం & స్లాట్ ఆధారంగా మారవచ్చు." else "Indicative total · Prices may vary on demand, distance & slot.",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        feedback?.let {
+                            Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.secondary)
+                        }
                     }
-                    feedback?.let {
-                        Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.secondary)
+                }
+            }
+        } else if (hubTab == 1) {
+            item {
+                Card(
+                    shape = RoundedCornerShape(22.dp),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+                ) {
+                    Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Text(
+                            text = if (te) "కంపెనీలు & గేటెడ్ కమ్యూనిటీ బల్క్ కోట్" else "Bulk Delivery Quote (B2B & Gated)",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Text(
+                            text = "Tiered estimate: ₹22 (1–49) · ₹19 (50–199) · ₹16 (200+ cans/mo)",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            listOf("Company / IT Park", "Gated Community").forEach { kind ->
+                                FilterChip(
+                                    selected = b2bOrgType == kind,
+                                    onClick = { b2bOrgType = kind },
+                                    label = { Text(kind) }
+                                )
+                            }
+                        }
+                        OutlinedTextField(
+                            value = b2bOrg,
+                            onValueChange = { b2bOrg = it },
+                            label = { Text("Company / Community Name") },
+                            modifier = Modifier.fillMaxWidth(),
+                            singleLine = true,
+                            shape = RoundedCornerShape(14.dp)
+                        )
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            OutlinedButton(onClick = { b2bVolume = (b2bVolume - 10).coerceAtLeast(10) }) { Text("-10") }
+                            Text("$b2bVolume cans @ ₹$b2bUnitRate", fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                            OutlinedButton(onClick = { b2bVolume += 10 }) { Text("+10") }
+                        }
+                        FilterChip(
+                            selected = b2bIncludeGst,
+                            onClick = { b2bIncludeGst = !b2bIncludeGst },
+                            label = { Text(if (b2bIncludeGst) "GST Estimate Included (+18%)" else "Without GST Estimate") }
+                        )
+                        Button(
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(16.dp),
+                            onClick = {
+                                val locId = activeLocality?.id ?: localities.firstOrNull()?.id ?: "LOC-MDW"
+                                val id = "B2B-${(1000..9999).random()}"
+                                onCreateBooking(
+                                    BookingEntity(
+                                        id = id,
+                                        supplierId = "SUP-01",
+                                        localityId = locId,
+                                        productName = "$b2bOrgType · 20L RO Bulk Cans",
+                                        qty = b2bVolume,
+                                        fulfillmentMode = "delivery",
+                                        slotLabel = "Recurring Partner Delivery",
+                                        address = b2bOrg.ifBlank { b2bOrgType },
+                                        returnedEmptyCan = true,
+                                        totalAmount = b2bTotal,
+                                        status = "pending",
+                                        isDemoTransaction = true,
+                                        createdAt = utcNowIso(),
+                                        recordSource = "user"
+                                    )
+                                )
+                                feedback = "B2B quote $id saved (₹$b2bTotal est. — prices may vary on demand)."
+                                b2bOrg = ""
+                            }
+                        ) {
+                            Text("Request Bulk Quote · ₹$b2bTotal")
+                        }
+                        Text(
+                            text = if (te) "సూచనాత్మక ధరలు · డిమాండ్ & GST ఆధారంగా మారవచ్చు." else "Indicative rates · Final prices may vary on demand, distance & GST.",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        feedback?.let {
+                            Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.secondary)
+                        }
+                    }
+                }
+            }
+        } else {
+            item {
+                Card(
+                    shape = RoundedCornerShape(22.dp),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+                ) {
+                    Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Text(
+                            text = if (te) "వైజాగ్ ఆక్వాలో డెలివరీ / విక్రయం" else "Deliver / Sell via Vizag Aqua",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Text(
+                            text = "Onboard as a local delivery partner, RO plant, tanker fleet, or bottled distributor.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            listOf("Delivery Partner", "RO Plant", "Tanker Fleet").forEach { role ->
+                                FilterChip(
+                                    selected = partnerRole == role,
+                                    onClick = { partnerRole = role },
+                                    label = { Text(role, style = MaterialTheme.typography.labelSmall) }
+                                )
+                            }
+                        }
+                        OutlinedTextField(
+                            value = partnerName,
+                            onValueChange = { partnerName = it },
+                            label = { Text("Name / Business Name") },
+                            modifier = Modifier.fillMaxWidth(),
+                            singleLine = true,
+                            shape = RoundedCornerShape(14.dp)
+                        )
+                        OutlinedTextField(
+                            value = partnerPhone,
+                            onValueChange = { partnerPhone = it },
+                            label = { Text("Phone Number") },
+                            modifier = Modifier.fillMaxWidth(),
+                            singleLine = true,
+                            shape = RoundedCornerShape(14.dp)
+                        )
+                        OutlinedTextField(
+                            value = partnerZones,
+                            onValueChange = { partnerZones = it },
+                            label = { Text("Vizag Service Zones") },
+                            modifier = Modifier.fillMaxWidth(),
+                            singleLine = true,
+                            shape = RoundedCornerShape(14.dp)
+                        )
+                        Button(
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(16.dp),
+                            onClick = {
+                                if (partnerName.isNotBlank()) {
+                                    feedback = "Partner '$partnerName' ($partnerRole) submitted for $partnerZones!"
+                                    partnerName = ""
+                                    partnerPhone = ""
+                                } else {
+                                    feedback = "Enter a name or business name to register."
+                                }
+                            }
+                        ) {
+                            Text("Register as Partner")
+                        }
+                        feedback?.let {
+                            Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.secondary)
+                        }
                     }
                 }
             }
@@ -637,13 +1009,13 @@ private fun BookingScreen(
                     }
                     Text("${b.qty}× ${b.productName} (${b.fulfillmentMode})", style = MaterialTheme.typography.bodyMedium)
                     Text(
-                        "${b.address} · ${b.recordSource} · Demo",
+                        "${b.address} · ${b.recordSource}",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     if (b.status == "pending") {
                         TextButton(onClick = { onCancelBooking(b) }) {
-                            Text(if (te) "రద్దు చేయండి" else "Cancel Demo Booking")
+                            Text(if (te) "రద్దు చేయండి" else "Cancel Booking")
                         }
                     }
                 }
@@ -681,7 +1053,7 @@ private fun CommunitiesScreen(
         item {
             Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
                 Text(
-                    text = if (te) "సింగిల్-డివైస్ లోకల్ డెమో: పోస్ట్‌లు ఈ ఫోన్‌లోనే సేవ్ అవుతాయి." else "Single-device local demo: community posts and flags are stored only in Room on this device.",
+                    text = if (te) "ఈ పరికరంలో సేవ్ చేయబడిన కమ్యూనిటీ పోస్ట్‌లు మరియు ఓట్లు ఇక్కడ కనిపిస్తాయి." else "Community posts and flags are stored privately on this device.",
                     style = MaterialTheme.typography.bodySmall,
                     modifier = Modifier.padding(12.dp)
                 )
@@ -766,7 +1138,7 @@ private fun CommunitiesScreen(
                                 CommunityPostEntity(
                                     id = "PST-${(1000..9999).random()}",
                                     communityId = communities.firstOrNull()?.id ?: "COM-01",
-                                    authorName = "Vizag Resident (Demo)",
+                                    authorName = "Vizag Resident",
                                     postType = "update",
                                     title = postTitle.trim(),
                                     body = postBody.trim(),
@@ -903,6 +1275,93 @@ private fun MoreScreen(
     var landmark by remember { mutableStateOf("") }
     var desc by remember { mutableStateOf("") }
     var confirmReset by remember { mutableStateOf(false) }
+    var showTerms by remember { mutableStateOf(false) }
+
+    if (showTerms) {
+        AlertDialog(
+            onDismissRequest = { showTerms = false },
+            title = {
+                Text(
+                    text = if (te) "నిబంధనలు & కాపీరైట్" else "Terms, Pricing & Copyright",
+                    fontWeight = FontWeight.Bold
+                )
+            },
+            text = {
+                Column(
+                    modifier = Modifier.verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Text(
+                        text = if (te) {
+                            "1. ధరలు డిమాండ్ ఆధారంగా మారవచ్చు"
+                        } else {
+                            "1. Prices May Vary on Demand"
+                        },
+                        fontWeight = FontWeight.SemiBold,
+                        style = MaterialTheme.typography.labelLarge
+                    )
+                    Text(
+                        text = if (te) {
+                            "ఈ యాప్‌లో చూపిన అన్ని ధరలు (₹15 హబ్ పికప్, బల్క్ 20L క్యాన్లు, ట్యాంకర్లు, GST అంచనాలు) సూచనాత్మకమైనవి. వాస్తవ ధరలు డిమాండ్, దూరం, డెలివరీ స్లాట్, సీజనల్ లభ్యత, ఇంధన ఖర్చు, GST మరియు పార్ట్‌నర్ రేట్ల ఆధారంగా మారవచ్చు."
+                        } else {
+                            "All prices displayed in Vizag Aqua (including ₹15 hub pickup base rate, bulk 20L cans, tankers, and GST estimates) are indicative. Actual prices may vary based on demand, distance, delivery slot, seasonal availability, fuel cost, applicable taxes/GST, and partner rates."
+                        },
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                    Text(
+                        text = if (te) "2. సేవా విధానం" else "2. Fulfillment Policy",
+                        fontWeight = FontWeight.SemiBold,
+                        style = MaterialTheme.typography.labelLarge
+                    )
+                    Text(
+                        text = if (te) {
+                            "వ్యక్తిగత 20L RO క్యాన్లు హబ్ సెల్ఫ్-పికప్ మాత్రమే (వ్యక్తిగత హోమ్ డెలివరీ లేదు). పార్ట్‌నర్ డెలివరీ కంపెనీలు, ఐటీ పార్కులు, గేటెడ్ కమ్యూనిటీలు, హోటళ్లు, అపార్ట్‌మెంట్లు & బల్క్ ట్యాంకర్ ఆర్డర్లకు మాత్రమే."
+                        } else {
+                            "Individual 20L RO cans are Hub Self-Pickup only (no single-can home delivery). Partner delivery serves companies, IT parks, gated communities, hotels, apartments, events, and bulk tankers."
+                        },
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                    Text(
+                        text = if (te) "3. ప్రోటోటైప్ & ప్రైవసీ" else "3. Prototype Preview & Local Privacy",
+                        fontWeight = FontWeight.SemiBold,
+                        style = MaterialTheme.typography.labelLarge
+                    )
+                    Text(
+                        text = if (te) {
+                            "ఇది లోకల్-ఫస్ట్ ప్రోటోటైప్ ప్రివ్యూ. మీ డేటా ఈ ఫోన్‌లోని Room & DataStore లోనే ఉంటుంది. ప్రివ్యూలో ఎటువంటి ఆన్‌లైన్ చెల్లింపులు జరగవు."
+                        } else {
+                            "This build is a local-first prototype preview. Your data stays privately on this device in Room & DataStore. No real online payments or live dispatch are processed."
+                        },
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                    Text(
+                        text = if (te) "4. మూడవ పక్ష డేటా & భద్రత" else "4. Weather, Water & Official Sources",
+                        fontWeight = FontWeight.SemiBold,
+                        style = MaterialTheme.typography.labelLarge
+                    )
+                    Text(
+                        text = if (te) {
+                            "వాతావరణ అంచనాలు Open-Meteo ద్వారా అందించబడతాయి. తీవ్ర వాతావరణ హెచ్చరికలను ఎప్పుడూ IMD Mausam / AP SDMA వద్ద ధృవీకరించండి."
+                        } else {
+                            "Weather forecasts use Open-Meteo (model-based, not guaranteed rainfall). Map tiles use OpenStreetMap when enabled. Always verify official severe weather warnings directly with IMD Mausam / AP SDMA."
+                        },
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                    Text(
+                        text = "© 2026 Vizag Aqua. All rights reserved.",
+                        fontWeight = FontWeight.Bold,
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { showTerms = false }) {
+                    Text(if (te) "మూసివేయండి" else "Close")
+                }
+            }
+        )
+    }
 
     LazyColumn(
         modifier = Modifier
@@ -941,7 +1400,7 @@ private fun MoreScreen(
                         }
                     }
                     if (!confirmReset) {
-                        OutlinedButton(onClick = { confirmReset = true }) { Text("Reset Demo Data") }
+                        OutlinedButton(onClick = { confirmReset = true }) { Text(if (te) "స్థానిక డేటా రీసెట్" else "Reset Local Data") }
                     } else {
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             Button(onClick = { onResetDemo(); confirmReset = false }) { Text("Confirm Reset") }
@@ -979,7 +1438,7 @@ private fun MoreScreen(
                                     category = "leakage",
                                     severity = "high",
                                     landmark = landmark.trim(),
-                                    description = desc.ifBlank { "Local device report (demo)." },
+                                    description = desc.ifBlank { "Reported from this device." },
                                     estimatedLitersPerDay = 1500,
                                     lat = loc?.lat ?: 17.738,
                                     lng = loc?.lng ?: 83.318,
@@ -1020,7 +1479,7 @@ private fun MoreScreen(
         if (prefs.activeRole == "supplier" || prefs.activeRole == "admin") {
             item {
                 Text(
-                    if (prefs.activeRole == "admin") "Admin Demo Controls (Not Production Secure)" else "Supplier Booking Queue",
+                    if (prefs.activeRole == "admin") "Admin Console" else "Supplier Booking Queue",
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.primary
                 )
@@ -1044,7 +1503,7 @@ private fun MoreScreen(
                 if (firstLoc != null) {
                     Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
                         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Text("Locality Status Demo: ${firstLoc.nameEn}", fontWeight = FontWeight.SemiBold)
+                            Text("Locality Status: ${firstLoc.nameEn}", fontWeight = FontWeight.SemiBold)
                             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                 listOf("adequate", "limited", "critical").forEach { st ->
                                     FilterChip(
@@ -1094,13 +1553,55 @@ private fun MoreScreen(
         item {
             Card(
                 shape = RoundedCornerShape(20.dp),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+            ) {
+                Column(
+                    modifier = Modifier.padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text(
+                        text = if (te) "నిబంధనలు & కాపీరైట్" else "Terms, Conditions & Copyright",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Text(
+                        text = if (te) {
+                            "ధరలు డిమాండ్, దూరం, స్లాట్ & పార్ట్‌నర్ లభ్యత ఆధారంగా మారవచ్చు. వ్యక్తిగత 20L క్యాన్లు హబ్ పికప్ మాత్రమే."
+                        } else {
+                            "Prices may vary based on demand, distance, slot, GST, and partner availability. 20L RO cans are Hub Self-Pickup only."
+                        },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = "© 2026 Vizag Aqua. All rights reserved.",
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                        TextButton(onClick = { showTerms = true }) {
+                            Text(if (te) "వివరాలు" else "View Terms")
+                        }
+                    }
+                }
+            }
+        }
+        item {
+            Card(
+                shape = RoundedCornerShape(20.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
             ) {
                 Text(
                     text = if (te) {
-                        "లోకల్-ఫస్ట్ డెమో · డేటా ఈ ఫోన్‌లోని Room & DataStore లోనే ఉంటుంది · నమూనా డేటా నిజమైన చెల్లింపులు కాదు."
+                        "ప్రోటోటైప్ · లోకల్-ఫస్ట్ ప్రివ్యూ · డేటా ఈ ఫోన్‌లోనే ఉంటుంది · ప్రివ్యూలో నిజమైన చెల్లింపులు జరగవు."
                     } else {
-                        "Local-first demo · Saved only on this device in Room & DataStore · Sample data is not live telemetry or real payments."
+                        "Prototype · Local-First Preview · Saved privately on this device · Sample data is not live telemetry or real payments."
                     },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,

@@ -5,9 +5,9 @@ import {
   ArrowRight,
   Award,
   BookOpen,
+  CloudSun,
   Droplets,
   MapPin,
-  Truck,
   Users,
 } from 'lucide-react';
 import liquidHeroImg from '../../assets/images/vizag_liquid_glass_hero_1798359445818.jpg';
@@ -34,6 +34,8 @@ import {
   GlassSearchBar,
   GlassStatusChip,
 } from '../ui/GlassPrimitives';
+import { WeatherCompactCard } from '../weather/WeatherCompactCard';
+import type { WeatherLoadResult } from '../../types/weather';
 
 interface HomeDashboardProps {
   lang: Language;
@@ -48,6 +50,9 @@ interface HomeDashboardProps {
   learningCompleted: number;
   learningTotal: number;
   badgesEarned: number;
+  weatherResult: WeatherLoadResult | null;
+  weatherLoading: boolean;
+  onRefreshWeather: () => void;
   onNavigate: (section: AppSection) => void;
 }
 
@@ -64,6 +69,9 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
   learningCompleted,
   learningTotal,
   badgesEarned,
+  weatherResult,
+  weatherLoading,
+  onRefreshWeather,
   onNavigate,
 }) => {
   const te = lang === 'te';
@@ -90,12 +98,14 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
       }
     });
     const routes: { label: string; keys: string; section: AppSection; sub: string }[] = [
-      { label: 'Book 20L RO Can (₹15 pickup)', keys: 'can ro 15 20 book pickup delivery', section: 'book', sub: 'Book service' },
-      { label: 'Book Water Tanker (3k / 5k / 10k)', keys: 'tanker water book bulk', section: 'book', sub: 'Book service' },
+      { label: 'Book 20L RO Can (₹15 hub pickup)', keys: 'can ro 15 20 book pickup', section: 'book', sub: 'Self-pickup' },
+      { label: 'Bulk Delivery (Companies & Gated Communities)', keys: 'b2b bulk company office hotel gated community apartment partner deliver', section: 'book', sub: 'Partner delivery' },
+      { label: 'Book Water Tanker (3k / 5k / 10k)', keys: 'tanker water book bulk', section: 'book', sub: 'Partner delivery' },
       { label: 'Report Leak or Shortage', keys: 'leak shortage report pipe borewell', section: 'reports', sub: 'Civic alert' },
       { label: 'Aqua Communities & Tanker Split', keys: 'community colony apartment share split', section: 'communities', sub: 'Community' },
       { label: 'Rainwater Harvesting Calculator', keys: 'rwh rain harvest calculator learn', section: 'awareness', sub: 'Learn' },
       { label: 'Water Knowledge Quiz & Myths', keys: 'quiz myth tds ph learn safety', section: 'awareness', sub: 'Learn' },
+      { label: 'Aqua Weather & Rain Intelligence', keys: 'weather rain forecast cyclone uv humidity temp imd', section: 'weather', sub: 'Live Forecast' },
       { label: 'Vizag Water Map & List', keys: 'map hub location osm', section: 'map', sub: 'Explore' },
       { label: 'Supplier Directory', keys: 'supplier vendor directory review', section: 'suppliers', sub: 'Services' },
     ];
@@ -139,7 +149,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                 {activeLocality.zone} · Ward {activeLocality.wardNumber}
               </span>
               <span className="inline-flex items-center rounded-full border border-[#19C7D8]/40 bg-[#19C7D8]/20 px-3 py-1 text-xs font-semibold text-[#d2fbff] backdrop-blur-md">
-                {te ? 'లోకల్-ఫస్ట్ డెమో' : 'Local-First Demo'}
+                {te ? 'విశాఖపట్నం' : 'Visakhapatnam Water Hub'}
               </span>
             </div>
 
@@ -241,6 +251,15 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
           </div>
         )}
       </div>
+
+      {/* COMPACT WEATHER & RAIN SNAPSHOT (single row, never crowds Discover) */}
+      <WeatherCompactCard
+        lang={lang}
+        result={weatherResult}
+        loading={weatherLoading}
+        onOpenWeather={() => onNavigate('weather')}
+        onRefresh={onRefreshWeather}
+      />
 
       {/* BENTO ROW 1: Personal Activity · Locality Water Pulse · Community Highlights */}
       <BentoGrid>
@@ -358,7 +377,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
               {te ? 'ప్రధాన నీటి సేవలు' : 'Featured Local Services'}
             </h2>
             <p className="text-xs text-[#637989] dark:text-[#8fb0c4]">
-              {te ? 'పారదర్శక ధరలు · లోకల్ డెమో బుకింగ్స్' : 'Transparent pricing · simulated local-first bookings'}
+              {te ? 'పారదర్శక ధరలు · ధరలు డిమాండ్ ఆధారంగా మారవచ్చు' : 'Transparent pricing · rates may vary on demand'}
             </p>
           </div>
           <button
@@ -392,8 +411,8 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
               </h3>
               <p className="mt-1 text-xs text-[#637989] dark:text-[#8fb0c4]">
                 {te
-                  ? 'RO హబ్ పికప్ ₹15 · డిమాండ్ ఆధారంగా హోమ్ డెలివరీ ₹20–₹30.'
-                  : 'Flat ₹15 self-pickup at RO hubs · ₹20–₹30 demand-priced home delivery.'}
+                  ? 'వ్యక్తుల కోసం RO హబ్ వద్ద ₹15 పికప్. కంపెనీలు & గేటెడ్ కమ్యూనిటీలకు పార్ట్‌నర్ బల్క్ డెలివరీ.'
+                  : 'Flat ₹15 self-pickup at RO hubs. Partner delivery available for companies & gated communities.'}
               </p>
             </div>
           </button>
@@ -419,8 +438,8 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
               </h3>
               <p className="mt-1 text-xs text-[#637989] dark:text-[#8fb0c4]">
                 {te
-                  ? 'అపార్ట్‌మెంట్లు & కాలనీలకు ఉమ్మడి ట్యాంకర్ ఖర్చు విభజనతో.'
-                  : 'Coordinate 3kL, 5kL, and 10kL tankers with shared colony splitting.'}
+                  ? 'కంపెనీలు, గేటెడ్ కమ్యూనిటీలు & కాలనీలకు పార్ట్‌నర్ ట్యాంకర్ డెలివరీ & ఖర్చు విభజన.'
+                  : 'Partner delivery of 3kL, 5kL & 10kL tankers for companies and gated communities.'}
               </p>
             </div>
           </button>
@@ -481,7 +500,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                       <span className="tabular-nums">{formatInr(b.totalAmount)}</span>
                     </div>
                     <div className="text-xs text-[#637989] dark:text-[#8fb0c4]">
-                      {b.fulfillmentMode === 'pickup' ? '₹15 Pickup' : 'Delivery'} · {b.slotLabel}
+                      {b.fulfillmentMode === 'pickup' ? '₹15 Hub Pickup' : 'Partner Delivery'} · {b.slotLabel}
                     </div>
                   </div>
                   <span className={`text-xs font-bold capitalize ${bookingStatusStyle(b.status)}`}>
@@ -499,10 +518,10 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
           </h2>
           <div className="mt-4 grid grid-cols-2 gap-3">
             {[
+              { label: te ? 'వాతావరణం' : 'Weather & Rain', section: 'weather' as AppSection, icon: CloudSun },
               { label: te ? 'నీటి మ్యాప్' : 'Water Map', section: 'map' as AppSection, icon: MapPin },
               { label: te ? 'లీక్ నివేదిక' : 'Report Leak', section: 'reports' as AppSection, icon: AlertTriangle },
               { label: te ? 'నీటి సమాచారం' : 'Water Intel', section: 'intelligence' as AppSection, icon: Activity },
-              { label: te ? 'సప్లయర్లు' : 'Suppliers', section: 'suppliers' as AppSection, icon: Truck },
             ].map((item) => {
               const Icon = item.icon;
               return (

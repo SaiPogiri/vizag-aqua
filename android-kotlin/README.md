@@ -1,10 +1,11 @@
 # Vizag Aqua — Native Kotlin Android APK
 
-This folder contains the complete native **Kotlin + Jetpack Compose** Android app matching the black-glass **Vizag Aqua** UI, with:
-- ₹15 RO Hub Pickup vs ₹20–₹30 Demand-Priced Home Delivery (plus 3k/5k/10k tankers)
-- Customer & Vendor modes in one app
-- Local on-device `SharedPreferences` cache (zero server / zero DB required)
-- One-tap OpenStreetMap launch for delivery addresses
+This folder contains the complete native **Kotlin + Jetpack Compose** Android app matching the V3 liquid-glass **Vizag Aqua** UI, with:
+- 3-mode Booking Hub: **₹15 RO Hub Self-Pickup & Tankers** (no individual home delivery), **B2B / Gated Community** tiered bulk quotes, and **Deliver / Sell Partner** onboarding
+- Animated splash launch screen, adaptive app launcher icons, and compact 48dp icon-only **Aqua Buddy** offline EN/TE chatbot
+- Live **Open-Meteo** Aqua Weather & Rain Intelligence with DataStore caching and IMD/CWC/AP SDMA links
+- Local on-device **Room + DataStore + WorkManager** persistence (zero backend / zero mandatory API keys)
+- In-app **Terms, Conditions & Copyright** dialog in **My Aqua / More** covering dynamic pricing (*prices may vary on demand*), Hub Self-Pickup vs Partner Bulk Delivery, Prototype Preview notice, and third-party sources
 
 ## Direct Download on GitHub Pages (No Redirection)
 
@@ -20,3 +21,6 @@ This folder contains the complete native **Kotlin + Jetpack Compose** Android ap
 2. Wait for Gradle Sync.
 3. Click **Build → Build Bundle(s) / APK(s) → Build APK(s)**.
 4. Copy `app/build/outputs/apk/debug/app-debug.apk` to `public/vizag-aqua.apk` if you want to commit the binary manually.
+
+---
+© 2026 Vizag Aqua. All rights reserved. Prices shown are indicative and may vary on demand.

@@ -10,12 +10,12 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['icon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png', 'pwa-maskable-512x512.png'],
+      includeAssets: ['icon.svg', 'aqua-buddy.png', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png', 'pwa-maskable-512x512.png'],
       manifest: {
         id: './',
         name: 'Vizag Aqua — Water Hub & Tankers',
         short_name: 'Vizag Aqua',
-        description: 'Open-source RO can pickup (₹15), demand-priced home delivery (₹20–₹30), water tankers, leak reporting, and conservation tools for Visakhapatnam.',
+        description: 'Flat ₹15 RO hub self-pickup, partner bulk delivery for companies & gated communities, tankers, supplier onboarding, leak reporting, and conservation tools for Visakhapatnam.',
         theme_color: '#0b2545',
         background_color: '#f6f9fc',
         display: 'standalone',
@@ -103,5 +103,7 @@ export default defineConfig({
     host: '0.0.0.0',
     port: 3000,
     allowedHosts: true,
+    hmr: false,
+    ws: false,
   },
 });
