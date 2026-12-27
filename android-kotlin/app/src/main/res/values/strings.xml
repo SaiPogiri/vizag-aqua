@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Vizag Aqua</string>
+    <string name="app_name">AquaV</string>
     <string name="demo_banner">Prototype · Local-First Preview · Stored privately on this device · Prices may vary on demand.</string>
     <string name="nav_home">Home</string>
     <string name="nav_book">Book</string>
@@ -11,5 +11,5 @@
     <string name="hero_subtitle">Flat ₹15 RO hub self-pickup for individuals, plus partner delivery for companies, gated communities, tankers &amp; Aqua Communities.</string>
     <string name="single_device_notice">Community posts, votes, and moderation are stored privately on this device.</string>
     <string name="admin_notice">Local Admin Console — Prototype preview mode.</string>
-    <string name="copyright_notice">© 2026 Vizag Aqua. All rights reserved.</string>
+    <string name="copyright_notice">© 2026 AquaV. All rights reserved.</string>
 </resources>

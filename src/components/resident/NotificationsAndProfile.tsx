@@ -465,8 +465,8 @@ export const ProfilePreferences: React.FC<ProfilePreferencesProps> = ({
           </h2>
           <p className="text-xs text-[#637989] dark:text-[#8fb0c4]">
             {te
-              ? 'ధరలు డిమాండ్ ఆధారంగా మారవచ్చు · © 2026 వైజాగ్ ఆక్వా.'
-              : 'Prices may vary on demand · Prototype preview · © 2026 Vizag Aqua.'}
+              ? 'ధరలు డిమాండ్ ఆధారంగా మారవచ్చు · © 2026 ఆక్వాV.'
+              : 'Prices may vary on demand · Prototype preview · © 2026 AquaV.'}
           </p>
         </div>
         <button

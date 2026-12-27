@@ -106,7 +106,7 @@ export const AppShell: React.FC<AppShellProps> = ({
             >
               <img
                 src={`${import.meta.env.BASE_URL}icon.svg`}
-                alt="Vizag Aqua logo"
+                alt="AquaV logo"
                 className="h-8 w-8 rounded-full shadow-sm ring-1 ring-white/15"
               />
               <span className="whitespace-nowrap text-[15px] font-extrabold tracking-tight text-[#101828] dark:text-[#f4f4f7]">
@@ -219,8 +219,8 @@ export const AppShell: React.FC<AppShellProps> = ({
                 </div>
                 <h2 className="text-base font-bold text-[#101828] dark:text-[#f4f4f7]">
                   {te
-                    ? 'వైజాగ్ ఆక్వా — మీ పరికరంలోనే సురక్షితంగా పనిచేస్తుంది'
-                    : 'Get Vizag Aqua on Android & Web (Offline-Ready)'}
+                    ? 'ఆక్వాV — మీ పరికరంలోనే సురక్షితంగా పనిచేస్తుంది'
+                    : 'Get AquaV on Android & Web (Offline-Ready)'}
                 </h2>
                 <p className="text-xs leading-relaxed text-[#667085] dark:text-[#9a9aa6]">
                   {t(lang, 'demoBanner')}
@@ -233,7 +233,7 @@ export const AppShell: React.FC<AppShellProps> = ({
             </div>
 
             <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-black/[0.08] pt-4 text-xs text-[#667085] dark:border-white/10 dark:text-[#9a9aa6]">
-              <span>© 2026 Vizag Aqua. All rights reserved.</span>
+              <span>© 2026 AquaV. All rights reserved.</span>
               <div className="flex flex-wrap gap-4">
                 {UTILITY_NAV.slice(0, 4).map((item) => (
                   <button

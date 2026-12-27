@@ -3,7 +3,7 @@ import type { Language } from '../types/v2';
 type Dict = Record<string, string>;
 
 const en: Dict = {
-  appName: 'Vizag Aqua',
+  appName: 'AquaV',
   appSubtitle: 'Visakhapatnam Water Platform',
   demoBanner: 'Local-first prototype preview · Data stays privately on this device · Prices may vary on demand and no online payments are charged in preview.',
   navHome: 'Discover',
@@ -68,7 +68,7 @@ const en: Dict = {
 };
 
 const te: Dict = {
-  appName: 'వైజాగ్ ఆక్వా',
+  appName: 'ఆక్వాV',
   appSubtitle: 'విశాఖపట్నం నీటి సేవల వేదిక',
   demoBanner: 'లోకల్-ఫస్ట్ ప్రోటోటైప్ ప్రివ్యూ · డేటా ఈ పరికరంలోనే ఉంటుంది · ధరలు డిమాండ్ ఆధారంగా మారవచ్చు మరియు ప్రివ్యూలో నిజమైన చెల్లింపులు జరగవు.',
   navHome: 'డిస్కవర్',

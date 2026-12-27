@@ -865,7 +865,7 @@ export const PartnerSellWithUsPanel: React.FC<PartnerSellWithUsPanelProps> = ({
             <div>
               <h2 className="flex items-center gap-2 text-lg font-bold text-[#071B35] dark:text-[#eef7fb]">
                 <Store className="h-5 w-5 text-[#087CA7] dark:text-[#19C7D8]" />
-                {te ? 'వైజాగ్ ఆక్వాలో విక్రయించండి (పార్ట్‌నర్)' : 'Partner / Sell With Us'}
+                {te ? 'ఆక్వాVలో విక్రయించండి (పార్ట్‌నర్)' : 'Partner / Sell With Us'}
               </h2>
               <p className="mt-0.5 text-xs text-[#637989] dark:text-[#8fb0c4]">
                 {te
@@ -1072,8 +1072,8 @@ export const PartnerSellWithUsPanel: React.FC<PartnerSellWithUsPanelProps> = ({
                 ? 'నమోదు చేస్తోంది...'
                 : 'Submitting…'
               : te
-                ? 'వైజాగ్ ఆక్వా సప్లయర్‌గా నమోదు అవ్వండి'
-                : 'Register as Vizag Aqua Supplier Partner'}
+                ? 'ఆక్వాV సప్లయర్‌గా నమోదు అవ్వండి'
+                : 'Register as AquaV Supplier Partner'}
           </button>
 
           {feedback && (
@@ -1091,14 +1091,14 @@ export const PartnerSellWithUsPanel: React.FC<PartnerSellWithUsPanelProps> = ({
         <aside className="va-glass space-y-4 rounded-3xl p-5 lg:col-span-4">
           <h3 className="flex items-center gap-2 text-base font-bold text-[#071B35] dark:text-[#eef7fb]">
             <BadgeCheck className="h-5 w-5 text-[#19C7D8]" />
-            {te ? 'ఎందుకు వైజాగ్ ఆక్వాలో చేరాలి?' : 'Why Partner With Vizag Aqua?'}
+            {te ? 'ఎందుకు ఆక్వాVలో చేరాలి?' : 'Why Partner With AquaV?'}
           </h3>
           <ul className="space-y-3 text-xs leading-relaxed text-[#637989] dark:text-[#a7c2d6]">
             <li className="rounded-2xl border border-[#087CA7]/12 bg-white/50 p-3 dark:border-white/10 dark:bg-white/5">
               <strong className="block text-[#071B35] dark:text-[#eef7fb]">
                 Direct B2B &amp; Gated Community Demand
               </strong>
-              Deliver bulk cans and tankers to IT parks, companies, hotels, and gated communities via Vizag Aqua.
+              Deliver bulk cans and tankers to IT parks, companies, hotels, and gated communities via AquaV.
             </li>
             <li className="rounded-2xl border border-[#087CA7]/12 bg-white/50 p-3 dark:border-white/10 dark:bg-white/5">
               <strong className="block text-[#071B35] dark:text-[#eef7fb]">

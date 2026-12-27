@@ -143,7 +143,7 @@ export function App() {
         setAwarenessProgress(awProg);
         if (migratedFromV1) {
           setPrefs(loadPreferences());
-          showToast('Migrated your previous Vizag Aqua v1 records safely.');
+          showToast('Migrated your previous AquaV v1 records safely.');
         }
       } catch (err) {
         if (!active) return;
@@ -793,7 +793,7 @@ export function App() {
     return (
       <div className="va-ambient-bg flex min-h-screen items-center justify-center p-6 text-center">
         <div className="va-glass-strong space-y-2 rounded-3xl px-8 py-6">
-          <div className="text-lg font-bold text-[#071B35] dark:text-[#eef7fb]">Loading Vizag Aqua…</div>
+          <div className="text-lg font-bold text-[#071B35] dark:text-[#eef7fb]">Loading AquaV…</div>
           <p className="text-sm text-[#637989] dark:text-[#8fb0c4]">
             Preparing local IndexedDB store &amp; Visakhapatnam sample dataset.
           </p>

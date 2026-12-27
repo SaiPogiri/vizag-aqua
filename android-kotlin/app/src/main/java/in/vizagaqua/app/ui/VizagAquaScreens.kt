@@ -175,10 +175,13 @@ fun VizagAquaApp(
 
         Scaffold(
             containerColor = Color.Transparent,
+            contentColor = MaterialTheme.colorScheme.onBackground,
             topBar = {
                 TopAppBar(
                     colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = if (resolvedDark) Color(0x8A0A0A0F) else Color(0xB8FFFFFF)
+                        containerColor = if (resolvedDark) Color(0x8A0A0A0F) else Color(0xB8FFFFFF),
+                        titleContentColor = MaterialTheme.colorScheme.onSurface,
+                        actionIconContentColor = MaterialTheme.colorScheme.onSurface
                     ),
                     title = {
                         Row(
@@ -187,7 +190,7 @@ fun VizagAquaApp(
                         ) {
                             Image(
                                 painter = painterResource(id = R.drawable.aqua_buddy_mascot),
-                                contentDescription = "Vizag Aqua Logo",
+                                contentDescription = "AquaV Logo",
                                 contentScale = ContentScale.Crop,
                                 modifier = Modifier
                                     .size(32.dp)
@@ -195,9 +198,10 @@ fun VizagAquaApp(
                                     .border(1.dp, if (resolvedDark) ObsidianBorder else Color(0x22000000), CircleShape)
                             )
                             Text(
-                                text = if (te) "వైజాగ్ ఆక్వా" else "Vizag Aqua",
+                                text = if (te) "ఆక్వాV" else "AquaV",
                                 style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.ExtraBold
+                                fontWeight = FontWeight.ExtraBold,
+                                color = MaterialTheme.colorScheme.onSurface
                             )
                         }
                     },
@@ -213,14 +217,16 @@ fun VizagAquaApp(
                             Text(
                                 text = if (te) "EN" else "తెలుగు",
                                 style = MaterialTheme.typography.labelMedium,
-                                fontWeight = FontWeight.Bold
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface
                             )
                         }
                         Spacer(Modifier.width(4.dp))
                         IconButton(onClick = onCycleTheme) {
                             Icon(
                                 imageVector = themeIcon,
-                                contentDescription = "Cycle theme (Light, Dark, System)"
+                                contentDescription = "Cycle theme (Light, Dark, System)",
+                                tint = MaterialTheme.colorScheme.onSurface
                             )
                         }
                     }
@@ -657,6 +663,7 @@ private fun HomeScreen(
                                     text = label,
                                     style = MaterialTheme.typography.labelMedium,
                                     fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onSurface,
                                     maxLines = 1
                                 )
                             }
@@ -764,7 +771,8 @@ private fun HomeScreen(
                         Text(
                             text = if (te) activeLocality.nameTe else activeLocality.nameEn,
                             style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
                             text = "${activeLocality.dailySupplyHours} hrs / 8 hrs",
@@ -838,7 +846,11 @@ private fun HomeScreen(
                             .background(statusDot)
                     )
                     Column(modifier = Modifier.weight(1f)) {
-                        Text(if (te) loc.nameTe else loc.nameEn, fontWeight = FontWeight.Bold)
+                        Text(
+                            if (te) loc.nameTe else loc.nameEn,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
                         Text(
                             "Ward ${loc.wardNumber} · ${loc.dailySupplyHours}h / 8h",
                             style = MaterialTheme.typography.bodySmall,
@@ -1142,7 +1154,7 @@ private fun BookingScreen(
                 ) {
                     Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Text(
-                            text = if (te) "వైజాగ్ ఆక్వాలో డెలివరీ / విక్రయం" else "Deliver / Sell via Vizag Aqua",
+                            text = if (te) "ఆక్వాVలో డెలివరీ / విక్రయం" else "Deliver / Sell via AquaV",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold
                         )
@@ -1516,7 +1528,7 @@ private fun MoreScreen(
                         text = if (te) {
                             "ఈ యాప్‌లో చూపిన అన్ని ధరలు (₹15 హబ్ పికప్, బల్క్ 20L క్యాన్లు, ట్యాంకర్లు, GST అంచనాలు) సూచనాత్మకమైనవి. వాస్తవ ధరలు డిమాండ్, దూరం, డెలివరీ స్లాట్, సీజనల్ లభ్యత, ఇంధన ఖర్చు, GST మరియు పార్ట్‌నర్ రేట్ల ఆధారంగా మారవచ్చు."
                         } else {
-                            "All prices displayed in Vizag Aqua (including ₹15 hub pickup base rate, bulk 20L cans, tankers, and GST estimates) are indicative. Actual prices may vary based on demand, distance, delivery slot, seasonal availability, fuel cost, applicable taxes/GST, and partner rates."
+                            "All prices displayed in AquaV (including ₹15 hub pickup base rate, bulk 20L cans, tankers, and GST estimates) are indicative. Actual prices may vary based on demand, distance, delivery slot, seasonal availability, fuel cost, applicable taxes/GST, and partner rates."
                         },
                         style = MaterialTheme.typography.bodySmall
                     )
@@ -1560,7 +1572,7 @@ private fun MoreScreen(
                         style = MaterialTheme.typography.bodySmall
                     )
                     Text(
-                        text = "© 2026 Vizag Aqua. All rights reserved.",
+                        text = "© 2026 AquaV. All rights reserved.",
                         fontWeight = FontWeight.Bold,
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.primary
@@ -1792,7 +1804,7 @@ private fun MoreScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "© 2026 Vizag Aqua. All rights reserved.",
+                            text = "© 2026 AquaV. All rights reserved.",
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.primary

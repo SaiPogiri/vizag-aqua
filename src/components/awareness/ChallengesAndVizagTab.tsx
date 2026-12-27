@@ -210,7 +210,7 @@ export const VizagKnowledgeTab: React.FC<VizagKnowledgeTabProps> = ({ lang, arti
           <p className="text-sm text-[#475569] dark:text-[#b6c6d8]">
             {te
               ? 'విశాఖపట్నం నగరంలో భూగర్భ జలాలు, చెరువుల రక్షణ మరియు అధికారిక మునిసిపల్ సేవల గురించి సాధారణ అవగాహన సమాచారం.'
-              : 'Visakhapatnam-focused conservation education. Vizag Aqua does not invent GVMC partnerships, official statistics, live supply notices, or verified local quality readings.'}
+              : 'Visakhapatnam-focused conservation education. AquaV does not invent GVMC partnerships, official statistics, live supply notices, or verified local quality readings.'}
           </p>
         </div>
         <div className="md:col-span-5">

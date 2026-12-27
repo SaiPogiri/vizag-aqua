@@ -13,8 +13,8 @@ export default defineConfig({
       includeAssets: ['icon.svg', 'aqua-buddy.png', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png', 'pwa-maskable-512x512.png'],
       manifest: {
         id: './',
-        name: 'Vizag Aqua — Water Hub & Tankers',
-        short_name: 'Vizag Aqua',
+        name: 'AquaV — Water Hub & Tankers',
+        short_name: 'AquaV',
         description: 'Flat ₹15 RO hub self-pickup, partner bulk delivery for companies & gated communities, tankers, supplier onboarding, leak reporting, and conservation tools for Visakhapatnam.',
         theme_color: '#0b2545',
         background_color: '#f6f9fc',

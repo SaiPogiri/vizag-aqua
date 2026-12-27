@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">వైజాగ్ ఆక్వా</string>
+    <string name="app_name">ఆక్వాV</string>
     <string name="demo_banner">ప్రోటోటైప్ · లోకల్-ఫస్ట్ ప్రివ్యూ · డేటా ఈ ఫోన్‌లోనే ఉంటుంది · ధరలు డిమాండ్ ఆధారంగా మారవచ్చు.</string>
     <string name="nav_home">హోమ్</string>
     <string name="nav_book">బుకింగ్</string>
@@ -11,5 +11,5 @@
     <string name="hero_subtitle">వ్యక్తుల కోసం RO హబ్ వద్ద ₹15 పికప్, కంపెనీలు &amp; గేటెడ్ కమ్యూనిటీలకు పార్ట్‌నర్ బల్క్ డెలివరీ, ట్యాంకర్లు &amp; ఆక్వా కమ్యూనిటీలు.</string>
     <string name="single_device_notice">కమ్యూనిటీ పోస్ట్‌లు మరియు ఓట్లు ఈ ఫోన్‌లోని Room డేటాబేస్‌లో సురక్షితంగా సేవ్ అవుతాయి.</string>
     <string name="admin_notice">లోకల్ అడ్మిన్ కన్సోల్ — ప్రోటోటైప్ ప్రివ్యూ మోడ్.</string>
-    <string name="copyright_notice">© 2026 Vizag Aqua. All rights reserved.</string>
+    <string name="copyright_notice">© 2026 AquaV. All rights reserved.</string>
 </resources>

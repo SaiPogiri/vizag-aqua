@@ -27,7 +27,7 @@ private data class BuddyIntent(
 private val CORE_INTENTS = listOf(
     BuddyIntent(
         keywords = listOf("hi", "hello", "hey", "namaste", "హలో", "నమస్కారం", "help", "who"),
-        answerEn = "Namaste! I am Aqua Buddy — Vizag Aqua's 100% offline, open-source water & weather guide.\n\nAsk me about ₹15 RO cans, tanker splitting, today's Vizag weather, Rainwater Harvesting, RO reject safety, or leak reporting!",
+        answerEn = "Namaste! I am Aqua Buddy — AquaV's 100% offline, open-source water & weather guide.\n\nAsk me about ₹15 RO cans, tanker splitting, today's Vizag weather, Rainwater Harvesting, RO reject safety, or leak reporting!",
         answerTe = "నమస్కారం! నేను ఆక్వా బడ్డీ — విశాఖపట్నం కోసం 100% ఆఫ్‌లైన్, ఓపెన్-సోర్స్ నీటి & వాతావరణ సహాయకుడిని.\n\n₹15 RO క్యాన్, ట్యాంకర్, వాతావరణం, RWH లేదా లీక్ నివేదికల గురించి అడగండి!",
         actions = listOf(
             BuddyAction("Book Water", "నీరు బుక్", 1),
@@ -38,8 +38,8 @@ private val CORE_INTENTS = listOf(
     ),
     BuddyIntent(
         keywords = listOf("price", "cost", "rate", "rupee", "15", "can", "20l", "ro", "pickup", "delivery", "home delivery", "bulk", "b2b", "partner", "ధర", "క్యాన్"),
-        answerEn = "How Vizag Aqua Works:\n• Individual 20L RO Can: flat ₹15 Hub Self-Pickup (no single-can home delivery)\n• Partner Delivery: 20L bulk cans & tankers delivered to companies, IT parks & gated communities\n• Want to deliver via our app? Register in Book → Partner!",
-        answerTe = "వైజాగ్ ఆక్వా సేవలు:\n• వ్యక్తిగత 20L RO క్యాన్: RO హబ్‌లో ₹15 పికప్ మాత్రమే (హోమ్ డెలివరీ లేదు)\n• పార్ట్‌నర్ డెలివరీ: కంపెనీలు & గేటెడ్ కమ్యూనిటీలకు బల్క్ క్యాన్లు & ట్యాంకర్లు\n• డెలివరీ చేయాలనుకుంటే Book → Partner లో చేరండి!",
+        answerEn = "How AquaV Works:\n• Individual 20L RO Can: flat ₹15 Hub Self-Pickup (no single-can home delivery)\n• Partner Delivery: 20L bulk cans & tankers delivered to companies, IT parks & gated communities\n• Want to deliver via our app? Register in Book → Partner!",
+        answerTe = "ఆక్వాV సేవలు:\n• వ్యక్తిగత 20L RO క్యాన్: RO హబ్‌లో ₹15 పికప్ మాత్రమే (హోమ్ డెలివరీ లేదు)\n• పార్ట్‌నర్ డెలివరీ: కంపెనీలు & గేటెడ్ కమ్యూనిటీలకు బల్క్ క్యాన్లు & ట్యాంకర్లు\n• డెలివరీ చేయాలనుకుంటే Book → Partner లో చేరండి!",
         actions = listOf(BuddyAction("Pickup & Bulk Hub", "బుక్ / బల్క్", 1)),
         source = "Service & Pricing Model"
     ),
@@ -79,8 +79,8 @@ private val CORE_INTENTS = listOf(
     ),
     BuddyIntent(
         keywords = listOf("cyclone", "imd", "storm", "warning", "heatwave", "apsdma", "తుఫాను", "హెచ్చరిక"),
-        answerEn = "Official Warnings:\nVizag Aqua never fabricates official cyclone or heavy-rain alerts. Verify directly at IMD Mausam (mausam.imd.gov.in), IMD Visakhapatnam CWC, or AP SDMA.",
-        answerTe = "వైజాగ్ ఆక్వా నకిలీ హెచ్చరికలను చూపించదు. అధికారిక సమాచారం కోసం IMD Mausam, IMD విశాఖ లేదా AP SDMA చూడండి.",
+        answerEn = "Official Warnings:\nAquaV never fabricates official cyclone or heavy-rain alerts. Verify directly at IMD Mausam (mausam.imd.gov.in), IMD Visakhapatnam CWC, or AP SDMA.",
+        answerTe = "ఆక్వాV నకిలీ హెచ్చరికలను చూపించదు. అధికారిక సమాచారం కోసం IMD Mausam, IMD విశాఖ లేదా AP SDMA చూడండి.",
         actions = listOf(BuddyAction("Official Alerts", "హెచ్చరికలు", 5)),
         source = "IMD Safety"
     ),
@@ -100,15 +100,15 @@ private val CORE_INTENTS = listOf(
     ),
     BuddyIntent(
         keywords = listOf("offline", "privacy", "data", "server", "room", "reset", "ఆఫ్‌లైన్", "డేటా"),
-        answerEn = "Vizag Aqua is 100% backend-free and local-first! All records persist privately inside Room & DataStore on your phone with zero mandatory API keys.",
-        answerTe = "వైజాగ్ ఆక్వా 100% లోకల్-ఫస్ట్! మీ డేటా అంతా మీ ఫోన్‌లోని Room & DataStore లో సురక్షితంగా ఉంటుంది.",
+        answerEn = "AquaV is 100% backend-free and local-first! All records persist privately inside Room & DataStore on your phone with zero mandatory API keys.",
+        answerTe = "ఆక్వాV 100% లోకల్-ఫస్ట్! మీ డేటా అంతా మీ ఫోన్‌లోని Room & DataStore లో సురక్షితంగా ఉంటుంది.",
         actions = listOf(BuddyAction("Settings", "సెట్టింగ్స్", 4)),
         source = "Local-First Privacy"
     ),
     BuddyIntent(
         keywords = listOf("terms", "conditions", "copyright", "legal", "policy", "price vary", "demand", "disclaimer", "నిబంధనలు", "కాపీరైట్"),
-        answerEn = "Terms & Pricing:\n• Prices are indicative and may vary based on demand, distance, slot, season, fuel cost, GST & partner rates.\n• Individual 20L RO cans are Hub Self-Pickup only. Partner delivery serves companies & gated communities.\n• © 2026 Vizag Aqua. All rights reserved. Open My Aqua → View Terms for details.",
-        answerTe = "నిబంధనలు & కాపీరైట్:\n• ధరలు డిమాండ్, దూరం, స్లాట్, GST & పార్ట్‌నర్ రేట్ల ఆధారంగా మారవచ్చు.\n• 20L క్యాన్లు హబ్ పికప్ మాత్రమే.\n• © 2026 Vizag Aqua. All rights reserved.",
+        answerEn = "Terms & Pricing:\n• Prices are indicative and may vary based on demand, distance, slot, season, fuel cost, GST & partner rates.\n• Individual 20L RO cans are Hub Self-Pickup only. Partner delivery serves companies & gated communities.\n• © 2026 AquaV. All rights reserved. Open My Aqua → View Terms for details.",
+        answerTe = "నిబంధనలు & కాపీరైట్:\n• ధరలు డిమాండ్, దూరం, స్లాట్, GST & పార్ట్‌నర్ రేట్ల ఆధారంగా మారవచ్చు.\n• 20L క్యాన్లు హబ్ పికప్ మాత్రమే.\n• © 2026 AquaV. All rights reserved.",
         actions = listOf(BuddyAction("My Aqua & Terms", "నిబంధనలు", 4)),
         source = "Terms & Copyright"
     )
@@ -198,7 +198,7 @@ fun replyAquaBuddy(
         text = if (te) {
             "నేను ఆఫ్‌లైన్ ఆక్వా బడ్డీని! 20L క్యాన్ ధర, ట్యాంకర్ షేర్, నేటి వాతావరణం, RWH లేదా మధురవాడ నీటి స్థితి గురించి అడగండి."
         } else {
-            "I'm an offline open-source Vizag Aqua bot. Try asking about 20L can price, tanker splitting, today's Vizag weather, RWH, RO reject safety, or a locality like Madhurawada!"
+            "I'm an offline open-source AquaV bot. Try asking about 20L can price, tanker splitting, today's Vizag weather, RWH, RO reject safety, or a locality like Madhurawada!"
         },
         actions = listOf(
             BuddyAction("Book", "బుక్", 1),

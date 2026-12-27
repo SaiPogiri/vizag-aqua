@@ -197,7 +197,7 @@ export const BookingModule: React.FC<BookingModuleProps> = ({
               : hubMode === 'partner'
                 ? lang === 'te'
                   ? 'డెలివరీ / సప్లయర్ పార్ట్‌నర్'
-                  : 'Deliver / Sell on Vizag Aqua'
+                  : 'Deliver / Sell on AquaV'
                 : lang === 'te'
                   ? '₹15 హబ్ పికప్ & ట్యాంకర్లు'
                   : 'Hub Pickup & Tankers'}
@@ -206,7 +206,7 @@ export const BookingModule: React.FC<BookingModuleProps> = ({
             {hubMode === 'b2b'
               ? 'Partner-delivered bulk water quotes & contracts for IT parks, companies, apartments & gated communities.'
               : hubMode === 'partner'
-                ? 'Join as an RO plant, tanker fleet, bottled distributor, or local delivery partner delivering via Vizag Aqua.'
+                ? 'Join as an RO plant, tanker fleet, bottled distributor, or local delivery partner delivering via AquaV.'
                 : 'Flat ₹15 RO hub self-pickup for individuals (no home delivery). Partner delivery is available for tankers & bulk orders.'}
           </p>
         </div>

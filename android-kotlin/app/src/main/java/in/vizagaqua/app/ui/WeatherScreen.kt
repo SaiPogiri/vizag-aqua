@@ -84,7 +84,8 @@ fun CompactWeatherRow(
         shape = RoundedCornerShape(24.dp),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.72f)
+            containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.72f),
+            contentColor = MaterialTheme.colorScheme.onSurface
         ),
         onClick = onOpenWeather
     ) {
@@ -113,7 +114,8 @@ fun CompactWeatherRow(
                     Text(
                         text = "${snap.current.tempC.roundToInt()}°C · ${wmoLabel(snap.current.weatherCode, te)}",
                         style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface
                     )
                     val rainProb = snap.daily.firstOrNull()?.rainProbPct ?: 0
                     val statusTag = when (state.status) {
@@ -130,7 +132,8 @@ fun CompactWeatherRow(
                     Text(
                         text = if (loading) (if (te) "వాతావరణం లోడ్ అవుతోంది…" else "Loading weather…")
                         else (if (te) "వాతావరణం & వర్ష సమాచారం" else "Aqua Weather & Rain"),
-                        style = MaterialTheme.typography.titleMedium
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
                         text = state.errorMessage ?: (if (te) "ప్రత్యక్ష సూచన కోసం నొక్కండి" else "Tap for forecast & RWH tips"),
@@ -140,7 +143,11 @@ fun CompactWeatherRow(
                 }
             }
             IconButton(onClick = onRefresh, enabled = !loading) {
-                Icon(Icons.Filled.Refresh, contentDescription = "Refresh weather")
+                Icon(
+                    Icons.Filled.Refresh,
+                    contentDescription = "Refresh weather",
+                    tint = MaterialTheme.colorScheme.onSurface
+                )
             }
         }
     }
@@ -469,7 +476,7 @@ fun WeatherScreen(
                             )
                             Text(
                                 if (te) "మేము నకిలీ తుఫాను లేదా భారీ వర్షం హెచ్చరికలను చూపించము. అధికారిక సమాచారం కోసం నేరుగా IMD చూడండి:"
-                                else "Vizag Aqua never fabricates official cyclone or severe-weather warnings. Verify alerts directly from authoritative agencies:",
+                                else "AquaV never fabricates official cyclone or severe-weather warnings. Verify alerts directly from authoritative agencies:",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )

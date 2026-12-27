@@ -32,7 +32,7 @@ export const TermsModal: React.FC<TermsModalProps> = ({ open, lang, onClose }) =
                 {te ? 'నిబంధనలు, షరతులు & కాపీరైట్' : 'Terms & Conditions & Copyright'}
               </h2>
               <p className="text-[11px] text-[#d2fbff]">
-                {te ? 'వైజాగ్ ఆక్వా · విశాఖపట్నం' : 'Vizag Aqua · Visakhapatnam · Effective Dec 2026'}
+                {te ? 'ఆక్వాV · విశాఖపట్నం' : 'AquaV · Visakhapatnam · Effective Dec 2026'}
               </p>
             </div>
           </div>
@@ -95,12 +95,12 @@ export const TermsModal: React.FC<TermsModalProps> = ({ open, lang, onClose }) =
             <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#087CA7] dark:text-[#19C7D8]" />
             <div className="space-y-1">
               <h3 className="font-bold text-[#071B35] dark:text-[#eef7fb]">
-                © 2026 Vizag Aqua. All rights reserved.
+                © 2026 AquaV. All rights reserved.
               </h3>
               <p className="text-[11px] opacity-85">
                 {te
-                  ? 'వైజాగ్ ఆక్వా పేరు, లోగో, ఆక్వా బడ్డీ మస్కట్ మరియు యాప్ డిజైన్ కాపీరైట్ ద్వారా రక్షించబడ్డాయి.'
-                  : 'The Vizag Aqua name, logo, Aqua Buddy mascot, UI design, and original source documentation are protected by copyright. Third-party open datasets retain their respective licenses.'}
+                  ? 'ఆక్వాV పేరు, లోగో, ఆక్వా బడ్డీ మస్కట్ మరియు యాప్ డిజైన్ కాపీరైట్ ద్వారా రక్షించబడ్డాయి.'
+                  : 'The AquaV name, logo, Aqua Buddy mascot, UI design, and original source documentation are protected by copyright. Third-party open datasets retain their respective licenses.'}
               </p>
             </div>
           </section>

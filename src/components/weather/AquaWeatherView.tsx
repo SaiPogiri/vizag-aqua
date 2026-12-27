@@ -409,7 +409,7 @@ export const AquaWeatherView: React.FC<AquaWeatherViewProps> = ({
             {result?.errorMessage ||
               (te
                 ? 'కల్పిత వాతావరణ డేటాను మేము చూపించము. దయచేసి ఇంటర్నెట్ కనెక్షన్ తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.'
-                : 'Vizag Aqua never shows fabricated fallback weather as live data. Check connectivity and tap Refresh.')}
+                : 'AquaV never shows fabricated fallback weather as live data. Check connectivity and tap Refresh.')}
           </p>
           <button
             type="button"
@@ -838,7 +838,7 @@ export const AquaWeatherView: React.FC<AquaWeatherViewProps> = ({
                 <p className="text-xs leading-relaxed text-[#637989] dark:text-[#9cb6c7]">
                   {te
                     ? 'ఈ వెబ్/ఆఫ్‌లైన్ యాప్ అధికారిక IMD హెచ్చరికలను కల్పించదు. బ్రౌజర్ CORS పరిమితుల వల్ల ప్రత్యక్ష IMD ఫీడ్‌ను నేరుగా పొందలేము — తుఫాను, భారీ వర్షం, వడగాల్పు హెచ్చరికల కోసం దిగువ అధికారిక వెబ్‌సైట్‌లను చూడండి.'
-                    : 'Vizag Aqua never fabricates official cyclone, heatwave, or heavy-rain warnings. Because this app is 100% backend-free and official IMD CAP/RSS bulletins require direct portal access, verify severe weather alerts from these authoritative sources:'}
+                    : 'AquaV never fabricates official cyclone, heatwave, or heavy-rain warnings. Because this app is 100% backend-free and official IMD CAP/RSS bulletins require direct portal access, verify severe weather alerts from these authoritative sources:'}
                 </p>
               </div>
             </div>

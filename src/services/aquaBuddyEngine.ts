@@ -32,7 +32,7 @@ const CORE_KNOWLEDGE: KnowledgeEntry[] = [
     id: 'greeting',
     keywords: ['hi', 'hello', 'hey', 'namaste', 'namaskaram', 'vanakkam', 'హలో', 'నమస్కారం', 'హాయ్', 'who are you', 'what can you do'],
     answerEn:
-      'Namaste! I am **Aqua Buddy**, Vizag Aqua’s 100% offline, open-source water & weather guide for Visakhapatnam.\n\nAsk me about:\n• **₹15 RO hub self-pickup (no home delivery)**\n• **Partner bulk delivery** for companies & gated communities\n• **3k / 5k / 10k L tankers & cost splitting**\n• **Deliver / Sell via Vizag Aqua** partner onboarding\n• **Today’s Vizag weather, rain & RWH**\n• **TDS / pH / RO reject-water safety**',
+      'Namaste! I am **Aqua Buddy**, AquaV’s 100% offline, open-source water & weather guide for Visakhapatnam.\n\nAsk me about:\n• **₹15 RO hub self-pickup (no home delivery)**\n• **Partner bulk delivery** for companies & gated communities\n• **3k / 5k / 10k L tankers & cost splitting**\n• **Deliver / Sell via AquaV** partner onboarding\n• **Today’s Vizag weather, rain & RWH**\n• **TDS / pH / RO reject-water safety**',
     answerTe:
       'నమస్కారం! నేను **ఆక్వా బడ్డీ**, విశాఖపట్నం కోసం 100% ఆఫ్‌లైన్, ఓపెన్-సోర్స్ నీటి & వాతావరణ సహాయకుడిని.\n\nనన్ను అడగండి:\n• **₹15 RO హబ్ పికప్ (హోమ్ డెలివరీ లేదు)**\n• **కంపెనీలు & గేటెడ్ కమ్యూనిటీలకు పార్ట్‌నర్ డెలివరీ**\n• **ట్యాంకర్ బుకింగ్ & ఖర్చు విభజన**\n• **పార్ట్‌నర్‌గా చేరడం / డెలివరీ చేయడం**\n• **నేటి విశాఖ వాతావరణం & RWH**\n• **TDS / pH / RO రిజెక్ట్ నీటి భద్రత**',
     actions: [
@@ -46,9 +46,9 @@ const CORE_KNOWLEDGE: KnowledgeEntry[] = [
     id: 'pricing_can',
     keywords: ['price', 'cost', 'rate', 'rupee', 'rs', '15', 'can', '20l', 'ro', 'pickup', 'delivery', 'home delivery', 'charge', 'bulk', 'b2b', 'partner', 'ధర', 'క్యాన్', 'పికప్', 'డెలివరీ'],
     answerEn:
-      'How Vizag Aqua works:\n• **Individual 20L RO Cans:** Flat **₹15 Hub Self-Pickup** (bring your empty can). We do **not** offer single-can home delivery.\n• **Partner Delivery (Bulk & Groups):** Our verified partners deliver 20L cans, bottled cases & tankers to **companies, IT parks, gated communities, apartments, hotels & events**.\n• **Want to deliver via Vizag Aqua?** Register under **Book → Sell / Deliver**!',
+      'How AquaV works:\n• **Individual 20L RO Cans:** Flat **₹15 Hub Self-Pickup** (bring your empty can). We do **not** offer single-can home delivery.\n• **Partner Delivery (Bulk & Groups):** Our verified partners deliver 20L cans, bottled cases & tankers to **companies, IT parks, gated communities, apartments, hotels & events**.\n• **Want to deliver via AquaV?** Register under **Book → Sell / Deliver**!',
     answerTe:
-      'వైజాగ్ ఆక్వా సేవా విధానం:\n• **వ్యక్తిగత 20L RO క్యాన్లు:** RO హబ్ వద్ద **₹15 పికప్** మాత్రమే (హోమ్ డెలివరీ లేదు).\n• **పార్ట్‌నర్ బల్క్ డెలివరీ:** **కంపెనీలు, ఐటీ పార్కులు, గేటెడ్ కమ్యూనిటీలు, అపార్ట్‌మెంట్లు & హోటళ్లకు** మా పార్ట్‌నర్లు డెలివరీ చేస్తారు.\n• **డెలివరీ చేయాలనుకుంటున్నారా?** **బుక్ → సెల్ / డెలివర్**‌లో చేరండి!',
+      'ఆక్వాV సేవా విధానం:\n• **వ్యక్తిగత 20L RO క్యాన్లు:** RO హబ్ వద్ద **₹15 పికప్** మాత్రమే (హోమ్ డెలివరీ లేదు).\n• **పార్ట్‌నర్ బల్క్ డెలివరీ:** **కంపెనీలు, ఐటీ పార్కులు, గేటెడ్ కమ్యూనిటీలు, అపార్ట్‌మెంట్లు & హోటళ్లకు** మా పార్ట్‌నర్లు డెలివరీ చేస్తారు.\n• **డెలివరీ చేయాలనుకుంటున్నారా?** **బుక్ → సెల్ / డెలివర్**‌లో చేరండి!',
     actions: [{ labelEn: 'Open Pickup & Bulk Hub', labelTe: 'పికప్ & బల్క్ హబ్', section: 'book' }],
     sourceLabel: 'Service & Pricing Model',
   },
@@ -115,9 +115,9 @@ const CORE_KNOWLEDGE: KnowledgeEntry[] = [
     id: 'cyclone_imd',
     keywords: ['cyclone', 'storm', 'imd', 'warning', 'heavy rain', 'heatwave', 'flood', 'disaster', 'apsdma', 'తుఫాను', 'భారీ వర్షం', 'వడగాల్పు', 'హెచ్చరిక'],
     answerEn:
-      '**Official Severe Weather Warnings:**\nVizag Aqua **never fabricates** cyclone or heavy-rain alerts. Always verify directly from:\n• **IMD Mausam** (`mausam.imd.gov.in`)\n• **IMD Visakhapatnam CWC** (`mausam.imd.gov.in/visakhapatnam/`)\n• **AP SDMA** (`apsdma.ap.gov.in`)\n\nDuring warnings: store extra covered drinking water, charge phones, secure overhead tank lids, and clear roof drains.',
+      '**Official Severe Weather Warnings:**\nAquaV **never fabricates** cyclone or heavy-rain alerts. Always verify directly from:\n• **IMD Mausam** (`mausam.imd.gov.in`)\n• **IMD Visakhapatnam CWC** (`mausam.imd.gov.in/visakhapatnam/`)\n• **AP SDMA** (`apsdma.ap.gov.in`)\n\nDuring warnings: store extra covered drinking water, charge phones, secure overhead tank lids, and clear roof drains.',
     answerTe:
-      '**అధికారిక తీవ్ర వాతావరణ హెచ్చరికలు:**\nవైజాగ్ ఆక్వా ఎప్పుడూ నకిలీ తుఫాను/వర్షపు హెచ్చరికలను చూపించదు. అధికారిక సమాచారం కోసం:\n• **IMD Mausam** (`mausam.imd.gov.in`)\n• **IMD విశాఖ కేంద్రం**\n• **AP SDMA**\nమూతపెట్టిన తాగునీటిని నిల్వ చేసి, ట్యాంక్ మూతలు సురక్షితంగా కట్టండి.',
+      '**అధికారిక తీవ్ర వాతావరణ హెచ్చరికలు:**\nఆక్వాV ఎప్పుడూ నకిలీ తుఫాను/వర్షపు హెచ్చరికలను చూపించదు. అధికారిక సమాచారం కోసం:\n• **IMD Mausam** (`mausam.imd.gov.in`)\n• **IMD విశాఖ కేంద్రం**\n• **AP SDMA**\nమూతపెట్టిన తాగునీటిని నిల్వ చేసి, ట్యాంక్ మూతలు సురక్షితంగా కట్టండి.',
     actions: [{ labelEn: 'Official Alerts', labelTe: 'అధికారిక హెచ్చరికలు', section: 'weather' }],
     sourceLabel: 'IMD Safety Guidance',
   },
@@ -155,9 +155,9 @@ const CORE_KNOWLEDGE: KnowledgeEntry[] = [
     id: 'terms_copyright',
     keywords: ['terms', 'conditions', 'copyright', 'license', 'legal', 'policy', 'privacy', 'price vary', 'demand', 'dynamic', 'disclaimer', 'నిబంధనలు', 'కాపీరైట్', 'ధరలు మారవచ్చు'],
     answerEn:
-      '**Terms, Pricing & Copyright Summary:**\n• **Dynamic Pricing:** Prices shown are indicative and **may vary based on demand**, distance, delivery slot, season, fuel costs, GST, and partner rates.\n• **Fulfillment:** 20L RO cans are **Hub Self-Pickup** (no individual home delivery). Partner delivery serves companies, IT parks, gated communities & bulk orders.\n• **Prototype Preview:** Data stays privately on your device; no real payments are charged.\n• **Copyright:** © 2026 Vizag Aqua. All rights reserved.\nOpen **Terms & Conditions** in the footer or **My Aqua** for full details.',
+      '**Terms, Pricing & Copyright Summary:**\n• **Dynamic Pricing:** Prices shown are indicative and **may vary based on demand**, distance, delivery slot, season, fuel costs, GST, and partner rates.\n• **Fulfillment:** 20L RO cans are **Hub Self-Pickup** (no individual home delivery). Partner delivery serves companies, IT parks, gated communities & bulk orders.\n• **Prototype Preview:** Data stays privately on your device; no real payments are charged.\n• **Copyright:** © 2026 AquaV. All rights reserved.\nOpen **Terms & Conditions** in the footer or **My Aqua** for full details.',
     answerTe:
-      '**నిబంధనలు, ధరలు & కాపీరైట్:**\n• **ధరల మార్పు:** చూపిన ధరలు సూచనాత్మకమైనవి మరియు **డిమాండ్, దూరం, స్లాట్, GST & పార్ట్‌నర్ రేట్ల ఆధారంగా మారవచ్చు**.\n• **సేవలు:** 20L క్యాన్లు హబ్ పికప్ మాత్రమే. బల్క్ ఆర్డర్లు పార్ట్‌నర్ల ద్వారా డెలివరీ చేయబడతాయి.\n• **కాపీరైట్:** © 2026 Vizag Aqua. All rights reserved.',
+      '**నిబంధనలు, ధరలు & కాపీరైట్:**\n• **ధరల మార్పు:** చూపిన ధరలు సూచనాత్మకమైనవి మరియు **డిమాండ్, దూరం, స్లాట్, GST & పార్ట్‌నర్ రేట్ల ఆధారంగా మారవచ్చు**.\n• **సేవలు:** 20L క్యాన్లు హబ్ పికప్ మాత్రమే. బల్క్ ఆర్డర్లు పార్ట్‌నర్ల ద్వారా డెలివరీ చేయబడతాయి.\n• **కాపీరైట్:** © 2026 AquaV. All rights reserved.',
     actions: [{ labelEn: 'My Aqua & Terms', labelTe: 'మై ఆక్వా & నిబంధనలు', section: 'profile' }],
     sourceLabel: 'Terms & Copyright',
   },
@@ -225,7 +225,7 @@ export function answerAquaBuddy(query: string, ctx: BuddyContext): ChatMessage {
     };
   }
 
-  // 2. Dynamic Locality Lookup from Vizag Aqua V2 dataset
+  // 2. Dynamic Locality Lookup from AquaV V2 dataset
   if (dataset) {
     const matchedLocality = dataset.localities.find(
       (l) => qLower.includes(l.nameEn.toLowerCase()) || qLower.includes(l.nameTe),
@@ -342,7 +342,7 @@ export function answerAquaBuddy(query: string, ctx: BuddyContext): ChatMessage {
     timestamp: nowIso,
     text: te
       ? 'నేను ఆఫ్‌లైన్ ఓపెన్-సోర్స్ **ఆక్వా బడ్డీ**ని — ఆ ప్రశ్నపై ఖచ్చితమైన సమాచారం నా డేటాలో లేదు. వీటి గురించి అడగడానికి ప్రయత్నించండి:\n• 20L క్యాన్ ధర / ట్యాంకర్ బుకింగ్\n• నేటి విశాఖ వాతావరణం\n• మధురవాడ / గాజువాక నీటి స్థితి\n• RWH కాలిక్యులేటర్ & RO రిజెక్ట్ నీరు'
-      : 'I’m an offline, open-source **Vizag Aqua knowledge bot**, so I don’t have a trained answer for that exact wording yet. Try asking about:\n• **₹15 RO hub self-pickup & bulk partner delivery**\n• **3k/5k/10k L tankers & cost split**\n• **Today’s Vizag weather or rain chance**\n• **Madhurawada / Gajuwaka water status**\n• **RWH, TDS safety, or RO reject water**',
+      : 'I’m an offline, open-source **AquaV knowledge bot**, so I don’t have a trained answer for that exact wording yet. Try asking about:\n• **₹15 RO hub self-pickup & bulk partner delivery**\n• **3k/5k/10k L tankers & cost split**\n• **Today’s Vizag weather or rain chance**\n• **Madhurawada / Gajuwaka water status**\n• **RWH, TDS safety, or RO reject water**',
     actions: [
       { labelEn: 'Book Water', labelTe: 'బుక్', section: 'book' },
       { labelEn: 'Weather', labelTe: 'వాతావరణం', section: 'weather' },
