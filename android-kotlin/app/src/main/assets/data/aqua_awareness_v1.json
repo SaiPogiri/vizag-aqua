@@ -1,0 +1,1094 @@
+{
+  "schemaVersion": 1,
+  "dailyTips": [
+    {
+      "id": "TIP-01",
+      "titleEn": "Close the tap while soaping and brushing",
+      "titleTe": "సబ్బు రాసేటప్పుడు, బ్రష్ చేసేటప్పుడు ట్యాప్ ఆపండి",
+      "bodyEn": "Turn off running water while brushing teeth, lathering hands, or scrubbing utensils. Open the tap only for rinsing.",
+      "bodyTe": "పళ్లు తోమేటప్పుడు, చేతులకు సబ్బు రాసేటప్పుడు మరియు గిన్నెలు తోమేటప్పుడు నల్లా కట్టేయండి. కడిగేటప్పుడు మాత్రమే తిప్పండి.",
+      "category": "Daily Habit",
+      "source": { "name": "EPA WaterSense", "url": "https://www.epa.gov/watersense/start-saving", "kind": "international" }
+    },
+    {
+      "id": "TIP-02",
+      "titleEn": "Check rooftop tanks before switching on the pump",
+      "titleTe": "మోటార్ వేసే ముందు ఓవర్‌హెడ్ ట్యాంక్ స్థాయిని తనిఖీ చేయండి",
+      "bodyEn": "Overhead tank overflows silently waste stored municipal or borewell water. A simple float valve or overflow alarm prevents routine spills.",
+      "bodyTe": "ఓవర్‌హెడ్ ట్యాంక్ నిండి పొంగడం వల్ల నీరు వృథా అవుతుంది. ఫ్లోట్ వాల్వ్ లేదా ఓవర్‌ఫ్లో అలారం అమర్చుకోవడం సులభమైన పరిష్కారం.",
+      "category": "Storage"
+    },
+    {
+      "id": "TIP-03",
+      "titleEn": "Water plants early morning or evening",
+      "titleTe": "మొక్కలకు ఉదయం లేదా సాయంత్రం మాత్రమే నీరు పోయండి",
+      "bodyEn": "Cooler hours reduce evaporation losses so roots absorb more moisture from less water.",
+      "bodyTe": "ఎండ తక్కువగా ఉండే వేళల్లో నీరు ఆవిరి అవ్వదు, మొక్కల వేర్లకు తగిన తేమ చేరుతుంది.",
+      "category": "Garden",
+      "source": { "name": "EPA WaterSense", "url": "https://www.epa.gov/watersense/outdoors", "kind": "international" }
+    },
+    {
+      "id": "TIP-04",
+      "titleEn": "Do not judge drinking water safety by TDS alone",
+      "titleTe": "కేవలం TDS చూసి తాగునీరు సురక్షితమని అనుకోకండి",
+      "bodyEn": "TDS measures dissolved minerals/salts, not harmful bacteria, viruses, or heavy metals. Always rely on safe source protection and certified testing.",
+      "bodyTe": "TDS కేవలం కరిగిన లవణాలను మాత్రమే చూపుతుంది; బ్యాక్టీరియా లేదా వైరస్‌లను చూపదు. సురక్షిత మూలం మరియు పరీక్షలపైనే ఆధారపడండి.",
+      "category": "Safety",
+      "source": { "name": "WHO Drinking-water Guidelines", "url": "https://www.who.int/publications/i/item/9789241549950", "kind": "international" }
+    },
+    {
+      "id": "TIP-05",
+      "titleEn": "Run washing machines with full loads",
+      "titleTe": "వాషింగ్ మెషిన్‌ను పూర్తి లోడ్‌తో మాత్రమే నడపండి",
+      "bodyEn": "Batch clothes into full loads instead of frequent partial washes. Select the eco or shorter cycle when clothes are lightly soiled.",
+      "bodyTe": "కొద్దిపాటి బట్టలకు ప్రతిసారీ మెషిన్ వేయకుండా, పూర్తి లోడ్ ఉన్నప్పుడే వాడండి.",
+      "category": "Appliances"
+    },
+    {
+      "id": "TIP-06",
+      "titleEn": "Keep RO reject water strictly for non-drinking tasks",
+      "titleTe": "RO వ్యర్థ నీటిని తాగని పనులకు మాత్రమే వాడండి",
+      "bodyEn": "If you use an RO unit, collect reject water in a clean bucket for floor mopping, toilet flushing, or washing vehicles. Do not give high-TDS brine to sensitive edible plants.",
+      "bodyTe": "RO యూనిట్ నుండి వచ్చే నీటిని బకెట్లో పట్టి నేల తుడవడానికి, టాయిలెట్ ఫ్లష్‌కు వాడండి. ఉప్పు ఎక్కువగా ఉన్న నీటిని సున్నితమైన మొక్కలకు పోయవద్దు.",
+      "category": "Reuse"
+    },
+    {
+      "id": "TIP-07",
+      "titleEn": "Inspect hidden toilet cistern leaks with food coloring",
+      "titleTe": "టాయిలెట్ ఫ్లష్ ట్యాంక్ లీకేజీలను గమనించండి",
+      "bodyEn": "Silent flapper leaks in cisterns can run for weeks unnoticed. Check for ripples or slow trickling inside the bowl after flushing finishes.",
+      "bodyTe": "టాయిలెట్ ఫ్లష్ ట్యాంక్ లోపల శబ్దం లేకుండా నీరు లీక్ అవుతుందో లేదో తరచుగా తనిఖీ చేయండి.",
+      "category": "Leak Check"
+    }
+  ],
+  "homeGuides": [
+    {
+      "id": "GDE-BATHROOM",
+      "category": "Bathroom",
+      "titleEn": "Bathroom and shower water savings",
+      "titleTe": "బాత్రూమ్ మరియు షవర్‌లో నీటి పొదుపు",
+      "problemEn": "Long showers and high-flow showerheads use far more water than quick bathing or a measured bucket bath.",
+      "problemTe": "ఎక్కువ సేపు షవర్ వాడడం వల్ల అవసరానికి మించి నీరు ఖర్చవుతుంది.",
+      "whyItMattersEn": "Bathing accounts for a large share of daily household demand, especially in apartments sharing overhead tanks and tankers.",
+      "whyItMattersTe": "రోజువారీ గృహ నీటి వినియోగంలో స్నానానికే ఎక్కువ నీరు అవసరం అవుతుంది.",
+      "whatToDoEn": "Prefer bucket bathing during dry months, shorten shower time, and fit a low-flow showerhead or tap aerator.",
+      "whatToDoTe": "వేసవిలో బకెట్ స్నానాన్ని ఎంచుకోండి, షవర్ సమయాన్ని తగ్గించండి మరియు ఏరేటర్ అమర్చుకోండి.",
+      "stepsEn": [
+        "Set a simple 4–5 minute goal when using a shower.",
+        "Pause the shower while applying soap or shampoo.",
+        "Use a measured bucket during peak shortage days.",
+        "Install a water-efficient aerator on bathroom taps."
+      ],
+      "stepsTe": [
+        "షవర్ వాడేటప్పుడు 4–5 నిమిషాల్లో పూర్తి చేసేలా అలవాటు చేసుకోండి.",
+        "సబ్బు లేదా షాంపూ రాసుకునేటప్పుడు షవర్ ఆపండి.",
+        "కొరత ఉన్న రోజుల్లో బకెట్ వాడండి.",
+        "ట్యాప్‌లకు ఏరేటర్లను అమర్చుకోండి."
+      ],
+      "expectedBenefitEn": "Reduces daily bathroom demand and stretches shared tank storage between municipal supply hours.",
+      "expectedBenefitTe": "రోజువారీ నీటి వినియోగం తగ్గి ట్యాంక్ నిల్వ ఎక్కువ సేపు వస్తుంది.",
+      "sources": [
+        { "name": "EPA WaterSense — Showerheads", "url": "https://www.epa.gov/watersense/showerheads", "kind": "international" }
+      ]
+    },
+    {
+      "id": "GDE-BRUSHING",
+      "category": "Daily Habit",
+      "titleEn": "Turning off taps while brushing",
+      "titleTe": "పళ్లు తోమేటప్పుడు ట్యాప్ ఆపడం",
+      "problemEn": "Leaving the washbasin tap open during brushing or shaving lets clean drinking-grade water go straight down the drain.",
+      "problemTe": "పళ్లు తోమేటప్పుడు లేదా షేవింగ్ చేసేటప్పుడు ట్యాప్ తెరిచి ఉంచడం వల్ల శుభ్రమైన నీరు డ్రైన్‌లోకి పోతుంది.",
+      "whyItMattersEn": "Even a slow habit repeated by every family member morning and night adds up significantly over a month.",
+      "whyItMattersTe": "కుటుంబంలోని ప్రతి ఒక్కరూ ఉదయం, రాత్రి ఈ తప్పు చేస్తే నెలలో చాలా నీరు వృథా అవుతుంది.",
+      "whatToDoEn": "Wet your brush, close the tap, brush for two minutes, and use a mug or brief rinse to finish.",
+      "whatToDoTe": "బ్రష్ తడిపి వెంటనే ట్యాప్ కట్టేయండి; కడగడానికి ఒక మగ్గు నీరు వాడండి.",
+      "stepsEn": [
+        "Keep a dedicated small steel mug next to the basin.",
+        "Fill it once for rinsing while brushing.",
+        "Turn the faucet fully off while scrubbing teeth or lathering soap."
+      ],
+      "stepsTe": [
+        "వాష్ బేసిన్ వద్ద చిన్న మగ్గు ఉంచండి.",
+        "పుక్కిలించడానికి ఒక మగ్గు నీరే వాడండి.",
+        "బ్రష్ చేసే సమయంలో ట్యాప్ పూర్తిగా కట్టేయండి."
+      ],
+      "expectedBenefitEn": "Immediate daily reduction in wasted clean tap water with zero cost.",
+      "expectedBenefitTe": "ఎలాంటి ఖర్చు లేకుండానే రోజూ శుభ్రమైన నీటి వృథా ఆగుతుంది.",
+      "sources": [
+        { "name": "EPA WaterSense — Start Saving", "url": "https://www.epa.gov/watersense/start-saving", "kind": "international" }
+      ]
+    },
+    {
+      "id": "GDE-KITCHEN",
+      "category": "Kitchen",
+      "titleEn": "Kitchen water conservation",
+      "titleTe": "వంటగదిలో నీటి సంరక్షణ",
+      "problemEn": "Rinsing vegetables, rice, and dishes under a continuous stream consumes unnecessary fresh water.",
+      "problemTe": "కూరగాయలు, బియ్యం, గిన్నెలు పారుతున్న ట్యాప్ కింద కడగడం వల్ల ఎక్కువ నీరు ఖర్చవుతుంది.",
+      "whyItMattersEn": "Kitchen rinse water is clean enough to redirect safely to utility or suitable outdoor uses instead of entering wastewater immediately.",
+      "whyItMattersTe": "కూరగాయలు, బియ్యం కడిగిన నీటిని సురక్షితంగా ఇతర పనులకు వాడుకోవచ్చు.",
+      "whatToDoEn": "Wash produce in a bowl, soak burnt vessels before scrubbing, and thaw frozen food inside the refrigerator instead of under running water.",
+      "whatToDoTe": "గిన్నెలో నీరు పట్టి కూరగాయలు కడగండి. మాడిన గిన్నెలను ముందుగా నానబెట్టండి.",
+      "stepsEn": [
+        "Rinse fruits and vegetables in a clean mixing bowl.",
+        "Reuse vegetable-rinse water for non-edible balcony plants.",
+        "Scrape food scraps into wet waste before washing plates.",
+        "Soap all dishes together with the tap off, then rinse efficiently."
+      ],
+      "stepsTe": [
+        "పండ్లు, కూరగాయలను ఒక గిన్నెలో కడగండి.",
+        "ఆ నీటిని అలంకరణ మొక్కలకు పోయండి.",
+        "ప్లేట్లపై ఉన్న ఆహార అవశేషాలను ముందుగా తొలగించండి.",
+        "గిన్నెలన్నింటికీ సబ్బు రాశాక మాత్రమే ట్యాప్ తిప్పి కడగండి."
+      ],
+      "expectedBenefitEn": "Lowers kitchen water use and reduces grease/food load entering drains.",
+      "expectedBenefitTe": "వంటగది నీటి వినియోగం తగ్గడమే కాక డ్రైనేజీ సమస్యలు కూడా తగ్గుతాయి.",
+      "safetyPrecautionsEn": "Do not reuse water containing raw meat, poultry juices, heavy oil, or strong dish soap on plants.",
+      "safetyPrecautionsTe": "పచ్చి మాంసం కడిగిన నీరు, ఎక్కువ నూనె లేదా సబ్బు కలిసిన నీటిని మొక్కలకు వాడవద్దు.",
+      "sources": [
+        { "name": "EPA WaterSense — Start Saving", "url": "https://www.epa.gov/watersense/start-saving", "kind": "international" }
+      ]
+    },
+    {
+      "id": "GDE-LAUNDRY",
+      "category": "Laundry",
+      "titleEn": "Washing machine usage",
+      "titleTe": "వాషింగ్ మెషిన్ వినియోగం",
+      "problemEn": "Running half-empty wash cycles repeats full fill-and-rinse volumes unnecessarily.",
+      "problemTe": "సగం లోడ్‌తో మెషిన్ నడిపితే ప్రతిసారీ పూర్తి స్థాయి నీరు ఖర్చవుతుంది.",
+      "whyItMattersEn": "Top-loading machines in particular use substantial water per cycle; planning wash days reduces apartment peak demand.",
+      "whyItMattersTe": "ప్రతిసారీ చిన్న లోడ్ వేస్తే నీరు, విద్యుత్ రెండూ వృథా అవుతాయి.",
+      "whatToDoEn": "Wait for full loads, match water-level settings to load size, and prefer quick/eco cycles for lightly worn clothes.",
+      "whatToDoTe": "పూర్తి లోడ్ ఉన్నప్పుడే వాడండి మరియు బట్టల బరువుకు తగిన నీటి స్థాయిని ఎంచుకోండి.",
+      "stepsEn": [
+        "Sort clothes into full loads before starting a cycle.",
+        "Use cold water and appropriate detergent dose to avoid extra rinses.",
+        "Adjust the machine water-level selector if washing fewer items.",
+        "Clean the lint filter regularly to keep cycles efficient."
+      ],
+      "stepsTe": [
+        "బట్టలను పూర్తి లోడ్‌గా వేరు చేసి మాత్రమే ఉతకండి.",
+        "ఎక్కువ డిటర్జెంట్ వాడితే అదనపు నీరు అవసరం అవుతుంది కాబట్టి తగినంతే వేయండి.",
+        "తక్కువ బట్టలుంటే వాటర్ లెవల్ సెట్టింగ్ తగ్గించండి.",
+        "లింట్ ఫిల్టర్‌ను క్రమం తప్పకుండా శుభ్రం చేయండి."
+      ],
+      "expectedBenefitEn": "Fewer total wash cycles per week, saving both water and electricity.",
+      "expectedBenefitTe": "వారానికి వాష్ సైకిల్స్ తగ్గి నీరు మరియు కరెంట్ ఆదా అవుతుంది.",
+      "sources": [
+        { "name": "EPA WaterSense — Start Saving", "url": "https://www.epa.gov/watersense/start-saving", "kind": "international" }
+      ]
+    },
+    {
+      "id": "GDE-RO-REJECT",
+      "category": "Reuse",
+      "titleEn": "RO reject-water reuse where safe and appropriate",
+      "titleTe": "RO వ్యర్థ నీటిని సురక్షితంగా తిరిగి వాడటం",
+      "problemEn": "Domestic Reverse Osmosis (RO) purifiers discharge reject water (concentrate) while producing purified drinking water.",
+      "problemTe": "RO ఫిల్టర్లు తాగునీటిని శుద్ధి చేసే క్రమంలో మిగిలిన నీటిని (రిజెక్ట్ వాటర్) బయటకు వదులుతాయి.",
+      "whyItMattersEn": "Letting all reject water drain directly wastes usable utility water for households that already depend on municipal or tanker water.",
+      "whyItMattersTe": "ఈ నీటిని నేరుగా డ్రైన్‌కు పంపడం వల్ల ఉపయోగకరమైన నీరు వృథా అవుతుంది.",
+      "whatToDoEn": "Route the reject pipe into a covered bucket or drum strictly for non-potable household cleaning and flushing.",
+      "whatToDoTe": "రిజెక్ట్ పైప్‌ను మూత ఉన్న బకెట్ లేదా డ్రమ్‌లో పెట్టి నాన్-డ్రింకింగ్ పనులకు వాడండి.",
+      "stepsEn": [
+        "Place a clean, covered bucket below the RO outlet tube.",
+        "Use collected reject water for floor mopping, toilet flushing, or veranda cleaning.",
+        "Before using on plants, check feed/reject salinity or dilute with normal water.",
+        "Keep the reject container clearly labelled and away from drinking-water storage."
+      ],
+      "stepsTe": [
+        "RO అవుట్‌లెట్ పైప్ కింద శుభ్రమైన, మూత ఉన్న బకెట్ ఉంచండి.",
+        "ఆ నీటిని నేల తుడవడానికి, టాయిలెట్ ఫ్లష్‌కు వాడండి.",
+        "మొక్కలకు పోసే ముందు లవణీయత ఎక్కువైతే సాధారణ నీటితో కలపండి.",
+        "ఆ బకెట్‌పై స్పష్టమైన లేబుల్ ఉంచి తాగునీటికి దూరంగా ఉంచండి."
+      ],
+      "expectedBenefitEn": "Replaces fresh drinking-grade water used for cleaning and flushing.",
+      "expectedBenefitTe": "ఇల్లు శుభ్రం చేయడానికి, ఫ్లష్ కోసం మంచి నీటి వినియోగం తగ్గుతుంది.",
+      "safetyPrecautionsEn": "Never drink, cook with, or brush teeth using RO reject water. High-TDS reject water can contain elevated dissolved salts and contaminants and may harm salt-sensitive or edible plants.",
+      "safetyPrecautionsTe": "RO రిజెక్ట్ నీటిని ఎప్పుడూ తాగడానికి, వంటకు లేదా బ్రష్ చేయడానికి వాడవద్దు. అధిక TDS ఉన్న నీరు సున్నితమైన మొక్కలకు హాని చేయవచ్చు.",
+      "sources": [
+        { "name": "WHO Guidelines for Drinking-water Quality", "url": "https://www.who.int/publications/i/item/9789241549950", "kind": "international" }
+      ]
+    },
+    {
+      "id": "GDE-LEAKS",
+      "category": "Maintenance",
+      "titleEn": "Identifying and fixing leaking taps",
+      "titleTe": "లీక్ అవుతున్న ట్యాప్‌లను గుర్తించి మరమ్మతు చేయడం",
+      "problemEn": "Dripping faucets, loose washers, and leaking toilet cisterns run continuously day and night.",
+      "problemTe": "చుక్కలు కారుతున్న ట్యాప్‌లు, వదులుగా ఉన్న వాషర్లు మరియు టాయిలెట్ ఫ్లష్ లీకేజీలు రాత్రింబవళ్లు నీటిని వృథా చేస్తాయి.",
+      "whyItMattersEn": "Even a slow continuous drip quietly depletes rooftop tanks and raises pumping costs and apartment water bills.",
+      "whyItMattersTe": "చిన్న లీక్ అయినా రోజుల తరబడి కొనసాగితే ట్యాంక్ నీరు వేగంగా తగ్గిపోతుంది.",
+      "whatToDoEn": "Perform a monthly tap, pipe-joint, and cistern check and replace worn rubber washers or O-rings promptly.",
+      "whatToDoTe": "నెలకొకసారి ట్యాప్‌లు, జాయింట్లు మరియు ఫ్లష్ ట్యాంకులను తనిఖీ చేసి పాడైన వాషర్లను మార్చండి.",
+      "stepsEn": [
+        "Turn off all taps and watch the water meter dial (if fitted) for movement.",
+        "Inspect under kitchen/basin sinks for damp walls or slow joint drips.",
+        "Add a drop of food coloring into the toilet cistern; if color appears in the bowl without flushing, the seal leaks.",
+        "Close the shutoff valve and replace worn washers or call a plumber."
+      ],
+      "stepsTe": [
+        "అన్ని ట్యాప్‌లు ఆపి మీటర్ (ఉంటే) తిరుగుతుందేమో చూడండి.",
+        "సింక్ కింద పైపు జాయింట్ల వద్ద తడి లేదా లీక్ ఉందో చూడండి.",
+        "ఫ్లష్ ట్యాంక్‌లో కొంచెం ఫుడ్ కలర్ వేసి, ఫ్లష్ చేయకుండానే బౌల్‌లో రంగు కనిపిస్తే సీల్ లీక్ ఉన్నట్లు.",
+        "వెంటనే వాల్వ్ ఆపి వాషర్ మార్చండి లేదా ప్లంబర్‌ను పిలవండి."
+      ],
+      "expectedBenefitEn": "Stops continuous round-the-clock water loss and dampness damage to walls.",
+      "expectedBenefitTe": "నిరంతర నీటి వృథా మరియు గోడల చెమ్మ నష్టం ఆగుతాయి.",
+      "sources": [
+        { "name": "EPA WaterSense — Fix a Leak", "url": "https://www.epa.gov/watersense/fix-leak-week", "kind": "international" }
+      ]
+    },
+    {
+      "id": "GDE-OVERFLOW",
+      "category": "Storage",
+      "titleEn": "Overhead tank overflow prevention",
+      "titleTe": "ఓవర్‌హెడ్ ట్యాంక్ ఓవర్‌ఫ్లో నివారణ",
+      "problemEn": "Manually operated rooftop pumps are frequently forgotten, spilling clean municipal or borewell water onto terraces and roads.",
+      "problemTe": "మోటార్ వేసి మర్చిపోవడం వల్ల ట్యాంకులు నిండి నీరు మేడపై నుండి రోడ్లపైకి ప్రవహిస్తుంది.",
+      "whyItMattersEn": "Overflow losses are one of the most visible preventable wastes across residential neighbourhoods and apartment blocks.",
+      "whyItMattersTe": "ఇది చాలా సులభంగా అరికట్టగల పెద్ద నీటి వృథా.",
+      "whatToDoEn": "Install a mechanical float valve or simple electrical tank-full alarm, and check pump switches regularly.",
+      "whatToDoTe": "మెకానికల్ ఫ్లోట్ వాల్వ్ లేదా ఆటోమేటిక్ ట్యాంక్-ఫుల్ అలారం అమర్చుకోండి.",
+      "stepsEn": [
+        "Fit a sturdy brass/plastic float valve on the inlet pipe inside the overhead tank.",
+        "Add a wired or wireless overflow bell/controller near the pump switch.",
+        "Assign one person or watchman responsibility when filling shared apartment tanks.",
+        "Inspect the float arm twice a year so lime deposits do not jam it."
+      ],
+      "stepsTe": [
+        "ట్యాంక్ ఇన్‌లెట్ పైప్‌కు బలమైన ఫ్లోట్ వాల్వ్ బిగించండి.",
+        "మోటార్ స్విచ్ వద్ద ఓవర్‌ఫ్లో అలారం ఏర్పాటు చేయండి.",
+        "అపార్ట్‌మెంట్లలో మోటార్ వేసినప్పుడు బాధ్యతను స్పష్టంగా నిర్ణయించండి.",
+        "ఫ్లోట్ వాల్వ్ జామ్ కాకుండా ఏడాదికి రెండుసార్లు తనిఖీ చేయండి."
+      ],
+      "expectedBenefitEn": "Eliminates sudden tank spills and prevents damp roof damage and wasted electricity.",
+      "expectedBenefitTe": "ట్యాంక్ నీరు పొంగిపోవడం, కరెంట్ వృథా మరియు రూఫ్ చెమ్మ నివారించబడతాయి.",
+      "safetyPrecautionsEn": "Any electrical float sensor or automatic pump controller must be installed by a qualified electrician with proper earthing.",
+      "safetyPrecautionsTe": "ఎలక్ట్రికల్ ఫ్లోట్ సెన్సార్లను అర్హులైన ఎలక్ట్రీషియన్ ద్వారానే బిగించాలి.",
+      "sources": [
+        { "name": "Ministry of Jal Shakti — Conservation", "url": "https://jalshakti-dowr.gov.in/", "kind": "government" }
+      ]
+    },
+    {
+      "id": "GDE-STORAGE",
+      "category": "Storage",
+      "titleEn": "Responsible household water storage",
+      "titleTe": "బాధ్యతాయుతమైన గృహ నీటి నిల్వ",
+      "problemEn": "Uncovered drums, dirty overhead tanks, and over-hoarding lead to algae, mosquito breeding, and unnecessary dumping of stale water.",
+      "problemTe": "మూతలేని డ్రమ్ములు, అశుభ్ర ట్యాంకుల వల్ల దోమలు పెరిగి, పాతబడిన నీటిని పారబోయాల్సి వస్తుంది.",
+      "whyItMattersEn": "Safe storage keeps drinking water hygienic and reduces health risks such as vector-borne illness.",
+      "whyItMattersTe": "శుభ్రమైన నిల్వ ఆరోగ్యాన్ని కాపాడి నీటి వృథాను తగ్గిస్తుంది.",
+      "whatToDoEn": "Use tight-fitting lids, food-grade containers for drinking water, clean tanks periodically, and rotate stored water safely.",
+      "whatToDoTe": "గట్టి మూతల ఉన్న ఫుడ్-గ్రేడ్ డబ్బాలు వాడండి, ట్యాంకులను శుభ్రం చేసి పాత నీటిని ముందు వాడండి.",
+      "stepsEn": [
+        "Keep all drums and water cans tightly covered at all times.",
+        "Clean overhead tanks and sumps periodically using safe cleaning practices.",
+        "Draw drinking water with a clean long-handled ladle or tap instead of dipping hands.",
+        "When rotating old stored water, repurpose it for cleaning rather than pouring down the drain."
+      ],
+      "stepsTe": [
+        "డ్రమ్ములు, క్యాన్‌లపై ఎప్పుడూ మూతలు గట్టిగా ఉంచండి.",
+        "ఓవర్‌హెడ్ ట్యాంకులు మరియు సంప్‌లను క్రమం తప్పకుండా శుభ్రం చేయండి.",
+        "తాగునీటిని చేయి పెట్టకుండా ట్యాప్ లేదా హ్యాండిల్ ఉన్న గరిటెతో తీయండి.",
+        "పాత నిల్వ నీటిని పారబోయకుండా క్లీనింగ్‌కు వాడండి."
+      ],
+      "expectedBenefitEn": "Safer drinking water, fewer mosquito breeding sites, and less stale-water dumping.",
+      "expectedBenefitTe": "తాగునీరు సురక్షితంగా ఉంటుంది మరియు దోమల బెడద తగ్గుతుంది.",
+      "safetyPrecautionsEn": "Do not enter enclosed sumps or underground tanks alone due to suffocation risks; use trained cleaning teams with ventilation.",
+      "safetyPrecautionsTe": "భూగర్భ సంప్‌ల లోపలికి ఎప్పుడూ ఒంటరిగా దిగవద్దు; శిక్షణ పొందిన సిబ్బందినే వినియోగించండి.",
+      "sources": [
+        { "name": "WHO Drinking-water Safe Storage", "url": "https://www.who.int/publications/i/item/9789241549950", "kind": "international" }
+      ]
+    },
+    {
+      "id": "GDE-GARDEN",
+      "category": "Garden",
+      "titleEn": "Garden and plant watering",
+      "titleTe": "తోట మరియు మొక్కలకు నీరు పోయడం",
+      "problemEn": "Hosing driveways and watering plants at midday causes heavy evaporation and runoff.",
+      "problemTe": "మధ్యాహ్నం ఎండలో మొక్కలకు నీరు పోయడం మరియు పైప్‌తో వాకిలి కడగడం వల్ల నీరు వృథా అవుతుంది.",
+      "whyItMattersEn": "Coastal Visakhapatnam heat increases daytime evaporation; smarter watering keeps plants healthier with less water.",
+      "whyItMattersTe": "విశాఖపట్నం ఎండలో పగటిపూట నీరు త్వరగా ఆవిరైపోతుంది.",
+      "whatToDoEn": "Water near the roots using a watering can or drip line during early morning or dusk, and add dry leaves/mulch over soil.",
+      "whatToDoTe": "ఉదయం లేదా సాయంత్రం వేళల్లో మగ్గుతో వేర్ల వద్ద నీరు పోసి, ఎండు ఆకులతో మల్చింగ్ చేయండి.",
+      "stepsEn": [
+        "Switch from running hoses to a watering can or simple bottle-drip setup.",
+        "Add a layer of dry leaf mulch around pots to retain moisture.",
+        "Group thirstier plants together and include drought-tolerant native plants.",
+        "Sweep balconies and driveways with a broom instead of washing with a hose."
+      ],
+      "stepsTe": [
+        "పైప్‌కు బదులు వాటరింగ్ క్యాన్ లేదా డ్రిప్ వాడండి.",
+        "కుండీలలో తేమ నిలవడానికి ఎండు ఆకులు పరచండి.",
+        "బాల్కనీలు, వాకిలిని నీటితో కడగకుండా చీపురుతో ఊడ్చండి."
+      ],
+      "expectedBenefitEn": "Less evaporation loss and healthier root moisture retention.",
+      "expectedBenefitTe": "నీటి ఆవిరి నష్టం తగ్గి మొక్కలకు తేమ ఎక్కువ సేపు ఉంటుంది.",
+      "sources": [
+        { "name": "EPA WaterSense — Outdoors", "url": "https://www.epa.gov/watersense/outdoors", "kind": "international" }
+      ]
+    },
+    {
+      "id": "GDE-REUSE",
+      "category": "Reuse",
+      "titleEn": "Reusing suitable household water safely",
+      "titleTe": "ఇంట్లోని ఉపయోగకరమైన నీటిని సురక్షితంగా తిరిగి వాడటం",
+      "problemEn": "Clean rinse water from AC condensers, vegetables, rice washing, or final laundry rinses often enters drains after a single use.",
+      "problemTe": "కూరగాయలు, బియ్యం కడిగిన నీరు, ఏసీ నుండి వచ్చే నీరు ఒకేసారి వాడి డ్రైన్‌లోకి పంపుతాం.",
+      "whyItMattersEn": "Matching water quality to the task ('fit-for-purpose' use) frees scarce drinking water for essential consumption.",
+      "whyItMattersTe": "నీటి నాణ్యతకు తగినట్లుగా పనులను విభజిస్తే తాగునీటిపై ఒత్తిడి తగ్గుతుంది.",
+      "whatToDoEn": "Separate clean rinse/condensate water from soapy or oily water and reuse only for safe non-potable tasks.",
+      "whatToDoTe": "శుభ్రమైన వాష్ నీటిని సబ్బు/నూనె నీటి నుండి వేరు చేసి నాన్-పోటబుల్ పనులకు వాడండి.",
+      "stepsEn": [
+        "Collect rice/dal/vegetable rinse water for watering ornamental plants.",
+        "Collect air-conditioner condensate for floor mopping, toilet flushing, or vehicle wiping.",
+        "Use final plain laundry rinse water for balcony scrubbing or flushing.",
+        "Avoid storing greywater longer than 24 hours so bacteria and odor do not build up."
+      ],
+      "stepsTe": [
+        "బియ్యం/కూరగాయల నీటిని అలంకరణ మొక్కలకు వాడండి.",
+        "ఏసీ కండెన్సేట్ నీటిని నేల తుడవడానికి, ఫ్లష్‌కు వాడండి.",
+        "వాడని గ్రేవాటర్‌ను 24 గంటలకు మించి నిల్వ ఉంచవద్దు."
+      ],
+      "expectedBenefitEn": "Cuts demand on fresh municipal/tanker water for everyday cleaning.",
+      "expectedBenefitTe": "ఇంటి శుభ్రతకు మంచి నీటి అవసరం తగ్గుతుంది.",
+      "safetyPrecautionsEn": "Never reuse AC condensate, greywater, or RO reject water for drinking, cooking, bathing children, or washing raw fruits/vegetables.",
+      "safetyPrecautionsTe": "ఏసీ నీరు, గ్రేవాటర్ లేదా RO రిజెక్ట్ నీటిని తాగడానికి, వంటకు లేదా ఆహారం కడగడానికి ఎప్పుడూ వాడవద్దు.",
+      "sources": [
+        { "name": "WHO Safe Use Considerations", "url": "https://www.who.int/publications/i/item/9789241549950", "kind": "international" }
+      ]
+    }
+  ],
+  "rwhTopics": [
+    {
+      "id": "RWH-INTRO",
+      "titleEn": "What rainwater harvesting is",
+      "titleTe": "వర్షపు నీటి సంరక్షణ అంటే ఏమిటి?",
+      "summaryEn": "Rainwater harvesting captures rain falling on rooftops or paved terraces and channels it either into underground recharge structures to replenish groundwater or into covered storage tanks for later use.",
+      "summaryTe": "పైకప్పులు మరియు డాబాలపై పడే వర్షపు నీటిని సేకరించి, భూగర్భ జలాలను పెంచడానికి లేదా మూత ఉన్న ట్యాంకుల్లో నిల్వ చేసుకోవడానికి ఉపయోగించే విధానమే వర్షపు నీటి సంరక్షణ.",
+      "keyPointsEn": [
+        "Reduces monsoon runoff flooding along streets and drains.",
+        "Helps replenish local aquifers that feed borewells and open wells.",
+        "Supplements non-potable water needs when filtered and stored properly."
+      ],
+      "keyPointsTe": [
+        "వర్షాకాలంలో రోడ్లపై నీరు నిలిచిపోవడాన్ని తగ్గిస్తుంది.",
+        "బోర్‌వెల్స్ మరియు బావులకు భూగర్భ జలాన్ని పెంచుతుంది.",
+        "సరైన ఫిల్ట్రేషన్‌తో నాన్-డ్రింకింగ్ అవసరాలకు ఉపయోగపడుతుంది."
+      ],
+      "diagramKind": "rooftop",
+      "sources": [
+        { "name": "CGWB — Rainwater Harvesting", "url": "https://cgwb.gov.in/", "kind": "government" }
+      ]
+    },
+    {
+      "id": "RWH-ROOFTOP",
+      "titleEn": "Rooftop collection & first-flush diverter",
+      "titleTe": "పైకప్పు సేకరణ మరియు ఫస్ట్-ఫ్లష్ డైవర్టర్",
+      "summaryEn": "Clean rooftop slabs act as catchment surfaces. Gutters and downpipes move water through a leaf mesh and a first-flush diverter that discards the first few minutes of dusty monsoon rain.",
+      "summaryTe": "పైకప్పుపై పడిన వర్షపు నీరు పైపుల ద్వారా ఆకుల జల్లెడ మరియు ఫస్ట్-ఫ్లష్ డైవర్టర్ మీదుగా ఫిల్టర్ అవుతుంది.",
+      "keyPointsEn": [
+        "Install mesh screens at drain inlets to block leaves and plastic.",
+        "Use a first-flush pipe to bypass bird droppings and dust after dry spells.",
+        "Slope rooftop surfaces smoothly toward the rainwater downpipes."
+      ],
+      "keyPointsTe": [
+        "ఆకులు, ప్లాస్టిక్ అడ్డుపడకుండా జల్లెడ అమర్చండి.",
+        "మొదటి వర్షం దుమ్మును బయటకు పంపడానికి ఫస్ట్-ఫ్లష్ పైప్ వాడండి.",
+        "డాబా వాలు డౌన్‌పైప్ వైపు ఉండేలా చూసుకోండి."
+      ],
+      "diagramKind": "rooftop",
+      "sources": [
+        { "name": "CGWB — Manual on Artificial Recharge", "url": "https://cgwb.gov.in/", "kind": "government" }
+      ]
+    },
+    {
+      "id": "RWH-PIT",
+      "titleEn": "Recharge pits",
+      "titleTe": "రీచార్జ్ పిట్లు (ఇంకుడు గుంతలు)",
+      "summaryEn": "A recharge pit is a shallow excavated pit filled with layered boulders, gravel, and coarse sand that filters rooftop rainwater before letting it percolate gently into shallow soil.",
+      "summaryTe": "రీచార్జ్ పిట్ అంటే రాళ్లు, కంకర మరియు ఇసుక పొరలతో నింపిన గుంత. ఇది వర్షపు నీటిని శుద్ధి చేసి భూమిలోకి ఇంకేలా చేస్తుంది.",
+      "keyPointsEn": [
+        "Well suited for independent houses and small residential plots with permeable soil.",
+        "Keep a minimum safe distance away from septic tanks and building foundations.",
+        "Replace or wash the top sand layer before every monsoon season."
+      ],
+      "keyPointsTe": [
+        "వ్యక్తిగత ఇళ్లకు మరియు చిన్న స్థలాలకు బాగా సరిపోతుంది.",
+        "సెప్టిక్ ట్యాంక్ మరియు ఇంటి పునాదుల నుండి సురక్షిత దూరంలో నిర్మించాలి.",
+        "ప్రతి వర్షాకాలానికి ముందు పై ఇసుక పొరను శుభ్రం చేయాలి."
+      ],
+      "diagramKind": "recharge_pit",
+      "sources": [
+        { "name": "CGWB — Recharge Structures", "url": "https://cgwb.gov.in/", "kind": "government" }
+      ]
+    },
+    {
+      "id": "RWH-WELL",
+      "titleEn": "Recharge wells & borewell recharge",
+      "titleTe": "రీచార్జ్ బావులు & బోర్‌వెల్ రీచార్జ్",
+      "summaryEn": "Where shallow soil is clayey or rock lies deeper, properly filtered rainwater can be directed through a recharge shaft or abandoned open well to deeper permeable strata.",
+      "summaryTe": "పైన మట్టి గట్టిగా ఉన్న చోట శుద్ధి చేసిన వర్షపు నీటిని లోతైన పొరల్లోకి పంపడానికి రీచార్జ్ బావులు/షాఫ్ట్‌లు వాడతారు.",
+      "keyPointsEn": [
+        "Never send unfiltered street runoff or sewage into a recharge well.",
+        "Install multi-stage filtration (desilting chamber + gravel + sand + mesh).",
+        "Consult a hydrogeologist or licensed engineer before connecting near active borewells."
+      ],
+      "keyPointsTe": [
+        "రోడ్డు మురుగునీటిని ఎప్పుడూ రీచార్జ్ బావిలోకి పంపవద్దు.",
+        "బహుళ స్థాయి ఫిల్ట్రేషన్ తప్పనిసరిగా ఉండాలి.",
+        "యాక్టివ్ బోర్‌వెల్ దగ్గర రీచార్జ్ చేసే ముందు నిపుణుల సలహా తీసుకోండి."
+      ],
+      "sources": [
+        { "name": "CGWB — Artificial Recharge", "url": "https://cgwb.gov.in/", "kind": "government" }
+      ]
+    },
+    {
+      "id": "RWH-TANK",
+      "titleEn": "Rainwater storage tanks",
+      "titleTe": "వర్షపు నీటి నిల్వ ట్యాంకులు",
+      "summaryEn": "Covered sumps or rooftop tanks store filtered rainwater directly for gardening, floor cleaning, vehicle washing, or flushing during dry spells.",
+      "summaryTe": "ఫిల్టర్ చేసిన వర్షపు నీటిని మూత ఉన్న సంప్ లేదా ట్యాంకులో నిల్వ చేసి తోటపని, క్లీనింగ్‌కు వాడుకోవచ్చు.",
+      "keyPointsEn": [
+        "Use opaque, covered tanks to prevent sunlight and algae growth.",
+        "Route overflow from storage tanks into a recharge pit so excess rain still helps groundwater.",
+        "Label stored rainwater pipes clearly so they are never confused with treated drinking water."
+      ],
+      "keyPointsTe": [
+        "పాచి పెరగకుండా మూత ఉన్న డార్క్/అపాక్ ట్యాంక్ వాడండి.",
+        "ట్యాంక్ ఓవర్‌ఫ్లోను రీచార్జ్ పిట్‌కు కలపండి.",
+        "తాగునీటి పైపులతో కలవకుండా స్పష్టంగా లేబుల్ వేయండి."
+      ],
+      "diagramKind": "storage_tank",
+      "sources": [
+        { "name": "Ministry of Jal Shakti", "url": "https://jalshakti-dowr.gov.in/", "kind": "government" }
+      ]
+    },
+    {
+      "id": "RWH-APARTMENT",
+      "titleEn": "Apartment-level rainwater harvesting",
+      "titleTe": "అపార్ట్‌మెంట్ స్థాయి వర్షపు నీటి సంరక్షణ",
+      "summaryEn": "Multi-storey apartments have large terrace areas that can channel significant monsoon volumes into shared courtyard recharge pits or underground storage sumps.",
+      "summaryTe": "అపార్ట్‌మెంట్లకు పెద్ద డాబా ఉంటుంది కాబట్టి సొసైటీలు కలిసి ఉమ్మడి రీచార్జ్ పిట్లు లేదా సంప్‌లను ఏర్పాటు చేసుకోవచ్చు.",
+      "keyPointsEn": [
+        "Audit existing downpipes around the building perimeter before designing.",
+        "Place desilting chambers with removable grates for easy watchman inspection.",
+        "Schedule pre-monsoon cleaning every May–June in the residents' association calendar."
+      ],
+      "keyPointsTe": [
+        "డిజైన్ చేసే ముందు ఉన్న డౌన్‌పైప్‌లను తనిఖీ చేయండి.",
+        "సులభంగా శుభ్రం చేసే డీ-సిల్టింగ్ ఛాంబర్లను ఏర్పాటు చేయండి.",
+        "ప్రతి మే–జూన్ నెలలో వర్షాకాలం ముందు శుభ్రత చేపట్టండి."
+      ],
+      "diagramKind": "apartment",
+      "sources": [
+        { "name": "Jal Shakti Abhiyan — Catch the Rain", "url": "https://jsactr.mowr.gov.in/", "kind": "government" }
+      ]
+    },
+    {
+      "id": "RWH-MAINT",
+      "titleEn": "Maintenance, common mistakes & professional help",
+      "titleTe": "నిర్వహణ, సాధారణ తప్పులు & నిపుణుల అవసరం",
+      "summaryEn": "An unmaintained recharge pit clogs within one or two monsoons. Avoid connecting kitchen/greywater pipes or bypassing filtration.",
+      "summaryTe": "శుభ్రం చేయని రీచార్జ్ పిట్ ఒకటి రెండు వర్షాకాలాలకే పూడుకుపోతుంది. మురుగునీటి పైపులను ఎప్పుడూ కలపవద్దు.",
+      "keyPointsEn": [
+        "Common mistake: skipping the first-flush valve or leaf mesh.",
+        "Common mistake: routing soapy terrace wash water or septic overflow into recharge pits.",
+        "Hire qualified civil/hydrogeology professionals for deep recharge wells, rocky slopes, high water tables, or structural terrace loading."
+      ],
+      "keyPointsTe": [
+        "సాధారణ తప్పు: ఫస్ట్-ఫ్లష్ వాల్వ్ లేదా ఆకుల జల్లెడ లేకపోవడం.",
+        "సాధారణ తప్పు: సబ్బు నీరు లేదా డ్రైనేజీ నీటిని ఇంకుడు గుంతలోకి పంపడం.",
+        "లోతైన రీచార్జ్ బావులు, వాలు ప్రాంతాలు లేదా అపార్ట్‌మెంట్ సంప్‌లకు నిపుణుల సహాయం తీసుకోండి."
+      ],
+      "sources": [
+        { "name": "CGWB — Maintenance Guidance", "url": "https://cgwb.gov.in/", "kind": "government" }
+      ]
+    }
+  ],
+  "learningTopics": [
+    {
+      "id": "LRN-BASICS",
+      "level": "beginner",
+      "titleEn": "Water conservation basics",
+      "titleTe": "నీటి సంరక్షణ ప్రాథమిక అంశాలు",
+      "summaryEn": "Understanding demand reduction, leak prevention, reuse, and recharge as four simple pillars.",
+      "summaryTe": "నీటి పొదుపు, లీకేజీల నివారణ, పునర్వినియోగం మరియు రీచార్జ్ అనే నాలుగు ప్రధాన స్తంభాలు.",
+      "contentEn": [
+        "Conservation means using water wisely every day — not only during summer shortages.",
+        "Four practical steps work together: Reduce waste, Repair leaks, Reuse suitable water, and Recharge groundwater.",
+        "Small daily habits practiced consistently by households relieve pressure on shared city distribution systems."
+      ],
+      "contentTe": [
+        "నీటి సంరక్షణ అంటే వేసవిలో మాత్రమే కాదు, రోజూ వివేకవంతంగా నీటిని వాడటం.",
+        "వృథా తగ్గించడం, లీక్‌లు మరమ్మతు చేయడం, తగిన నీటిని తిరిగి వాడటం, భూగర్భ జలాలను పెంచడం — ఈ నాలుగు కలిపి పనిచేస్తాయి."
+      ],
+      "scientificNoteEn": "Actual household water savings depend on occupancy, plumbing condition, and baseline habits.",
+      "scientificNoteTe": "నిజమైన నీటి ఆదా కుటుంబ సభ్యుల సంఖ్య మరియు పైపుల స్థితిపై ఆధారపడి ఉంటుంది.",
+      "sources": [{ "name": "EPA WaterSense", "url": "https://www.epa.gov/watersense", "kind": "international" }]
+    },
+    {
+      "id": "LRN-AQUIFER",
+      "level": "beginner",
+      "titleEn": "Groundwater and aquifers",
+      "titleTe": "భూగర్భ జలం మరియు ఆక్విఫర్లు",
+      "summaryEn": "How rain seeps through soil and fractured rock to refill underground water layers.",
+      "summaryTe": "వర్షపు నీరు మట్టి, రాళ్ల పొరల గుండా భూగర్భంలోకి ఎలా చేరుతుంది.",
+      "contentEn": [
+        "Aquifers are underground layers of sand, gravel, or fractured rock that hold and transmit water.",
+        "Concrete roads and dense construction seal soil, stopping rain from soaking into aquifers.",
+        "Pumping groundwater faster than rain refills it lowers water tables and can worsen coastal salinity intrusion."
+      ],
+      "contentTe": [
+        "ఆక్విఫర్లు అంటే నీటిని నిల్వ చేసుకునే భూగర్భ ఇసుక, కంకర మరియు రాళ్ల పొరలు.",
+        "కాంక్రీట్ రోడ్లు, భవనాల వల్ల వర్షపు నీరు భూమిలోకి ఇంకడం తగ్గుతుంది.",
+        "రీచార్జ్ కంటే ఎక్కువగా తోడితే నీటి మట్టం పడిపోయి, తీర ప్రాంతాల్లో ఉప్పునీరు కలిసే ప్రమాదం ఉంది."
+      ],
+      "scientificNoteEn": "Coastal aquifers need balanced pumping to reduce seawater intrusion risks.",
+      "scientificNoteTe": "తీర ప్రాంత భూగర్భ జలాలను సమతుల్యంగా వాడుకుంటే ఉప్పునీటి సమస్య తగ్గుతుంది.",
+      "sources": [{ "name": "CGWB — Groundwater India", "url": "https://cgwb.gov.in/", "kind": "government" }]
+    },
+    {
+      "id": "LRN-SAFETY",
+      "level": "beginner",
+      "titleEn": "Drinking water safety",
+      "titleTe": "తాగునీటి భద్రత",
+      "summaryEn": "What actually makes drinking water safe — microbiological purity, chemical safety, and safe storage.",
+      "summaryTe": "తాగునీరు సురక్షితంగా ఉండటానికి బ్యాక్టీరియా లేకపోవడం, రసాయన భద్రత మరియు శుభ్రమైన నిల్వ అవసరం.",
+      "contentEn": [
+        "Safe drinking water must be free from harmful microbes (bacteria, viruses, protozoa) as well as dangerous chemicals.",
+        "Clear-looking water is not automatically safe to drink; microbiological contamination is invisible to the naked eye.",
+        "Boiling or validated filtration plus covered, hygienic storage protects families from waterborne illness."
+      ],
+      "contentTe": [
+        "కంటికి స్వచ్ఛంగా కనిపించిన ప్రతి నీరు తాగడానికి సురక్షితం కాదు; హానికర బ్యాక్టీరియా కనిపించదు.",
+        "మరిగించడం లేదా సరైన ఫిల్ట్రేషన్ మరియు మూత ఉన్న శుభ్రమైన నిల్వ చాలా అవసరం."
+      ],
+      "scientificNoteEn": "TDS alone CANNOT confirm drinking water safety. Always prioritize protected sources and accredited lab testing.",
+      "scientificNoteTe": "కేవలం TDS విలువ చూసి తాగునీరు సురక్షితమని నిర్ధారించలేము. ధృవీకరించిన ల్యాబ్ పరీక్షలే ముఖ్యం.",
+      "sources": [{ "name": "WHO Drinking-water Guidelines", "url": "https://www.who.int/publications/i/item/9789241549950", "kind": "international" }]
+    },
+    {
+      "id": "LRN-POLLUTION",
+      "level": "intermediate",
+      "titleEn": "Water pollution prevention",
+      "titleTe": "నీటి కాలుష్య నివారణ",
+      "summaryEn": "Everyday sources of urban water contamination and how residents reduce runoff pollution.",
+      "summaryTe": "నగరాల్లో నీటి కాలుష్యానికి కారణాలు మరియు నివాసితులు తీసుకోవాల్సిన జాగ్రత్తలు.",
+      "contentEn": [
+        "Pouring cooking oil, paints, expired medicines, or strong cleaners down sinks harms treatment plants and lakes.",
+        "Littering plastic near storm drains washes debris straight into urban lakes and the Bay of Bengal.",
+        "Maintaining sealed septic tanks prevents sewage seepage into nearby borewells."
+      ],
+      "contentTe": [
+        "వంట నూనె, పెయింట్లు, కాలం చెల్లిన మందులను సింక్‌లో పోయడం వల్ల నీటి వనరులు కలుషితమవుతాయి.",
+        "డ్రెయిన్ల వద్ద ప్లాస్టిక్ వేస్తే అది చెరువుల్లోకి, సముద్రంలోకి చేరుతుంది."
+      ],
+      "scientificNoteEn": "Even small amounts of waste oil or chemical solvents contaminate large volumes of stormwater.",
+      "scientificNoteTe": "కొద్దిపాటి రసాయనాలు లేదా నూనె కూడా పెద్ద మొత్తంలో నీటిని కలుషితం చేయగలవు.",
+      "sources": [{ "name": "WHO Water Quality", "url": "https://www.who.int/publications/i/item/9789241549950", "kind": "international" }]
+    },
+    {
+      "id": "LRN-PARAMS",
+      "level": "intermediate",
+      "titleEn": "Understanding pH and TDS",
+      "titleTe": "pH మరియు TDS అంటే ఏమిటి?",
+      "summaryEn": "Plain-language explanation of pH, TDS, turbidity, and chlorine — and what meters do NOT tell you.",
+      "summaryTe": "pH, TDS, టర్బిడిటీ మరియు క్లోరిన్ గురించి సరళమైన వివరణ.",
+      "contentEn": [
+        "pH measures acidity or alkalinity on a 0–14 scale; drinking water is commonly near neutral (around 6.5–8.5 under BIS IS 10500 guidelines).",
+        "TDS (Total Dissolved Solids) measures dissolved minerals and salts in mg/L (ppm). It affects taste and hardness.",
+        "A cheap handheld TDS meter cannot detect E. coli, viruses, pesticides, arsenic, or heavy metals. Do not rely on TDS alone for safety."
+      ],
+      "contentTe": [
+        "pH నీటి ఆమ్లత్వం/క్షారత్వాన్ని 0–14 స్కేల్‌లో చూపుతుంది (BIS IS 10500 ప్రకారం సాధారణంగా 6.5–8.5 మధ్య).",
+        "TDS నీటిలో కరిగిన ఖనిజాలు/లవణాలను చూపుతుంది — ఇది రుచిని మాత్రమే ప్రభావితం చేస్తుంది.",
+        "సాధారణ TDS మీటర్ బ్యాక్టీరియా, వైరస్ లేదా భారీ లోహాలను గుర్తించలేదు."
+      ],
+      "scientificNoteEn": "Treat TDS meters as taste/mineral indicators only, never as microbiological safety certificates.",
+      "scientificNoteTe": "TDS మీటర్‌ను కేవలం రుచి/లవణాల సూచికగా మాత్రమే చూడండి.",
+      "sources": [{ "name": "WHO Chemical & Physical Parameters", "url": "https://www.who.int/publications/i/item/9789241549950", "kind": "international" }]
+    },
+    {
+      "id": "LRN-RWH",
+      "level": "intermediate",
+      "titleEn": "Rainwater harvesting fundamentals",
+      "titleTe": "వర్షపు నీటి సంరక్షణ మూలాలు",
+      "summaryEn": "Sizing basics, runoff coefficients, filtration, and why maintenance determines performance.",
+      "summaryTe": "పైకప్పు విస్తీర్ణం, రన్‌ఆఫ్ సామర్థ్యం మరియు నిర్వహణ ప్రాముఖ్యత.",
+      "contentEn": [
+        "Theoretical collection equals Roof Area (m²) × Rainfall (mm) × Collection Efficiency (typically 0.70–0.85 for clean concrete roofs).",
+        "Collection efficiency accounts for evaporation, splashing, and first-flush diversion losses.",
+        "Always treat harvested rainwater appropriately before any human contact or potable use."
+      ],
+      "contentTe": [
+        "అంచనా వర్షపు నీటి సేకరణ = పైకప్పు విస్తీర్ణం (చ.మీ.) × వర్షపాతం (మి.మీ.) × సామర్థ్యం (0.70–0.85).",
+        "ఇది కేవలం సైద్ధాంతిక అంచనా మాత్రమే; ఫస్ట్-ఫ్లష్ మరియు ఆవిరి వల్ల కొంత నష్టం ఉంటుంది."
+      ],
+      "scientificNoteEn": "Calculator results are theoretical estimates, not guaranteed usable or drinkable water.",
+      "scientificNoteTe": "కాలిక్యులేటర్ ఫలితం కేవలం అంచనా మాత్రమే, హామీ ఇచ్చిన తాగునీటి పరిమాణం కాదు.",
+      "sources": [{ "name": "CGWB", "url": "https://cgwb.gov.in/", "kind": "government" }]
+    },
+    {
+      "id": "LRN-WASTEWATER",
+      "level": "advanced",
+      "titleEn": "Wastewater treatment basics",
+      "titleTe": "వ్యర్థ నీటి శుద్ధి ప్రాథమికాలు",
+      "summaryEn": "Distinguishing greywater from blackwater and how community treatment enables safe reuse.",
+      "summaryTe": "గ్రేవాటర్, బ్లాక్‌వాటర్ మధ్య తేడా మరియు కమ్యూనిటీ STP పనితీరు.",
+      "contentEn": [
+        "Greywater comes from sinks, showers, and laundry; blackwater comes from toilets and carries high pathogen loads.",
+        "Basic sewage treatment steps include screening, settling, biological aeration, filtration, and disinfection.",
+        "Treated STP water in large apartments is commonly reused for flushing and landscaping — with purple/labelled separate piping."
+      ],
+      "contentTe": [
+        "సింక్, షవర్ నుండి వచ్చే నీటిని గ్రేవాటర్ అంటారు; టాయిలెట్ నీటిని బ్లాక్‌వాటర్ అంటారు.",
+        "అపార్ట్‌మెంట్ STPలలో శుద్ధి చేసిన నీటిని ఫ్లషింగ్, గార్డెనింగ్ కోసం ప్రత్యేక పైప్‌లైన్ ద్వారా వాడతారు."
+      ],
+      "scientificNoteEn": "Never cross-connect treated wastewater pipes with domestic drinking-water lines.",
+      "scientificNoteTe": "శుద్ధి చేసిన వ్యర్థ నీటి పైపులను తాగునీటి పైపులతో ఎప్పుడూ కలపవద్దు.",
+      "sources": [{ "name": "WHO Sanitation & Wastewater", "url": "https://www.who.int/health-topics/sanitation", "kind": "international" }]
+    },
+    {
+      "id": "LRN-APARTMENT",
+      "level": "advanced",
+      "titleEn": "Water conservation in apartments",
+      "titleTe": "అపార్ట్‌మెంట్లలో నీటి సంరక్షణ",
+      "summaryEn": "Managing shared sumps, float valves, dual plumbing, and fair tanker pooling transparently.",
+      "summaryTe": "ఉమ్మడి సంప్ నిర్వహణ, ఫ్లోట్ వాల్వ్‌లు మరియు పారదర్శక ట్యాంకర్ వినియోగం.",
+      "contentEn": [
+        "Regular terrace tank audits by residents' associations quickly uncover overflowing valves and leaking risers.",
+        "Sub-metering or transparent household tracking encourages fairer water use across flats.",
+        "Coordinated rainwater harvesting and shared tanker booking reduce peak-summer bottlenecks."
+      ],
+      "contentTe": [
+        "అపార్ట్‌మెంట్ కమిటీలు క్రమం తప్పకుండా ట్యాంక్, పైపుల తనిఖీ చేస్తే లీకేజీలు త్వరగా బయటపడతాయి.",
+        "సబ్-మీటరింగ్ మరియు ఉమ్మడి ట్యాంకర్ బుకింగ్ పారదర్శకతను పెంచుతాయి."
+      ],
+      "scientificNoteEn": "Community governance works best when consumption notices focus on practical fixes rather than blame.",
+      "scientificNoteTe": "నిందలు వేయకుండా ఆచరణాత్మక పరిష్కారాలపై దృష్టి పెడితే ఫలితాలు మెరుగ్గా ఉంటాయి.",
+      "sources": [{ "name": "Jal Shakti Abhiyan", "url": "https://jsactr.mowr.gov.in/", "kind": "government" }]
+    },
+    {
+      "id": "LRN-TANKER",
+      "level": "advanced",
+      "titleEn": "Responsible tanker and water-can usage",
+      "titleTe": "ట్యాంకర్ మరియు వాటర్ క్యాన్ల బాధ్యతాయుత వినియోగం",
+      "summaryEn": "Hygiene checks, seal inspection, reusing 20L cans, and ordering only what you truly need.",
+      "summaryTe": "సీల్ తనిఖీ, 20L క్యాన్ల పునర్వినియోగం మరియు అవసరానికి మించి ఆర్డర్ చేయకపోవడం.",
+      "contentEn": [
+        "Check 20L RO can seals, cap cleanliness, and store cans away from direct sunlight so plastic does not degrade.",
+        "Return empty reusable cans promptly to minimize single-use plastic waste.",
+        "For private tankers, confirm the water source (domestic vs drinking), clean hose handling, and exact tank capacity before emptying."
+      ],
+      "contentTe": [
+        "20L RO క్యాన్ సీల్ మరియు మూత శుభ్రతను తనిఖీ చేసి, ఎండ తగలని చోట నిల్వ ఉంచండి.",
+        "ఖాళీ క్యాన్లను తిరిగి ఇచ్చి ప్లాస్టిక్ వృథాను తగ్గించండి.",
+        "ట్యాంకర్ నీటి మూలం (తాగునీరా / గృహావసరమా) మరియు పైపు శుభ్రతను పరిశీలించండి."
+      ],
+      "scientificNoteEn": "Private tanker water quality can vary by source; treat domestic tanker water separately from drinking supply.",
+      "scientificNoteTe": "ప్రైవేట్ ట్యాంకర్ నీటి నాణ్యత మూలాన్ని బట్టి మారుతుంది; తాగునీటితో కలపవద్దు.",
+      "sources": [{ "name": "WHO Drinking-water Guidelines", "url": "https://www.who.int/publications/i/item/9789241549950", "kind": "international" }]
+    }
+  ],
+  "quizQuestions": [
+    {
+      "id": "QZ-01",
+      "topicId": "LRN-SAFETY",
+      "level": "beginner",
+      "questionEn": "Does a low TDS meter reading alone prove drinking water is completely safe?",
+      "questionTe": "తక్కువ TDS రీడింగ్ మాత్రమే తాగునీరు పూర్తిగా సురక్షితమని నిరూపిస్తుందా?",
+      "optionsEn": [
+        "Yes, low TDS means zero germs",
+        "No — TDS only measures dissolved salts/minerals, not microbes or heavy metals",
+        "Yes, if the water looks clear"
+      ],
+      "optionsTe": [
+        "అవును, తక్కువ TDS అంటే క్రిములు లేవు",
+        "కాదు — TDS లవణాలను మాత్రమే చూపుతుంది, బ్యాక్టీరియా/భారీ లోహాలను చూపదు",
+        "అవును, నీరు తెల్లగా ఉంటే చాలు"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "TDS measures total dissolved solids (minerals/salts). Harmful bacteria, viruses, and chemical contaminants require proper treatment and testing.",
+      "explanationTe": "TDS కేవలం కరిగిన ఖనిజాలు/లవణాలను మాత్రమే చూపుతుంది. బ్యాక్టీరియా లేదా వైరస్‌లను గుర్తించదు."
+    },
+    {
+      "id": "QZ-02",
+      "topicId": "LRN-BASICS",
+      "level": "beginner",
+      "questionEn": "Which household habit stops clean water waste at zero cost?",
+      "questionTe": "ఎలాంటి ఖర్చు లేకుండా మంచి నీటి వృథాను ఆపే అలవాటు ఏది?",
+      "optionsEn": [
+        "Turning off the tap while brushing teeth",
+        "Running the washing machine for two shirts",
+        "Washing balconies with a continuous hose"
+      ],
+      "optionsTe": [
+        "పళ్లు తోమేటప్పుడు ట్యాప్ కట్టేయడం",
+        "రెండు చొక్కాల కోసం వాషింగ్ మెషిన్ వేయడం",
+        "పైప్‌తో బాల్కనీ కడగడం"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "Closing the faucet while brushing, soaping, or scrubbing dishes immediately stops unnecessary clean-water runoff.",
+      "explanationTe": "బ్రష్ చేసేటప్పుడు, సబ్బు రాసేటప్పుడు ట్యాప్ కట్టేయడం వల్ల వెంటనే వృథా ఆగుతుంది."
+    },
+    {
+      "id": "QZ-03",
+      "topicId": "LRN-AQUIFER",
+      "level": "beginner",
+      "questionEn": "What happens when concrete covers most open ground in a coastal city?",
+      "questionTe": "తీర నగరంలో ఖాళీ నేల అంతా కాంక్రీట్‌తో కప్పేస్తే ఏం జరుగుతుంది?",
+      "optionsEn": [
+        "More rain reaches deep aquifers",
+        "Less rain infiltrates soil, increasing street runoff and lowering groundwater recharge",
+        "Groundwater turns cleaner automatically"
+      ],
+      "optionsTe": [
+        "ఎక్కువ వర్షం భూగర్భంలోకి వెళ్తుంది",
+        "నీరు భూమిలోకి ఇంకక రోడ్లపై నిలిచి, భూగర్భ జల రీచార్జ్ తగ్గుతుంది",
+        "భూగర్భ జలం స్వయంచాలకంగా శుభ్రపడుతుంది"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "Impervious surfaces stop rainwater from percolating into underground aquifers, increasing urban flooding and reducing natural recharge.",
+      "explanationTe": "కాంక్రీట్ నేల వర్షపు నీటిని భూమిలోకి వెళ్లకుండా అడ్డుకుంటుంది."
+    },
+    {
+      "id": "QZ-04",
+      "topicId": "LRN-PARAMS",
+      "level": "intermediate",
+      "questionEn": "What is the purpose of a first-flush diverter in rooftop rainwater harvesting?",
+      "questionTe": "పైకప్పు వర్షపు నీటి సంరక్షణలో ఫస్ట్-ఫ్లష్ డైవర్టర్ పని ఏమిటి?",
+      "optionsEn": [
+        "To add chlorine automatically",
+        "To divert the first dusty/contaminated minutes of rain away from the tank or pit",
+        "To pump water to the terrace"
+      ],
+      "optionsTe": [
+        "క్లోరిన్ కలపడం",
+        "మొదటి వర్షంలో వచ్చే దుమ్ము, ఆకుల మలిన నీటిని వేరు చేయడం",
+        "నీటిని డాబాపైకి పంప్ చేయడం"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "First-flush valves discard initial rooftop runoff containing dust, pollen, and bird droppings before clean rain enters storage or recharge filters.",
+      "explanationTe": "మొదటి వర్షపు నీటిలో దుమ్ము, పక్షి మలినాలు ఎక్కువగా ఉంటాయి కాబట్టి వాటిని పక్కకు మళ్లిస్తుంది."
+    },
+    {
+      "id": "QZ-05",
+      "topicId": "LRN-POLLUTION",
+      "level": "intermediate",
+      "questionEn": "Which reuse of RO reject water is considered safe?",
+      "questionTe": "RO రిజెక్ట్ నీటిని ఏ పనికి వాడటం సురక్షితం?",
+      "optionsEn": [
+        "Cooking rice and making tea",
+        "Floor mopping and toilet flushing",
+        "Giving directly to infants"
+      ],
+      "optionsTe": [
+        "వంట మరియు టీ కోసం",
+        "నేల తుడవడానికి మరియు టాయిలెట్ ఫ్లష్‌కు",
+        "చిన్న పిల్లలకు తాగించడానికి"
+      ],
+      "correctIndex": 1,
+      "explanationEn": "RO reject water carries concentrated dissolved salts and should only be used for non-potable cleaning and flushing.",
+      "explanationTe": "RO రిజెక్ట్ నీటిలో లవణాలు ఎక్కువ కాబట్టి నాన్-డ్రింకింగ్ పనులకే వాడాలి."
+    },
+    {
+      "id": "QZ-06",
+      "topicId": "LRN-WASTEWATER",
+      "level": "advanced",
+      "questionEn": "What is the key difference between greywater and blackwater?",
+      "questionTe": "గ్రేవాటర్ మరియు బ్లాక్‌వాటర్ మధ్య ప్రధాన తేడా ఏమిటి?",
+      "optionsEn": [
+        "Greywater is from sinks/showers/laundry; blackwater is from toilets",
+        "Blackwater is rainwater from roofs",
+        "There is no hygienic difference"
+      ],
+      "optionsTe": [
+        "గ్రేవాటర్ సింక్/షవర్/లాండ్రీ నుండి; బ్లాక్‌వాటర్ టాయిలెట్ నుండి వస్తుంది",
+        "బ్లాక్‌వాటర్ అంటే పైకప్పు వర్షపు నీరు",
+        "రెండింటి మధ్య తేడా లేదు"
+      ],
+      "correctIndex": 0,
+      "explanationEn": "Blackwater contains toilet sewage with high pathogen risk and requires full wastewater treatment; never reuse it untreated.",
+      "explanationTe": "బ్లాక్‌వాటర్‌లో హానికర క్రిములు ఎక్కువగా ఉంటాయి; శుద్ధి చేయకుండా ఎప్పుడూ వాడవద్దు."
+    }
+  ],
+  "mythFacts": [
+    {
+      "id": "MF-01",
+      "mythEn": "Crystal-clear water from a borewell or tap is always safe to drink.",
+      "mythTe": "కంటికి స్వచ్ఛంగా కనిపించే నీరు ఎప్పుడూ తాగడానికి సురక్షితం.",
+      "factEn": "Bacteria, viruses, and many dissolved chemicals are invisible. Only protected supply, proper treatment, and testing confirm safety.",
+      "factTe": "బ్యాక్టీరియా, వైరస్ మరియు అనేక రసాయనాలు కంటికి కనిపించవు. సరైన శుద్ధి మరియు పరీక్షల ద్వారానే భద్రత తెలుస్తుంది.",
+      "isTrueStatement": false,
+      "source": { "name": "WHO", "url": "https://www.who.int/publications/i/item/9789241549950", "kind": "international" }
+    },
+    {
+      "id": "MF-02",
+      "mythEn": "A handheld TDS meter proves whether water is free of germs.",
+      "mythTe": "హ్యాండ్‌హెల్డ్ TDS మీటర్ నీటిలో క్రిములు ఉన్నాయో లేదో చెబుతుంది.",
+      "factEn": "TDS measures dissolved minerals/salts only. It cannot measure biological contamination or toxic heavy metals.",
+      "factTe": "TDS మీటర్ కరిగిన లవణాలను మాత్రమే చూపుతుంది; బ్యాక్టీరియా లేదా విషపూరిత లోహాలను గుర్తించలేదు.",
+      "isTrueStatement": false,
+      "source": { "name": "WHO", "url": "https://www.who.int/publications/i/item/9789241549950", "kind": "international" }
+    },
+    {
+      "id": "MF-03",
+      "mythEn": "Rainwater harvesting needs a huge independent bungalow.",
+      "mythTe": "వర్షపు నీటి సంరక్షణకు పెద్ద బంగళా ఉంటేనే సాధ్యం.",
+      "factEn": "Apartments and small homes can harvest rooftop rain using compact downpipe filters, shared recharge pits, or covered drums.",
+      "factTe": "అపార్ట్‌మెంట్లు మరియు చిన్న ఇళ్లు కూడా ఫిల్టర్లు, ఉమ్మడి ఇంకుడు గుంతలు లేదా కవర్ డ్రమ్ములతో వర్షపు నీటిని సేకరించవచ్చు.",
+      "isTrueStatement": false,
+      "source": { "name": "CGWB", "url": "https://cgwb.gov.in/", "kind": "government" }
+    },
+    {
+      "id": "MF-04",
+      "mythEn": "One quick fix to a dripping tap or leaking cistern prevents round-the-clock water loss.",
+      "mythTe": "కారుతున్న ట్యాప్ లేదా ఫ్లష్ లీక్ మరమ్మతు చేస్తే 24 గంటల నీటి వృథా ఆగుతుంది.",
+      "factEn": "True! Because leaks run continuously, replacing a worn washer or cistern flapper stops steady unseen waste.",
+      "factTe": "నిజమే! చిన్న లీక్ కూడా రాత్రింబవళ్లు కారుతూ ఉంటుంది కాబట్టి తక్షణ మరమ్మతు చాలా ప్రభావవంతం.",
+      "isTrueStatement": true,
+      "source": { "name": "EPA WaterSense", "url": "https://www.epa.gov/watersense/fix-leak-week", "kind": "international" }
+    }
+  ],
+  "challenges": [
+    {
+      "id": "CHL-7DAY",
+      "titleEn": "Seven-day water-saving challenge",
+      "titleTe": "ఏడు రోజుల నీటి పొదుపు ఛాలెంజ్",
+      "descriptionEn": "Build practical daily habits across one week at home.",
+      "descriptionTe": "ఒక వారం పాటు ఇంట్లో ఆచరణాత్మక నీటి పొదుపు అలవాట్లను ప్రాక్టీస్ చేయండి.",
+      "durationLabelEn": "7 days · Self-reported",
+      "durationLabelTe": "7 రోజులు · వ్యక్తిగత ట్రాకింగ్",
+      "badgeTitleEn": "Steady Saver",
+      "badgeTitleTe": "స్థిర పొదుపుదారు",
+      "activitiesEn": [
+        "Day 1: Keep tap off while brushing twice today",
+        "Day 2: Check every tap and toilet cistern for leaks",
+        "Day 3: Wash vegetables in a bowl instead of running water",
+        "Day 4: Watch the overhead tank during pump filling",
+        "Day 5: Water plants early morning or evening only",
+        "Day 6: Run laundry only as a full load",
+        "Day 7: Share one practical tip with your family or colony"
+      ],
+      "activitiesTe": [
+        "రోజు 1: రెండుసార్లూ బ్రష్ చేసేటప్పుడు ట్యాప్ కట్టేయండి",
+        "రోజు 2: ట్యాప్‌లు, ఫ్లష్ ట్యాంకుల్లో లీక్‌లను తనిఖీ చేయండి",
+        "రోజు 3: గిన్నెలో కూరగాయలు కడగండి",
+        "రోజు 4: మోటార్ వేసినప్పుడు ట్యాంక్ నిండడాన్ని గమనించండి",
+        "రోజు 5: ఉదయం లేదా సాయంత్రం మాత్రమే మొక్కలకు నీరు పోయండి",
+        "రోజు 6: పూర్తి లోడ్‌తో మాత్రమే బట్టలు ఉతకండి",
+        "రోజు 7: కుటుంబంతో లేదా కాలనీతో ఒక టిప్ పంచుకోండి"
+      ]
+    },
+    {
+      "id": "CHL-LEAK",
+      "titleEn": "Fix a leaking tap",
+      "titleTe": "లీక్ అవుతున్న ట్యాప్ మరమ్మతు",
+      "descriptionEn": "Inspect taps, joints, and flush cisterns and repair at least one drip.",
+      "descriptionTe": "ట్యాప్‌లు, జాయింట్లు, ఫ్లష్ ట్యాంక్ తనిఖీ చేసి కనీసం ఒక లీక్ సరిచేయండి.",
+      "durationLabelEn": "Weekend task",
+      "durationLabelTe": "వారాంతపు పని",
+      "badgeTitleEn": "Leak Stopper",
+      "badgeTitleTe": "లీక్ నివారణదారు",
+      "activitiesEn": [
+        "Inspect kitchen, bathroom, and utility taps",
+        "Check toilet cistern seal for silent trickling",
+        "Replace worn washer or schedule plumber repair"
+      ],
+      "activitiesTe": [
+        "వంటగది, బాత్రూమ్ ట్యాప్‌లను తనిఖీ చేయండి",
+        "ఫ్లష్ ట్యాంక్ లోపల నిశ్శబ్ద లీక్ చూడండి",
+        "పాడైన వాషర్ మార్చండి లేదా ప్లంబర్‌ను పిలవండి"
+      ]
+    },
+    {
+      "id": "CHL-OVERFLOW",
+      "titleEn": "Prevent tank overflow",
+      "titleTe": "ట్యాంక్ ఓవర్‌ఫ్లో నివారణ",
+      "descriptionEn": "Eliminate rooftop tank overflows with a routine or float valve.",
+      "descriptionTe": "ఫ్లోట్ వాల్వ్ లేదా సరైన పర్యవేక్షణతో ట్యాంక్ ఓవర్‌ఫ్లోను ఆపండి.",
+      "durationLabelEn": "1-week habit",
+      "durationLabelTe": "1 వారం అలవాటు",
+      "badgeTitleEn": "Tank Guardian",
+      "badgeTitleTe": "ట్యాంక్ సంరక్షకుడు",
+      "activitiesEn": [
+        "Inspect rooftop inlet float valve or overflow pipe",
+        "Time how long your tank takes to fill safely",
+        "Set a phone timer or plan a mechanical float/alarm upgrade"
+      ],
+      "activitiesTe": [
+        "ఓవర్‌హెడ్ ట్యాంక్ ఫ్లోట్ వాల్వ్/ఓవర్‌ఫ్లో పైప్ తనిఖీ చేయండి",
+        "ట్యాంక్ నిండటానికి ఎంత సమయం పడుతుందో లెక్కించండి",
+        "ఫోన్ టైమర్ వాడండి లేదా అలారం ఏర్పాటు ప్లాన్ చేయండి"
+      ]
+    },
+    {
+      "id": "CHL-REUSE",
+      "titleEn": "Reuse suitable household water",
+      "titleTe": "ఇంట్లోని నీటిని సురక్షితంగా తిరిగి వాడండి",
+      "descriptionEn": "Practice safe fit-for-purpose reuse without compromising hygiene.",
+      "descriptionTe": "పరిశుభ్రత దెబ్బతినకుండా తగిన నీటిని తిరిగి వాడటం సాధన చేయండి.",
+      "durationLabelEn": "3-day sprint",
+      "durationLabelTe": "3 రోజుల సాధన",
+      "badgeTitleEn": "Smart Reuser",
+      "badgeTitleTe": "స్మార్ట్ రీయూజర్",
+      "activitiesEn": [
+        "Collect clean vegetable/rice rinse water in a bucket",
+        "Route RO reject or AC condensate strictly to non-potable cleaning",
+        "Label reuse buckets clearly away from drinking water"
+      ],
+      "activitiesTe": [
+        "కూరగాయలు/బియ్యం కడిగిన నీటిని బకెట్లో సేకరించండి",
+        "RO రిజెక్ట్ లేదా ఏసీ నీటిని క్లీనింగ్‌కు మాత్రమే వాడండి",
+        "తాగునీటి డబ్బాలకు దూరంగా లేబుల్ ఉంచండి"
+      ],
+      "safetyNoteEn": "Never reuse RO reject, AC condensate, or greywater for drinking or cooking.",
+      "safetyNoteTe": "RO రిజెక్ట్, ఏసీ లేదా గ్రేవాటర్‌ను తాగడానికి/వంటకు ఎప్పుడూ వాడవద్దు."
+    },
+    {
+      "id": "CHL-STORAGE",
+      "titleEn": "Check household water storage",
+      "titleTe": "గృహ నీటి నిల్వ తనిఖీ",
+      "descriptionEn": "Audit lids, hygiene, and mosquito-safety of every container at home.",
+      "descriptionTe": "ఇంట్లోని అన్ని నీటి డబ్బాల మూతలు, శుభ్రతను తనిఖీ చేయండి.",
+      "durationLabelEn": "Single session",
+      "durationLabelTe": "ఒక రోజు తనిఖీ",
+      "badgeTitleEn": "Safe Storage Pro",
+      "badgeTitleTe": "సురక్షిత నిల్వ మిత్ర",
+      "activitiesEn": [
+        "Ensure all drums and 20L cans have tight-fitting lids",
+        "Move drinking cans out of direct sunlight",
+        "Schedule periodic overhead tank cleaning"
+      ],
+      "activitiesTe": [
+        "అన్ని డ్రమ్ములు, 20L క్యాన్‌లకు మూతలు గట్టిగా ఉన్నాయో చూడండి",
+        "తాగునీటి క్యాన్‌లను ఎండ నుండి దూరంగా ఉంచండి",
+        "ఓవర్‌హెడ్ ట్యాంక్ శుభ్రత తేదీని నమోదు చేసుకోండి"
+      ]
+    },
+    {
+      "id": "CHL-RWH",
+      "titleEn": "Learn about rainwater harvesting",
+      "titleTe": "వర్షపు నీటి సంరక్షణ నేర్చుకోండి",
+      "descriptionEn": "Estimate roof harvest potential and inspect your building's terrace drains.",
+      "descriptionTe": "మీ పైకప్పు వర్షపు నీటి అంచనాను లెక్కించి, డ్రైన్లను పరిశీలించండి.",
+      "durationLabelEn": "Learning goal",
+      "durationLabelTe": "అభ్యాస లక్ష్యం",
+      "badgeTitleEn": "Rain Ready",
+      "badgeTitleTe": "వర్ష సంరక్షకుడు",
+      "activitiesEn": [
+        "Run the RWH Calculator with your roof area in m²",
+        "Read the first-flush & recharge pit guide",
+        "Inspect roof downpipes and discuss options with family/association"
+      ],
+      "activitiesTe": [
+        "చ.మీ.లలో పైకప్పు విస్తీర్ణంతో RWH కాలిక్యులేటర్ వాడండి",
+        "ఫస్ట్-ఫ్లష్ & రీచార్జ్ పిట్ గైడ్ చదవండి",
+        "డౌన్‌పైప్‌లను పరిశీలించి కుటుంబం/సొసైటీతో చర్చించండి"
+      ]
+    }
+  ],
+  "vizagKnowledge": [
+    {
+      "id": "VZK-URBAN",
+      "titleEn": "Why water conservation matters in growing coastal cities",
+      "titleTe": "వేగంగా పెరుగుతున్న తీర నగరాల్లో నీటి సంరక్షణ ఎందుకు ముఖ్యం",
+      "classification": "general_education",
+      "summaryEn": "Rapid housing growth, concrete cover, and seasonal rainfall swings increase reliance on shared supply networks and tankers.",
+      "summaryTe": "పెరుగుతున్న భవనాలు, కాంక్రీట్ రోడ్లు మరియు సీజనల్ వర్షపాత మార్పుల వల్ల నీటి వనరులపై ఒత్తిడి పెరుగుతోంది.",
+      "bodyEn": [
+        "As hillside and coastal corridors grow, more residents share finite reservoir, canal, and aquifer sources.",
+        "Reducing everyday wastage and maintaining plumbing infrastructure keeps existing supply reliable for everyone — especially during hot pre-monsoon months."
+      ],
+      "bodyTe": [
+        "కొండ, తీర ప్రాంతాల్లో నివాసాలు పెరుగుతున్న కొద్దీ అందరూ పరిమిత నీటి వనరులను పంచుకోవాల్సి వస్తోంది.",
+        "రోజువారీ వృథాను తగ్గించడం ద్వారా వేసవి కాలంలో అందరికీ నీటి లభ్యత మెరుగుపడుతుంది."
+      ],
+      "sources": [
+        { "name": "Ministry of Jal Shakti", "url": "https://jalshakti-dowr.gov.in/", "kind": "government" }
+      ]
+    },
+    {
+      "id": "VZK-APARTMENTS",
+      "titleEn": "Rainwater harvesting in Visakhapatnam apartments",
+      "titleTe": "విశాఖపట్నం అపార్ట్‌మెంట్లలో వర్షపు నీటి సంరక్షణ",
+      "classification": "general_education",
+      "summaryEn": "Practical steps residents' associations can discuss before investing in terrace recharge or sump systems.",
+      "summaryTe": "అపార్ట్‌మెంట్ కమిటీలు రీచార్జ్ లేదా సంప్ ఏర్పాటు చేసే ముందు తీసుకోవాల్సిన జాగ్రత్తలు.",
+      "bodyEn": [
+        "Start by clearing terrace drains, checking downpipe layouts, and estimating rough annual collection with the RWH Calculator.",
+        "Because soil depth and slope vary widely across Visakhapatnam wards, seek site inspection from a qualified engineer before constructing recharge shafts."
+      ],
+      "bodyTe": [
+        "ముందుగా డాబా డ్రైన్లు, పైపుల అమరికను పరిశీలించి RWH కాలిక్యులేటర్‌తో అంచనా వేయండి.",
+        "విశాఖపట్నంలోని వివిధ వార్డులలో మట్టి లోతు, వాలు మారుతుంటాయి కాబట్టి నిపుణుల పరిశీలన తర్వాత నిర్మించండి."
+      ],
+      "sources": [
+        { "name": "CGWB — Rainwater Harvesting", "url": "https://cgwb.gov.in/", "kind": "government" },
+        { "name": "Jal Shakti Abhiyan — Catch the Rain", "url": "https://jsactr.mowr.gov.in/", "kind": "government" }
+      ]
+    },
+    {
+      "id": "VZK-SHORTAGES",
+      "titleEn": "Responsible water usage during shortage days",
+      "titleTe": "నీటి కొరత ఉన్న రోజుల్లో బాధ్యతాయుత వినియోగం",
+      "classification": "general_education",
+      "summaryEn": "Fair household prioritization keeps essential drinking and hygiene needs met without panic hoarding.",
+      "summaryTe": "ఆందోళనతో అధికంగా నిల్వ చేయకుండా అవసరాలకు అనుగుణంగా ప్రాధాన్యత ఇవ్వండి.",
+      "bodyEn": [
+        "Prioritize safe drinking, cooking, and personal hygiene first; postpone car washing, balcony hosing, and heavy laundry.",
+        "Coordinate calmly with neighbours and avoid storing open water containers that breed mosquitoes."
+      ],
+      "bodyTe": [
+        "తాగునీరు, వంట మరియు వ్యక్తిగత శుభ్రతకు మొదటి ప్రాధాన్యత ఇవ్వండి; వాహన కడగడం వంటివి వాయిదా వేయండి.",
+        "ఇరుగుపొరుగు వారితో సమన్వయం చేసుకొని, దోమలు పెరగకుండా మూత ఉన్న డబ్బాల్లోనే నిల్వ ఉంచండి."
+      ],
+      "sources": [
+        { "name": "EPA WaterSense", "url": "https://www.epa.gov/watersense", "kind": "international" }
+      ]
+    },
+    {
+      "id": "VZK-LAKES",
+      "titleEn": "Protecting local lakes, hills, and water bodies",
+      "titleTe": "స్థానిక చెరువులు, కొండలు & నీటి వనరుల రక్షణ",
+      "classification": "general_education",
+      "summaryEn": "Urban lakes and storm channels act as natural sponges for groundwater recharge and monsoon drainage.",
+      "summaryTe": "నగరంలోని చెరువులు, వాగులు వర్షపు నీటిని పీల్చుకుని భూగర్భ జలాన్ని పెంచుతాయి.",
+      "bodyEn": [
+        "Do not dump construction debris, plastic, or household garbage into drains, streams, or lake edges.",
+        "Report illegal dumping or sewer overflow through official civic grievance channels."
+      ],
+      "bodyTe": [
+        "డ్రెయిన్లు, వాగులు, చెరువుల ఒడ్డున ప్లాస్టిక్ లేదా చెత్త వేయకండి.",
+        "అక్రమ చెత్త లేదా మురుగు ప్రవాహాన్ని అధికారిక మునిసిపల్ పోర్టల్ ద్వారా నివేదించండి."
+      ],
+      "sources": [
+        { "name": "Ministry of Jal Shakti", "url": "https://jalshakti-dowr.gov.in/", "kind": "government" }
+      ]
+    },
+    {
+      "id": "VZK-OFFICIAL",
+      "titleEn": "Understanding official municipal water services",
+      "titleTe": "అధికారిక మునిసిపల్ నీటి సేవలను తెలుసుకోండి",
+      "classification": "official_resource_guide",
+      "summaryEn": "Vizag Aqua is an independent local-first educational and demo app — NOT an official GVMC service or live municipal dashboard.",
+      "summaryTe": "వైజాగ్ ఆక్వా ఒక స్వతంత్ర లోకల్-ఫస్ట్ అవగాహన & డెమో యాప్ — ఇది అధికారిక GVMC సేవ కాదు.",
+      "bodyEn": [
+        "For real water connections, billing, official supply timings, water-tanker requests, leak repairs on public mains, or formal grievances, always contact Greater Visakhapatnam Municipal Corporation (GVMC) through its official website and civic helplines.",
+        "Do not treat sample locality status, sample TDS entries, or demo bookings inside Vizag Aqua as official announcements or live public telemetry."
+      ],
+      "bodyTe": [
+        "నిజమైన నీటి కనెక్షన్లు, బిల్లులు, సరఫరా సమయాలు, పబ్లిక్ పైపుల లీకేజీలు మరియు ఫిర్యాదుల కోసం ఎల్లప్పుడూ GVMC అధికారిక వెబ్‌సైట్‌ను సంప్రదించండి.",
+        "వైజాగ్ ఆక్వాలోని నమూనా డేటాను అధికారిక ప్రభుత్వ ప్రకటనలుగా పరిగణించవద్దు."
+      ],
+      "officialActionEn": "Visit the official GVMC portal for verified municipal water services and public notices.",
+      "officialActionTe": "ధృవీకరించిన మునిసిపల్ సేవల కోసం అధికారిక GVMC వెబ్‌సైట్‌ను సందర్శించండి.",
+      "sources": [
+        { "name": "GVMC Official Portal", "url": "https://www.gvmc.gov.in/", "kind": "government" },
+        { "name": "CGWB Official Portal", "url": "https://cgwb.gov.in/", "kind": "government" },
+        { "name": "WHO Drinking-water Quality", "url": "https://www.who.int/publications/i/item/9789241549950", "kind": "international" }
+      ]
+    }
+  ]
+}

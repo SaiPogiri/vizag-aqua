@@ -16,8 +16,8 @@ export default defineConfig({
         name: 'Vizag Aqua — Water Hub & Tankers',
         short_name: 'Vizag Aqua',
         description: 'Open-source RO can pickup (₹15), demand-priced home delivery (₹20–₹30), water tankers, leak reporting, and conservation tools for Visakhapatnam.',
-        theme_color: '#000000',
-        background_color: '#000000',
+        theme_color: '#0b2545',
+        background_color: '#f6f9fc',
         display: 'standalone',
         orientation: 'portrait-primary',
         start_url: './',
@@ -45,7 +45,7 @@ export default defineConfig({
       },
       workbox: {
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,jpg,webp,woff,woff2}'],
+        globPatterns: ['**/*.{js,css,html,ico,png,svg,jpg,webp,woff,woff2,json}'],
         navigateFallback: 'index.html',
         navigateFallbackDenylist: [/^\/api\//, /\.apk$/i],
         runtimeCaching: [

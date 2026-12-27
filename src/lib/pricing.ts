@@ -1,11 +1,21 @@
-import type {
-  DeliverySlot,
-  FulfillmentMode,
-  PriceBreakdown,
-  Product,
-  VizagArea,
-  WaterHub,
-} from '../types/aqua';
+import type { FulfillmentMode, Locality, WaterProduct, WaterSupplier } from '../types/v2';
+
+export interface PricingSlot {
+  id: string;
+  labelEn: string;
+  labelTe: string;
+  windowLabel: string;
+  demandSurcharge: number;
+  ecoBonus: number;
+  tag: 'Off-Peak' | 'Normal' | 'Peak' | 'Urgent';
+}
+
+export const PRICING_SLOTS: PricingSlot[] = [
+  { id: 'offpeak', labelEn: 'Off-Peak Window', labelTe: 'ఆఫ్-పీక్ సమయం', windowLabel: '12 PM – 4 PM', demandSurcharge: 0, ecoBonus: 20, tag: 'Off-Peak' },
+  { id: 'evening', labelEn: 'Evening Slot', labelTe: 'సాయంత్రం సమయం', windowLabel: '5 PM – 7 PM', demandSurcharge: 3, ecoBonus: 10, tag: 'Normal' },
+  { id: 'morning', labelEn: 'Morning Rush', labelTe: 'ఉదయం రద్దీ', windowLabel: '7 AM – 9 AM', demandSurcharge: 5, ecoBonus: 5, tag: 'Peak' },
+  { id: 'urgent', labelEn: 'Urgent / ASAP', labelTe: 'అత్యవసరం', windowLabel: 'Within 40 min', demandSurcharge: 7, ecoBonus: 0, tag: 'Urgent' },
+];
 
 export function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number): number {
   const toRad = (deg: number) => (deg * Math.PI) / 180;
@@ -13,119 +23,103 @@ export function haversineKm(lat1: number, lng1: number, lat2: number, lng2: numb
   const dLat = toRad(lat2 - lat1);
   const dLng = toRad(lng2 - lng1);
   const a =
-    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
-  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+  return Math.max(0.2, Number((R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))).toFixed(1)));
 }
 
-export function findNearestHub(area: VizagArea, hubs: WaterHub[]): { hub: WaterHub; distanceKm: number } {
-  let best = hubs[0];
-  let minKm = haversineKm(area.lat, area.lng, best.lat, best.lng);
-  for (const hub of hubs.slice(1)) {
-    const d = haversineKm(area.lat, area.lng, hub.lat, hub.lng);
-    if (d < minKm) {
-      minKm = d;
-      best = hub;
-    }
-  }
-  return { hub: best, distanceKm: Math.max(0.2, Number(minKm.toFixed(1))) };
+export function demandLevelScore(level: Locality['demandLevel']): number {
+  if (level === 'low') return 0;
+  if (level === 'normal') return 1;
+  if (level === 'high') return 2;
+  return 3;
 }
 
-export function calculatePrice(params: {
-  product: Product;
+export interface V2PriceQuote {
+  unitPrice: number;
+  baseRate: number;
+  demandAddon: number;
+  distanceAddon: number;
+  stairsAddon: number;
+  discountAmount: number;
+  ecoFundContribution: number;
+  subtotal: number;
+  totalAmount: number;
+  distanceKm: number;
+  demandTier: string;
+  ecoPointsEarned: number;
+}
+
+export function calculateV2Quote(params: {
+  product: WaterProduct;
   mode: FulfillmentMode;
   qty: number;
-  area: VizagArea;
-  hub: WaterHub;
-  slot: DeliverySlot;
+  locality: Locality;
+  supplier: WaterSupplier;
+  slot: PricingSlot;
   returnedEmptyCan: boolean;
   liftAvailable: boolean;
-}): PriceBreakdown {
-  const { product, mode, qty, area, hub, slot, returnedEmptyCan, liftAvailable } = params;
+}): V2PriceQuote {
+  const { product, mode, qty, locality, supplier, slot, returnedEmptyCan, liftAvailable } = params;
   const effectiveMode: FulfillmentMode = product.supportsPickup ? mode : 'delivery';
-  const distanceKm = Math.max(0.2, Number(haversineKm(area.lat, area.lng, hub.lat, hub.lng).toFixed(1)));
+  const distanceKm = haversineKm(locality.lat, locality.lng, supplier.lat, supplier.lng);
+  const score = demandLevelScore(locality.demandLevel);
 
-  if (product.id === 'can20') {
+  if (product.productType === 'can20') {
     if (effectiveMode === 'pickup') {
-      const unitPrice = 15;
-      const totalPrice = unitPrice * qty;
-      const waterCost = 9 * qty;
-      const vendorPayout = 3 * qty; // partner hub counter margin
-      const ecoFund = 1 * qty;
-      const platformFee = totalPrice - waterCost - vendorPayout - ecoFund; // ₹2 per can
+      const unitPrice = product.pickupPrice ?? 15;
+      const subtotal = unitPrice * qty;
       return {
         unitPrice,
-        baseRate: 15,
+        baseRate: unitPrice,
         demandAddon: 0,
         distanceAddon: 0,
         stairsAddon: 0,
-        emptyCanSavings: 0,
-        totalPrice,
-        demandLevel: 'Flat Pickup',
+        discountAmount: 0,
+        ecoFundContribution: qty,
+        subtotal,
+        totalAmount: subtotal,
         distanceKm,
-        platformFee,
-        vendorPayout,
-        waterCost,
-        ecoFund,
+        demandTier: 'Flat Hub Pickup',
         ecoPointsEarned: qty * (25 + (returnedEmptyCan ? 10 : 0)),
-        plasticBottlesAvoided: qty * 20,
-        co2SavedGrams: qty * 380,
       };
     }
 
-    // Home delivery strictly transparent inside ₹20 – ₹30 per can based on real demand factors
-    const baseRate = 20;
-    const rawDemandAddon = area.demandMultiplier + Math.round(slot.demandSurcharge * 0.65);
+    const baseRate = product.baseDeliveryPrice;
+    const demandAddon = score + Math.round(slot.demandSurcharge * 0.65);
     const distanceAddon = distanceKm > 2.2 ? 2 : distanceKm > 1.2 ? 1 : 0;
     const stairsAddon = liftAvailable ? 0 : 1;
-    const emptyCanSavings = returnedEmptyCan ? 1 : 0;
-    const rawUnit = baseRate + rawDemandAddon + distanceAddon + stairsAddon - emptyCanSavings;
-    const unitPrice = Math.min(30, Math.max(20, rawUnit));
-    const totalPrice = unitPrice * qty;
-
-    const waterCost = 9 * qty;
-    const ecoFund = 1 * qty;
-    const riderSharePerCan = Math.max(7, Math.min(13, unitPrice - 14));
-    const vendorPayout = riderSharePerCan * qty;
-    const platformFee = Math.max(2 * qty, totalPrice - waterCost - vendorPayout - ecoFund);
-
-    const demandLevel =
+    const rebatePerCan = returnedEmptyCan ? 1 : 0;
+    const rawUnit = baseRate + demandAddon + distanceAddon + stairsAddon - rebatePerCan;
+    const unitPrice = Math.min(product.maxDeliveryPrice, Math.max(20, rawUnit));
+    const subtotal = (unitPrice + rebatePerCan) * qty;
+    const discountAmount = rebatePerCan * qty;
+    const totalAmount = unitPrice * qty;
+    const demandTier =
       unitPrice <= 22 ? 'Off-Peak' : unitPrice <= 25 ? 'Normal' : unitPrice <= 27 ? 'High Demand' : 'Peak Surge';
 
     return {
       unitPrice,
       baseRate,
-      demandAddon: rawDemandAddon,
+      demandAddon,
       distanceAddon,
       stairsAddon,
-      emptyCanSavings,
-      totalPrice,
-      demandLevel,
+      discountAmount,
+      ecoFundContribution: qty,
+      subtotal,
+      totalAmount,
       distanceKm,
-      platformFee,
-      vendorPayout,
-      waterCost,
-      ecoFund,
+      demandTier,
       ecoPointsEarned: qty * (10 + slot.ecoBonus + (returnedEmptyCan ? 5 : 0)),
-      plasticBottlesAvoided: qty * 20,
-      co2SavedGrams: qty * (returnedEmptyCan ? 190 : 140),
     };
   }
 
-  // Tanker dynamic pricing
+  const step = product.productType === 'tanker3k' ? 35 : product.productType === 'tanker5k' ? 50 : 80;
   const baseRate = product.baseDeliveryPrice;
-  const demandStep =
-    product.id === 'tanker3k' ? 35 : product.id === 'tanker5k' ? 50 : 80;
-  const demandAddon = Math.max(0, (area.demandMultiplier - 1) * demandStep) + (slot.demandTag === 'Urgent' ? demandStep : 0);
+  const demandAddon = Math.max(0, (score - 1) * step) + (slot.tag === 'Urgent' ? step : 0);
   const distanceAddon = distanceKm > 3 ? Math.round((distanceKm - 3) * 18) : 0;
   const unitPrice = Math.min(product.maxDeliveryPrice, baseRate + demandAddon + distanceAddon);
-  const totalPrice = unitPrice * qty;
-  const waterCost = product.waterCostBase * qty;
-  const ecoFund = 15 * qty;
-  const platformFee = Math.round(totalPrice * 0.12);
-  const vendorPayout = Math.max(0, totalPrice - waterCost - platformFee - ecoFund);
-  const demandLevel =
-    demandAddon === 0 ? 'Normal' : demandAddon <= demandStep ? 'Moderate Demand' : 'Peak Shortage';
+  const totalAmount = unitPrice * qty;
 
   return {
     unitPrice,
@@ -133,17 +127,13 @@ export function calculatePrice(params: {
     demandAddon,
     distanceAddon,
     stairsAddon: 0,
-    emptyCanSavings: 0,
-    totalPrice,
-    demandLevel,
+    discountAmount: 0,
+    ecoFundContribution: 15 * qty,
+    subtotal: totalAmount,
+    totalAmount,
     distanceKm,
-    platformFee,
-    vendorPayout,
-    waterCost,
-    ecoFund,
-    ecoPointsEarned: qty * (slot.demandTag === 'Off-Peak' ? 40 : 15),
-    plasticBottlesAvoided: 0,
-    co2SavedGrams: qty * (slot.demandTag === 'Off-Peak' ? 450 : 200),
+    demandTier: demandAddon === 0 ? 'Normal' : demandAddon <= step ? 'Moderate Demand' : 'Peak Shortage',
+    ecoPointsEarned: qty * (slot.tag === 'Off-Peak' ? 40 : 15),
   };
 }
 

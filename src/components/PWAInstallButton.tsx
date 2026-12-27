@@ -1,10 +1,17 @@
 import React, { useState } from 'react';
 import { Download, Share, X } from 'lucide-react';
 import { usePWAInstall } from '../hooks/usePWAInstall';
+import { t } from '../i18n/translations';
+import type { Language } from '../types/v2';
 
 const APK_FILE_NAME = 'vizag-aqua.apk';
 
-export const PWAInstallButton: React.FC = () => {
+interface PWAInstallButtonProps {
+  lang?: Language;
+  compact?: boolean;
+}
+
+export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({ lang = 'en', compact = false }) => {
   const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
   const [downloading, setDownloading] = useState(false);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
@@ -21,13 +28,10 @@ export const PWAInstallButton: React.FC = () => {
       const isRealBinary = res.ok && !contentType.includes('text/html');
 
       if (!isRealBinary) {
-        setStatusMsg(
-          'APK file is not published yet. Push to GitHub to auto-build vizag-aqua.apk onto GitHub Pages.',
-        );
+        setStatusMsg('APK not yet published at ./vizag-aqua.apk. Push to GitHub Actions to deploy the Kotlin APK to GitHub Pages.');
         return;
       }
 
-      // Direct same-origin download — zero page redirection
       const link = document.createElement('a');
       link.href = apkUrl;
       link.download = APK_FILE_NAME;
@@ -37,42 +41,42 @@ export const PWAInstallButton: React.FC = () => {
       document.body.removeChild(link);
       setStatusMsg('Downloading vizag-aqua.apk…');
     } catch {
-      setStatusMsg(
-        'Could not reach vizag-aqua.apk. Make sure GitHub Pages finished deploying the APK.',
-      );
+      setStatusMsg('Unable to reach vizag-aqua.apk. Please check connectivity or GitHub Pages deployment.');
     } finally {
       setDownloading(false);
     }
   };
 
   return (
-    <div className="flex flex-col gap-2">
-      <div className="flex items-center gap-2">
+    <div className="flex flex-col gap-1.5">
+      <div className="flex flex-wrap items-center gap-2">
         <button
           type="button"
           onClick={() => void handleDownloadApk()}
           disabled={downloading}
-          className="vizag-btn-primary flex-1 min-h-[42px] inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-[13px] font-bold transition active:scale-[0.98] disabled:opacity-60 cursor-pointer"
+          className={`va-gradient-cta inline-flex items-center justify-center gap-2 rounded-2xl font-semibold shadow-sm transition hover:brightness-105 disabled:opacity-60 whitespace-nowrap shrink-0 cursor-pointer ${
+            compact ? 'min-h-[40px] px-3.5 py-2 text-xs' : 'min-h-[46px] px-5 py-2.5 text-sm'
+          }`}
         >
           <Download className="h-4 w-4 shrink-0" />
-          <span>{downloading ? 'Preparing APK…' : 'Get App (.apk)'}</span>
+          <span>{downloading ? '...' : t(lang, 'getApp')}</span>
         </button>
 
-        {!isInstalled && isInstallable && (
+        {!compact && !isInstalled && isInstallable && (
           <button
             type="button"
             onClick={() => void install()}
-            className="min-h-[42px] rounded-xl border border-cyan-400/35 bg-cyan-400/10 px-3.5 py-2 text-[12px] font-semibold text-cyan-200 hover:bg-cyan-400/20 whitespace-nowrap shrink-0 cursor-pointer"
+            className="min-h-[46px] rounded-2xl border border-[#087CA7]/25 bg-white/80 px-4 py-2.5 text-xs font-semibold text-[#071B35] transition hover:bg-[#E7F8FA] dark:border-white/15 dark:bg-white/5 dark:text-[#eef7fb] dark:hover:bg-white/10 whitespace-nowrap shrink-0 cursor-pointer"
           >
-            Install Web
+            {t(lang, 'installWeb')}
           </button>
         )}
 
-        {!isInstalled && !isInstallable && isIOS && (
+        {!compact && !isInstalled && !isInstallable && isIOS && (
           <button
             type="button"
             onClick={() => setShowIOSGuide(true)}
-            className="min-h-[42px] inline-flex items-center gap-1.5 rounded-xl border border-cyan-400/35 bg-cyan-400/10 px-3 py-2 text-[12px] font-semibold text-cyan-200 hover:bg-cyan-400/20 whitespace-nowrap shrink-0 cursor-pointer"
+            className="min-h-[46px] inline-flex items-center gap-1.5 rounded-2xl border border-[#087CA7]/25 bg-white/80 px-4 py-2.5 text-xs font-semibold text-[#071B35] transition hover:bg-[#E7F8FA] dark:border-white/15 dark:bg-white/5 dark:text-[#eef7fb] whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Share className="h-3.5 w-3.5" />
             iOS
@@ -81,37 +85,39 @@ export const PWAInstallButton: React.FC = () => {
       </div>
 
       {statusMsg && (
-        <p
-          role="status"
-          className="rounded-xl border border-white/12 bg-white/[0.05] px-3 py-2 text-center text-[11px] leading-relaxed text-[#cfd9e6]"
-        >
+        <p role="status" className="text-xs text-[#637989] dark:text-[#9cb6c7]">
           {statusMsg}
         </p>
       )}
 
       {showIOSGuide && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
-          <div className="vizag-glass w-full max-w-sm p-5 text-[#f5f9ff]">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#071B35]/55 p-4 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Install on iPhone or iPad"
+        >
+          <div className="va-glass-strong w-full max-w-sm rounded-3xl p-6 text-[#142D40] dark:text-[#eef7fb]">
             <div className="flex items-center justify-between gap-3">
-              <h2 className="text-sm font-bold">Install on iPhone / iPad</h2>
+              <h2 className="text-base font-bold">Install on iPhone / iPad</h2>
               <button
                 type="button"
                 aria-label="Close"
                 onClick={() => setShowIOSGuide(false)}
-                className="rounded-lg p-1.5 text-[#93a4b8] hover:text-white cursor-pointer"
+                className="rounded-full p-2 text-[#637989] hover:bg-[#E7F8FA] dark:hover:bg-white/10 cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <ol className="mt-3 space-y-2 text-xs leading-relaxed text-[#cfd9e6]">
-              <li>1. Tap the <strong>Share</strong> button in Safari.</li>
-              <li>2. Scroll down and tap <strong>Add to Home Screen</strong>.</li>
-              <li>3. Tap <strong>Add</strong> for full-screen offline use.</li>
+            <ol className="mt-3 space-y-2 text-sm text-[#637989] dark:text-[#9cb6c7]">
+              <li>1. Tap <strong className="text-[#142D40] dark:text-white">Share</strong> in Safari&apos;s toolbar.</li>
+              <li>2. Choose <strong className="text-[#142D40] dark:text-white">Add to Home Screen</strong>.</li>
+              <li>3. Tap <strong className="text-[#142D40] dark:text-white">Add</strong> for full-screen offline access.</li>
             </ol>
             <button
               type="button"
               onClick={() => setShowIOSGuide(false)}
-              className="vizag-btn-primary mt-4 min-h-[40px] w-full rounded-xl text-xs font-bold cursor-pointer"
+              className="va-gradient-cta mt-4 min-h-[44px] w-full rounded-2xl text-sm font-semibold cursor-pointer"
             >
               Done
             </button>

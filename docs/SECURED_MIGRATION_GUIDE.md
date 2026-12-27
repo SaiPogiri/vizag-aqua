@@ -6,15 +6,14 @@ This document is your living blueprint for launching **Vizag Aqua** at ₹0/mont
 
 ## 1. Philosophy: Build Open First, Swap Only What Needs Security
 
-Everything in the app today is isolated behind clean interfaces:
+Everything in Vizag Aqua V2 is isolated behind clean local-first repositories:
 
-- **Web App (Today)**: Original black dark-glass UI powered by React + Vite + Tailwind CSS + `vite-plugin-pwa` (zero backend DB, zero API routes — all state cached locally in browser `localStorage`)
-- **Native Android App (Today)**: Complete Kotlin + Jetpack Compose project inside `/android-kotlin/` storing state locally on device via `SharedPreferences` (build APK via Android Studio or `.github/workflows/build-android-apk.yml`)
+- **Web App (Today)**: React 19 + TypeScript + Vite + Tailwind CSS v4 + `vite-plugin-pwa` (zero backend DB, zero API routes — structured data in **IndexedDB** via `src/services/idbStore.ts`, preferences in **`localStorage`** via `src/services/preferences.ts`, seed data in `public/data/vizag_seed_v2.json`)
+- **Native Android App (Today)**: Complete Kotlin + Jetpack Compose project inside `/android-kotlin/` using **Room**, **DataStore**, **WorkManager**, and `assets/data/vizag_seed_v2.json` (build APK via Android Studio or `.github/workflows/build-android-apk.yml`)
 - **Maps**: Leaflet + OpenStreetMap tiles (BSD / ODbL — zero API keys)
-- **Data Access Layer**: `src/services/localCache.ts` (pure client-side `localStorage` cache)
-- **Pricing Engine**: `src/lib/pricing.ts` (transparent ₹15 pickup, ₹20–₹30 demand-priced delivery, tanker pool pricing)
+- **Pricing Engine**: `src/lib/pricing.ts` (transparent ₹15 pickup, ₹20–₹30 demand-priced delivery, tanker pricing)
 
-Because all reads/writes pass through `localCache.ts` on web (and `loadOrders`/`saveOrders` in `MainActivity.kt` on Android), **moving to a real secured database or auth provider later requires changing only one small file**, without touching your UI.
+Because all reads/writes pass through `src/services/idbStore.ts` on web (and `VizagAquaDatabase` DAOs in `android-kotlin/`), **moving to a real secured database or auth provider later requires replacing only the repository layer**, without rewriting UI screens.
 
 ---
 

@@ -1,89 +1,172 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 @import "leaflet/dist/leaflet.css";
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Telugu", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-va-navy: #071b35;
+  --color-va-ocean: #087ca7;
+  --color-va-cyan: #19c7d8;
+  --color-va-light-aqua: #e7f8fa;
+  --color-va-surface: #ffffff;
+  --color-va-bg: #f4fafc;
+  --color-va-ink: #142d40;
+  --color-va-muted: #637989;
 }
 
 @layer base {
   :root {
-    --bg: #000000;
-    --glass: rgba(255, 255, 255, 0.06);
-    --glass-strong: rgba(255, 255, 255, 0.11);
-    --border: rgba(255, 255, 255, 0.12);
-    --text: #f5f9ff;
-    --muted: #93a4b8;
-    --cyan: #22d3ee;
-    --blue: #3b82f6;
-    --green: #10b981;
-    --amber: #f59e0b;
-    --red: #ef4444;
-    --shadow: 0 12px 40px rgba(0, 0, 0, 0.65);
+    --va-navy: #071b35;
+    --va-ocean: #087ca7;
+    --va-cyan: #19c7d8;
+    --va-light-aqua: #e7f8fa;
+    --va-bg: #f4fafc;
+    --va-ink: #142d40;
+    --va-muted: #637989;
+    --va-glass-bg: rgba(255, 255, 255, 0.78);
+    --va-glass-bg-strong: rgba(255, 255, 255, 0.88);
+    --va-glass-solid: #ffffff;
+    --va-glass-border: rgba(8, 124, 167, 0.14);
+    --va-glass-highlight: rgba(255, 255, 255, 0.85);
+    --va-glass-shadow: 0 12px 32px -12px rgba(7, 27, 53, 0.10), 0 2px 6px rgba(7, 27, 53, 0.04);
   }
 
-  * {
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: transparent;
+  .dark {
+    --va-bg: #051326;
+    --va-ink: #eef7fb;
+    --va-muted: #8fb0c4;
+    --va-glass-bg: rgba(11, 31, 56, 0.74);
+    --va-glass-bg-strong: rgba(7, 27, 53, 0.88);
+    --va-glass-solid: #0c2340;
+    --va-glass-border: rgba(25, 199, 216, 0.18);
+    --va-glass-highlight: rgba(255, 255, 255, 0.08);
+    --va-glass-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.05) inset;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    font-size: 16px;
+    background-color: var(--va-bg);
+    color: var(--va-ink);
+  }
+
+  html.text-scale-lg {
+    font-size: 18px;
   }
 
   body {
     margin: 0;
+    overflow-x: hidden;
     min-height: 100vh;
-    background:
-      radial-gradient(circle at 15% 10%, rgba(34, 211, 238, 0.14), transparent 36%),
-      radial-gradient(circle at 85% 90%, rgba(59, 130, 246, 0.14), transparent 38%),
-      var(--bg);
-    background-attachment: fixed;
-    color: var(--text);
-    font-family: var(--font-sans);
-    padding: 16px 12px 40px;
-  }
-
-  select option {
-    background: #0b111a;
-    color: #f5f9ff;
+    background-color: var(--va-bg);
+    color: var(--va-ink);
   }
 
   .tabular-nums {
     font-variant-numeric: tabular-nums;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 }
 
-.vizag-glass {
-  background: var(--glass);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  border: 1px solid var(--border);
-  border-radius: 22px;
-  box-shadow: var(--shadow);
+/* Soft coastal ambient lighting canvas (lightweight, pure CSS) */
+.va-ambient-bg {
+  background-color: var(--va-bg);
+  background-image:
+    radial-gradient(60rem 36rem at 8% -6%, rgba(25, 199, 216, 0.14), transparent 60%),
+    radial-gradient(50rem 34rem at 94% 6%, rgba(8, 124, 167, 0.11), transparent 58%),
+    radial-gradient(46rem 28rem at 52% 102%, rgba(231, 248, 250, 0.7), transparent 62%);
+  background-attachment: fixed;
 }
 
-.vizag-logo {
-  background: linear-gradient(135deg, var(--cyan), var(--blue));
-  box-shadow: 0 0 20px rgba(34, 211, 238, 0.35);
+.dark .va-ambient-bg {
+  background-color: var(--va-bg);
+  background-image:
+    radial-gradient(60rem 36rem at 10% -4%, rgba(25, 199, 216, 0.13), transparent 58%),
+    radial-gradient(50rem 34rem at 92% 4%, rgba(8, 124, 167, 0.22), transparent 58%),
+    radial-gradient(44rem 30rem at 50% 100%, rgba(7, 27, 53, 0.85), transparent 65%);
+  background-attachment: fixed;
 }
 
-.vizag-btn-primary {
-  background: linear-gradient(135deg, var(--cyan), #60a5fa);
-  color: #001018;
-  box-shadow: 0 8px 24px rgba(34, 211, 238, 0.28);
+/* Frosted Liquid-Glass surfaces with solid fallback when backdrop-filter is unsupported */
+.va-glass {
+  background-color: var(--va-glass-solid);
+  border: 1px solid var(--va-glass-border);
+  box-shadow: var(--va-glass-shadow);
 }
 
-.vizag-step-done {
-  background: linear-gradient(90deg, var(--cyan), var(--blue));
+.va-glass-strong {
+  background-color: var(--va-glass-solid);
+  border: 1px solid var(--va-glass-border);
+  box-shadow: var(--va-glass-shadow);
 }
 
-.vizag-tile-selected {
-  background: linear-gradient(145deg, rgba(34, 211, 238, 0.16), rgba(59, 130, 246, 0.14));
-  border-color: var(--cyan);
-  box-shadow: 0 0 18px rgba(34, 211, 238, 0.16);
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .va-glass {
+    background-color: var(--va-glass-bg);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    box-shadow:
+      var(--va-glass-shadow),
+      inset 0 1px 0 var(--va-glass-highlight);
+  }
+
+  .va-glass-strong {
+    background-color: var(--va-glass-bg-strong);
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    box-shadow:
+      var(--va-glass-shadow),
+      inset 0 1px 0 var(--va-glass-highlight);
+  }
 }
 
-.vizag-mode-active {
-  background: linear-gradient(135deg, rgba(34, 211, 238, 0.28), rgba(59, 130, 246, 0.32));
-  color: #ffffff;
-  border: 1px solid rgba(34, 211, 238, 0.4);
+.va-bento-interactive {
+  transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.va-bento-interactive:hover {
+  transform: translateY(-2px);
+  border-color: rgba(8, 124, 167, 0.34);
+}
+
+.dark .va-bento-interactive:hover {
+  border-color: rgba(25, 199, 216, 0.42);
+}
+
+.va-gradient-cta {
+  background: linear-gradient(135deg, #071b35 0%, #087ca7 65%, #19c7d8 140%);
+}
+
+.dark .va-gradient-cta {
+  background: linear-gradient(135deg, #19c7d8 0%, #087ca7 100%);
+}
+
+/* Soft scrollbars */
+.va-scroll-hide::-webkit-scrollbar {
+  display: none;
+}
+.va-scroll-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
 }
 
 .leaflet-container {
@@ -92,5 +175,5 @@
 }
 
 .leaflet-control-attribution {
-  font-size: 9px;
+  font-size: 10px;
 }

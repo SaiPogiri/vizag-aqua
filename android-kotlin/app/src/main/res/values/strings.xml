@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Vizag Aqua</string>
+    <string name="demo_banner">Local-first demo · Stored only on this device · Sample data is not live telemetry or real payments.</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_book">Book</string>
+    <string name="nav_communities">Groups</string>
+    <string name="nav_intel">Intel</string>
+    <string name="nav_more">More</string>
+    <string name="hero_title">Clean water access &amp; local resilience for Visakhapatnam.</string>
+    <string name="hero_subtitle">Flat ₹15 self-pickup at RO hubs, transparent ₹20–₹30 demand-priced home delivery, tanker booking, leak alerts, and Aqua Communities.</string>
+    <string name="single_device_notice">Single-device local demonstration: posts, votes, and moderation are saved only in Room on this phone.</string>
+    <string name="admin_notice">Local Admin Demonstration — Not a secure production admin panel.</string>
+</resources>
