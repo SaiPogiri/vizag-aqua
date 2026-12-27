@@ -13,78 +13,103 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-// Vizag Aqua 2026 Liquid-Glass Design Tokens
+// Vizag Aqua Obsidian Liquid-Glass Design Tokens (iOS 26 / Spatial inspired)
+val ObsidianCanvas = Color(0xFF050507)
+val ObsidianElevated = Color(0xFF0F0F14)
+val ObsidianSurface = Color(0x0DFFFFFF) // rgba(255,255,255,0.05)
+val ObsidianSurfaceStrong = Color(0xC2121218) // rgba(18,18,24,0.76)
+val ObsidianBorder = Color(0x1FFFFFFF) // rgba(255,255,255,0.12)
+val ObsidianHighlight = Color(0x2EFFFFFF) // rgba(255,255,255,0.18)
+val ObsidianHairline = Color(0x1AFFFFFF) // rgba(255,255,255,0.10)
+
+// Aurora Ambient Orb Accents (subtle refraction behind glass)
+val AuroraCyan = Color(0xFF00F0FF)
+val AuroraEmerald = Color(0xFF10B981)
+val AuroraIndigo = Color(0xFF6366F1)
+
+// Status Dot Accents (explicit paired labels always shown alongside color)
+val StatusEmerald = Color(0xFF10B981)
+val StatusAmber = Color(0xFFF59E0B)
+val StatusCoral = Color(0xFFFB7185)
+
+// Brand & Light Mode Neutral Tokens
 val DeepOceanNavy = Color(0xFF071B35)
 val OceanBlue = Color(0xFF087CA7)
-val AquaCyan = Color(0xFF19C7D8)
+val AquaCyan = Color(0xFF00F0FF)
 val LightAqua = Color(0xFFE7F8FA)
-val SoftBackground = Color(0xFFF4FAFC)
+val SoftBackground = Color(0xFFF4F7FA)
 val SurfaceWhite = Color(0xFFFFFFFF)
-val DarkText = Color(0xFF142D40)
-val SecondaryText = Color(0xFF637989)
+val DarkText = Color(0xFF101828)
+val SecondaryText = Color(0xFF667085)
 
-// Dark Theme Companion Tokens
-val DarkCanvas = Color(0xFF071B35)
-val DarkSurface = Color(0xFF0D2545)
-val DarkSurfaceVariant = Color(0xFF133158)
-val DarkInk = Color(0xFFEEF7FB)
-val DarkSecondary = Color(0xFF8FB0C4)
+val DarkInk = Color(0xFFF4F4F7)
+val DarkSecondary = Color(0xFF9A9AA6)
 
 // Semantic Tokens
-val SemanticSuccess = Color(0xFF0F766E)
-val SemanticWarning = Color(0xFFB45309)
-val SemanticError = Color(0xFFB91C1C)
+val SemanticSuccess = Color(0xFF10B981)
+val SemanticWarning = Color(0xFFF59E0B)
+val SemanticError = Color(0xFFFB7185)
 
 private val VizagLightColors = lightColorScheme(
     primary = OceanBlue,
     onPrimary = SurfaceWhite,
-    primaryContainer = LightAqua,
-    onPrimaryContainer = DeepOceanNavy,
-    secondary = AquaCyan,
-    onSecondary = DeepOceanNavy,
-    secondaryContainer = Color(0xFFD5F3F7),
-    onSecondaryContainer = DeepOceanNavy,
+    primaryContainer = Color(0xFFE8F6FA),
+    onPrimaryContainer = DarkText,
+    secondary = Color(0xFF10B981),
+    onSecondary = SurfaceWhite,
+    secondaryContainer = Color(0xFFE6F7F2),
+    onSecondaryContainer = DarkText,
     background = SoftBackground,
     onBackground = DarkText,
     surface = SurfaceWhite,
     onSurface = DarkText,
-    surfaceVariant = LightAqua,
+    surfaceVariant = Color(0xFFEBF0F5),
     onSurfaceVariant = SecondaryText,
-    outline = Color(0xFFCDE2EA),
-    outlineVariant = Color(0xFFE1EFF4)
+    outline = Color(0xFFD5DCE4),
+    outlineVariant = Color(0xFFE6ECF2)
 )
 
 private val VizagDarkColors = darkColorScheme(
-    primary = AquaCyan,
-    onPrimary = DeepOceanNavy,
-    primaryContainer = Color(0xFF0B3F5E),
+    primary = AuroraCyan,
+    onPrimary = ObsidianCanvas,
+    primaryContainer = Color(0x1A00F0FF),
     onPrimaryContainer = DarkInk,
-    secondary = Color(0xFF7DE6F0),
-    onSecondary = DeepOceanNavy,
-    secondaryContainer = Color(0xFF103857),
+    secondary = AuroraEmerald,
+    onSecondary = ObsidianCanvas,
+    secondaryContainer = Color(0x1A10B981),
     onSecondaryContainer = DarkInk,
-    background = DarkCanvas,
+    tertiary = AuroraIndigo,
+    background = ObsidianCanvas,
     onBackground = DarkInk,
-    surface = DarkSurface,
+    surface = ObsidianElevated,
     onSurface = DarkInk,
-    surfaceVariant = DarkSurfaceVariant,
+    surfaceVariant = Color(0xFF181820),
     onSurfaceVariant = DarkSecondary,
-    outline = Color(0xFF214266),
-    outlineVariant = Color(0xFF173352)
+    outline = ObsidianBorder,
+    outlineVariant = ObsidianHairline
 )
 
 private val VizagShapes = Shapes(
-    small = RoundedCornerShape(12.dp),
+    small = RoundedCornerShape(14.dp),
     medium = RoundedCornerShape(20.dp),
     large = RoundedCornerShape(24.dp),
     extraLarge = RoundedCornerShape(28.dp)
 )
 
 private fun scaledTypography(largeText: Boolean): Typography {
-    val factor = if (largeText) 1.18f else 1.0f
+    val factor = if (largeText) 1.16f else 1.0f
     return Typography(
-        headlineMedium = TextStyle(fontSize = (24 * factor).sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.4).sp),
-        titleLarge = TextStyle(fontSize = (20 * factor).sp, fontWeight = FontWeight.Bold, letterSpacing = (-0.2).sp),
+        headlineMedium = TextStyle(
+            fontSize = (24 * factor).sp,
+            lineHeight = (30 * factor).sp,
+            fontWeight = FontWeight.ExtraBold,
+            letterSpacing = (-0.5).sp
+        ),
+        titleLarge = TextStyle(
+            fontSize = (20 * factor).sp,
+            fontWeight = FontWeight.Bold,
+            letterSpacing = (-0.25).sp
+        ),
         titleMedium = TextStyle(fontSize = (16 * factor).sp, fontWeight = FontWeight.Bold),
         bodyLarge = TextStyle(fontSize = (15 * factor).sp, lineHeight = (22 * factor).sp),
         bodyMedium = TextStyle(fontSize = (14 * factor).sp, lineHeight = (20 * factor).sp),

@@ -1039,7 +1039,7 @@ export function App() {
       {toast && (
         <div
           role="status"
-          className="fixed bottom-40 right-4 z-50 rounded-2xl border border-[#19C7D8]/30 bg-[#071B35]/95 px-4 py-2.5 text-xs font-medium text-white shadow-xl backdrop-blur-md lg:bottom-22 lg:right-6"
+          className="va-sheet-enter fixed bottom-[152px] right-4 z-50 rounded-full border border-white/15 bg-[#0e0e14]/90 px-4 py-2.5 text-xs font-medium text-white shadow-xl backdrop-blur-xl lg:bottom-20 lg:right-6"
         >
           {toast}
         </div>

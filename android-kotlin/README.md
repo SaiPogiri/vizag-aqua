@@ -1,8 +1,10 @@
 # Vizag Aqua — Native Kotlin Android APK
 
-This folder contains the complete native **Kotlin + Jetpack Compose** Android app matching the V3 liquid-glass **Vizag Aqua** UI, with:
+This folder contains the complete native **Kotlin + Jetpack Compose** Android app featuring the **Obsidian Liquid-Glass (`#050507`) & Aurora** UI:
+- Translucent obsidian canvas with 3 slow-moving ambient aurora gradient orbs (`#00F0FF`, `#10B981`, `#6366F1`), neutral frosted glass cards, mesh-glass hero, asymmetrical Bento grid, unified metrics strip, glowing locality status dots & `hrs / 8 hrs` supply bars
+- Detached **floating liquid-glass pill dock** with spring tab transitions, compact **46dp** icon-only circular **Aqua Buddy** chatbot pinned cleanly above the dock, and **112dp+ bottom scroll clearance** on every tab
 - 3-mode Booking Hub: **₹15 RO Hub Self-Pickup & Tankers** (no individual home delivery), **B2B / Gated Community** tiered bulk quotes, and **Deliver / Sell Partner** onboarding
-- Animated splash launch screen, adaptive app launcher icons, and compact 48dp icon-only **Aqua Buddy** offline EN/TE chatbot
+- Animated splash launch screen and adaptive app launcher icons
 - Live **Open-Meteo** Aqua Weather & Rain Intelligence with DataStore caching and IMD/CWC/AP SDMA links
 - Local on-device **Room + DataStore + WorkManager** persistence (zero backend / zero mandatory API keys)
 - In-app **Terms, Conditions & Copyright** dialog in **My Aqua / More** covering dynamic pricing (*prices may vary on demand*), Hub Self-Pickup vs Partner Bulk Delivery, Prototype Preview notice, and third-party sources

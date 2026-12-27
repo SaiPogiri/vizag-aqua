@@ -10,27 +10,24 @@ Live site: [https://saipogiri.github.io/vizag-aqua/](https://saipogiri.github.io
 
 Both Web and Android organize every capability under 5 calm, mobile-first destinations:
 
-- **Discover** (`home`) — Editorial liquid-glass bento home with live locality search, active locality status, personal Aqua activity, community highlights, featured local services, and active bookings.
-- **Book** (`book`) — Three-mode hub styled in V3 liquid-glass: **Hub Pickup / Tankers** (flat **₹15** RO hub self-pickup — no individual home delivery — plus 3,000L / 5,000L / 10,000L partner-delivered tankers), **Companies & Communities (B2B)** (tiered bulk quote calculator with GST invoice estimate & local Quote Tracker for IT parks, companies, gated communities, hotels, hospitals & events), and **Deliver / Sell With Us** (onboarding for RO plants, tanker fleets, bottled distributors & local delivery partners).
+- **Discover** (`home`) — Obsidian mesh-glass hero card (white **Book Water** pill + glass **Learn** pill + live Active Locality status dot & `hrs / 8 hrs` supply bar), asymmetrical Bento grid (live weather + 4 quick-action tiles: ₹15 Can, Weather, RWH Lab, Groups), unified translucent metrics strip (`Suppliers | Bookings | Reports`), and compact neutral glass locality cards with status-tinted dot glows.
+- **Book** (`book`) — Three-mode hub styled in obsidian liquid-glass: **Hub Pickup / Tankers** (flat **₹15** RO hub self-pickup — no individual home delivery — plus 3,000L / 5,000L / 10,000L partner-delivered tankers), **Companies & Communities (B2B)** (tiered bulk quote calculator with GST invoice estimate & local Quote Tracker for IT parks, companies, gated communities, hotels, hospitals & events), and **Deliver / Sell With Us** (onboarding for RO plants, tanker fleets, bottled distributors & local delivery partners).
 - **Community** (`communities`) — Colony, Apartment, and Ward communities with posts, polls, shortage alerts, reactions, **Shared Tanker Contribution Calculator**, and local moderation.
 - **Learn** (`awareness`) — Interactive **Aqua Awareness Hub** featuring 7 daily tips, 10 home water-saving guides, 7 Rainwater Harvesting topics with metric calculator (`Roof m² × Rainfall mm × Efficiency`) and bilingual SVG diagrams, 9 learning topics, 6 MCQs, 4 Myth-vs-Fact cards, 6 local-first challenges & badges, and 5 Vizag Knowledge articles.
 - **My Aqua** (`profile`) — Bento quick-access hub to **Aqua Weather & Rain Intelligence**, **Map (OpenStreetMap)**, **Water Intel**, **Suppliers**, **Reports**, **Alerts**, **Supplier Hub**, **Admin Console**, and **Terms & Conditions**, plus **English / Telugu** (`en`/`te`), **Light / Dark / System** themes, **Large Text**, and JSON backup/restore/reset.
-- **Aqua Weather & Rain Intelligence** (`weather`) — Compact single-row live snapshot on Discover plus full Weather Dashboard, 24h & 7-day forecast charts, Rain Intelligence (estimated daily precipitation + Open-Meteo ERA5 monthly historical rainfall), Visakhapatnam locality/GPS/search location picker, official **IMD** / **CWC Visakhapatnam** / **AP SDMA** alert source links (never fabricated), and educational Weather + Water recommendations. Uses **Open-Meteo** (free, open-source, no API key) behind a pluggable provider interface with local caching and explicit stale/offline states.
-- **Aqua Buddy (Offline Open-Source Chatbot)** — Compact 48px icon-only floating mascot launcher on both Web and Android, opening a glass chat assistant trained locally on ₹15 hub pickup, B2B/gated community partner delivery, tankers & cost splitting, RWH & groundwater recharge, TDS/pH/RO reject-water safety, IMD warnings, live cached Open-Meteo weather, Vizag locality data, and Terms/pricing/copyright — in English & Telugu with **zero API keys** and quick navigation buttons.
+- **Aqua Weather & Rain Intelligence** (`weather`) — Compact neutral-glass Bento tile on Discover plus full Weather Dashboard, 24h & 7-day forecast charts, Rain Intelligence (estimated daily precipitation + Open-Meteo ERA5 monthly historical rainfall), Visakhapatnam locality/GPS/search location picker, official **IMD** / **CWC Visakhapatnam** / **AP SDMA** alert source links (never fabricated), and educational Weather + Water recommendations. Uses **Open-Meteo** (free, open-source, no API key) behind a pluggable provider interface with local caching and explicit stale/offline states.
+- **Aqua Buddy (Offline Open-Source Chatbot)** — Compact **46px / 46dp** icon-only circular liquid-glass mascot launcher positioned cleanly above the detached floating pill dock (with `112dp+` / `118px` bottom scroll clearance so it never overlaps content), opening a glass chat assistant trained locally on ₹15 hub pickup, B2B/gated community partner delivery, tankers & cost splitting, RWH & groundwater recharge, TDS/pH/RO reject-water safety, IMD warnings, live cached Open-Meteo weather, Vizag locality data, and Terms/pricing/copyright — in English & Telugu with **zero API keys** and quick navigation buttons.
 - **Animated Launch Intro & Android App Logo** — Ripple-halo splash animation introducing the **Vizag Aqua** logo and name on launch (tap to skip), plus full adaptive & density-scaled Android launcher icons (`mipmap-mdpi` through `xxxhdpi` + `mipmap-anydpi-v26`).
 
 A clean frosted footer at the bottom of the Web app hosts the **Prototype · Local-First Preview** notice, **Terms & Conditions** modal (dynamic pricing, fulfillment policy & disclaimers), copyright notice, and the direct **`Get App (.apk)`** download button (`./vizag-aqua.apk`).
 
-## Design Tokens (V3 Liquid-Glass)
+## Design Tokens (Obsidian Liquid-Glass & Aurora)
 
-- **Deep Ocean Navy**: `#071B35`
-- **Ocean Blue**: `#087CA7`
-- **Aqua Cyan**: `#19C7D8`
-- **Light Aqua**: `#E7F8FA`
-- **White**: `#FFFFFF`
-- **Soft Background**: `#F4FAFC`
-- **Dark Text**: `#142D40`
-- **Secondary Text**: `#637989`
+- **Dark Obsidian Canvas**: `#050507` (breaks the heavy all-blue look while Light mode uses crisp `#F4FAFC`)
+- **Slow-Moving Aurora Orbs**: Electric Cyan `#00F0FF` (10%), Deep Emerald `#10B981` (8%), Soft Indigo `#6366F1` (8%) behind translucent cards so glass refracts color while scrolling
+- **Neutral Frosted Glass**: `rgba(255, 255, 255, 0.05)`, `backdrop-filter: blur(24px) saturate(160%)`, hairline border `1px solid rgba(255, 255, 255, 0.12)`, top inner highlight `inset 0 1px 0 rgba(255, 255, 255, 0.18)`
+- **Semantic Status Glows**: Emerald (Adequate), Amber (Limited), Coral-Red (Critical) for locality dots & `hrs / 8 hrs` supply bars
+- **Navigation & Motion**: Detached **floating liquid-glass pill dock** with active glow, compact **46px / 46dp** circular AI button pinned above the dock, `118px` / `112dp` bottom scroll clearance across tabs, tactile `scale(0.96)` card taps, and spring tab/sheet transitions
 
 Translucent frosted surfaces automatically fall back to clean solid surfaces where `backdrop-filter` is unavailable, and all transitions respect `prefers-reduced-motion`.
 

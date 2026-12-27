@@ -1,20 +1,35 @@
 package `in`.vizagaqua.app.ui
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -44,8 +59,6 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -64,6 +77,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
@@ -150,102 +165,80 @@ fun VizagAquaApp(
         else -> if (resolvedDark) Icons.Filled.LightMode else Icons.Filled.DarkMode
     }
 
-    Scaffold(
-        containerColor = MaterialTheme.colorScheme.background,
-        floatingActionButton = {
-            AquaBuddyFab(te = te, onClick = { showBuddy = true })
-        },
-        topBar = {
-            TopAppBar(
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f)
-                ),
-                title = {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        Image(
-                            painter = painterResource(id = R.drawable.aqua_buddy_mascot),
-                            contentDescription = "Vizag Aqua Logo",
-                            contentScale = ContentScale.Crop,
-                            modifier = Modifier
-                                .size(34.dp)
-                                .clip(RoundedCornerShape(10.dp))
-                        )
-                        Column {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(if (resolvedDark) ObsidianCanvas else SoftBackground)
+    ) {
+        // 3 slow-moving soft ambient aurora orbs behind all translucent glass
+        AuroraAmbientBackground(dark = resolvedDark)
+
+        Scaffold(
+            containerColor = Color.Transparent,
+            topBar = {
+                TopAppBar(
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = if (resolvedDark) Color(0x8A0A0A0F) else Color(0xB8FFFFFF)
+                    ),
+                    title = {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            Image(
+                                painter = painterResource(id = R.drawable.aqua_buddy_mascot),
+                                contentDescription = "Vizag Aqua Logo",
+                                contentScale = ContentScale.Crop,
+                                modifier = Modifier
+                                    .size(32.dp)
+                                    .clip(CircleShape)
+                                    .border(1.dp, if (resolvedDark) ObsidianBorder else Color(0x22000000), CircleShape)
+                            )
                             Text(
                                 text = if (te) "వైజాగ్ ఆక్వా" else "Vizag Aqua",
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.ExtraBold
                             )
+                        }
+                    },
+                    actions = {
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(50))
+                                .background(if (resolvedDark) Color(0x14FFFFFF) else Color(0x0D000000))
+                                .border(1.dp, if (resolvedDark) ObsidianBorder else Color(0x1A000000), RoundedCornerShape(50))
+                                .clickable(onClick = onToggleLanguage)
+                                .padding(horizontal = 12.dp, vertical = 6.dp)
+                        ) {
                             Text(
-                                text = if (te) "విశాఖపట్నం" else "Visakhapatnam",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                                text = if (te) "EN" else "తెలుగు",
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+                        Spacer(Modifier.width(4.dp))
+                        IconButton(onClick = onCycleTheme) {
+                            Icon(
+                                imageVector = themeIcon,
+                                contentDescription = "Cycle theme (Light, Dark, System)"
                             )
                         }
                     }
-                },
-                actions = {
-                    TextButton(onClick = onToggleLanguage) {
-                        Text(if (te) "EN" else "తెలుగు", fontWeight = FontWeight.Bold)
-                    }
-                    IconButton(onClick = onCycleTheme) {
-                        Icon(
-                            imageVector = themeIcon,
-                            contentDescription = "Cycle theme (Light, Dark, System)"
-                        )
-                    }
-                }
-            )
-        },
-        bottomBar = {
-            NavigationBar(
-                containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.96f),
-                tonalElevation = 0.dp
-            ) {
-                NavigationBarItem(
-                    selected = selectedTab == 0,
-                    onClick = { selectedTab = 0 },
-                    icon = { Icon(Icons.Filled.Explore, contentDescription = null) },
-                    label = { Text(if (te) "డిస్కవర్" else "Discover") }
-                )
-                NavigationBarItem(
-                    selected = selectedTab == 1,
-                    onClick = { selectedTab = 1 },
-                    icon = { Icon(Icons.Filled.WaterDrop, contentDescription = null) },
-                    label = { Text(if (te) "బుక్" else "Book") }
-                )
-                NavigationBarItem(
-                    selected = selectedTab == 2,
-                    onClick = { selectedTab = 2 },
-                    icon = { Icon(Icons.Filled.Groups, contentDescription = null) },
-                    label = { Text(if (te) "కమ్యూనిటీ" else "Community") }
-                )
-                NavigationBarItem(
-                    selected = selectedTab == 3,
-                    onClick = { selectedTab = 3 },
-                    icon = { Icon(Icons.Filled.MenuBook, contentDescription = null) },
-                    label = { Text(if (te) "నేర్చుకోండి" else "Learn") }
-                )
-                NavigationBarItem(
-                    selected = selectedTab == 4,
-                    onClick = { selectedTab = 4 },
-                    icon = { Icon(Icons.Filled.Person, contentDescription = null) },
-                    label = { Text(if (te) "మై ఆక్వా" else "My Aqua") }
                 )
             }
-        }
-    ) { padding ->
-        AnimatedContent(
-            targetState = selectedTab,
-            transitionSpec = { fadeIn() togetherWith fadeOut() },
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding),
-            label = "tabTransition"
-        ) { tab ->
+        ) { padding ->
+            AnimatedContent(
+                targetState = selectedTab,
+                transitionSpec = {
+                    (fadeIn(animationSpec = tween(260)) +
+                        scaleIn(initialScale = 0.985f, animationSpec = spring(stiffness = Spring.StiffnessMediumLow))) togetherWith
+                        fadeOut(animationSpec = tween(160))
+                },
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(top = padding.calculateTopPadding()),
+                label = "tabTransition"
+            ) { tab ->
             when (tab) {
                 0 -> HomeScreen(
                     te = te,
@@ -355,7 +348,30 @@ fun VizagAquaApp(
                     }
                 }
             }
+            }
         }
+
+        // Compact 46dp AI Bot floating cleanly ABOVE the pill dock
+        AquaBuddyFab(
+            te = te,
+            onClick = { showBuddy = true },
+            modifier = Modifier
+                .align(Alignment.BottomEnd)
+                .navigationBarsPadding()
+                .padding(end = 16.dp, bottom = 92.dp)
+        )
+
+        // Detached Floating Liquid-Glass Pill Dock
+        FloatingLiquidDock(
+            te = te,
+            dark = resolvedDark,
+            selectedTab = selectedTab,
+            onSelectTab = { selectedTab = it },
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .navigationBarsPadding()
+                .padding(horizontal = 16.dp, vertical = 14.dp)
+        )
     }
 
     if (showBuddy) {
@@ -378,6 +394,121 @@ fun VizagAquaApp(
 }
 
 @Composable
+private fun AuroraAmbientBackground(dark: Boolean) {
+    val inf = rememberInfiniteTransition(label = "aurora")
+    val drift by inf.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 16000, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse
+        ),
+        label = "drift"
+    )
+    Canvas(modifier = Modifier.fillMaxSize()) {
+        val w = size.width
+        val h = size.height
+        val cyanAlpha = if (dark) 0.10f else 0.12f
+        val emeraldAlpha = if (dark) 0.08f else 0.10f
+        val indigoAlpha = if (dark) 0.08f else 0.09f
+
+        drawCircle(
+            brush = Brush.radialGradient(
+                colors = listOf(AuroraCyan.copy(alpha = cyanAlpha), Color.Transparent),
+                center = Offset(w * (0.12f + 0.18f * drift), h * (0.10f + 0.06f * drift)),
+                radius = w * 0.85f
+            )
+        )
+        drawCircle(
+            brush = Brush.radialGradient(
+                colors = listOf(AuroraEmerald.copy(alpha = emeraldAlpha), Color.Transparent),
+                center = Offset(w * (0.88f - 0.16f * drift), h * (0.45f + 0.08f * drift)),
+                radius = w * 0.78f
+            )
+        )
+        drawCircle(
+            brush = Brush.radialGradient(
+                colors = listOf(AuroraIndigo.copy(alpha = indigoAlpha), Color.Transparent),
+                center = Offset(w * (0.35f + 0.20f * drift), h * (0.84f - 0.10f * drift)),
+                radius = w * 0.82f
+            )
+        )
+    }
+}
+
+@Composable
+private fun FloatingLiquidDock(
+    te: Boolean,
+    dark: Boolean,
+    selectedTab: Int,
+    onSelectTab: (Int) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val items = listOf(
+        Triple(0, if (te) "డిస్కవర్" else "Discover", Icons.Filled.Explore),
+        Triple(1, if (te) "బుక్" else "Book", Icons.Filled.WaterDrop),
+        Triple(2, if (te) "కమ్యూనిటీ" else "Community", Icons.Filled.Groups),
+        Triple(3, if (te) "నేర్చుకోండి" else "Learn", Icons.Filled.MenuBook),
+        Triple(4, if (te) "మై ఆక్వా" else "My Aqua", Icons.Filled.Person)
+    )
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .shadow(
+                elevation = 20.dp,
+                shape = RoundedCornerShape(32.dp),
+                ambientColor = Color.Black,
+                spotColor = Color.Black
+            )
+            .clip(RoundedCornerShape(32.dp))
+            .background(if (dark) ObsidianSurfaceStrong else Color(0xD9FFFFFF))
+            .border(1.dp, if (dark) ObsidianBorder else Color(0x18000000), RoundedCornerShape(32.dp))
+            .padding(horizontal = 6.dp, vertical = 6.dp),
+        horizontalArrangement = Arrangement.SpaceEvenly,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        items.forEach { (idx, label, icon) ->
+            val active = selectedTab == idx
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .clip(RoundedCornerShape(26.dp))
+                    .background(
+                        if (active) {
+                            if (dark) Color.White.copy(alpha = 0.14f) else Color(0xFF101828)
+                        } else Color.Transparent
+                    )
+                    .border(
+                        width = if (active && dark) 1.dp else 0.dp,
+                        color = if (active && dark) Color.White.copy(alpha = 0.22f) else Color.Transparent,
+                        shape = RoundedCornerShape(26.dp)
+                    )
+                    .clickable { onSelectTab(idx) }
+                    .padding(vertical = 8.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(2.dp)
+            ) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = label,
+                    modifier = Modifier.size(19.dp),
+                    tint = if (active) {
+                        if (dark) AuroraCyan else Color.White
+                    } else MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Text(
+                    text = label,
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
+                    maxLines = 1,
+                    color = if (active) Color.White else MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
+    }
+}
+
+@Composable
 private fun HomeScreen(
     te: Boolean,
     localities: List<LocalityEntity>,
@@ -392,30 +523,49 @@ private fun HomeScreen(
     onSelectLocality: (String) -> Unit,
     onNavigate: (Int) -> Unit
 ) {
+    val glassFill = MaterialTheme.colorScheme.surface.copy(alpha = 0.62f)
+    val glassBorder = MaterialTheme.colorScheme.outlineVariant
+
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
             .padding(horizontal = 16.dp),
+        contentPadding = PaddingValues(top = 10.dp, bottom = 118.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        item { Spacer(Modifier.height(4.dp)) }
+        // 1. Sleek Mesh-Glass Hero Card
         item {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(26.dp))
+                    .clip(RoundedCornerShape(28.dp))
                     .background(
                         Brush.linearGradient(
-                            colors = listOf(DeepOceanNavy, OceanBlue, Color(0xFF0A9AB5))
+                            colors = listOf(Color(0xFF0A0C12), Color(0xFF0E131D), Color(0xFF0A0E14))
                         )
                     )
+                    .background(
+                        Brush.radialGradient(
+                            colors = listOf(AuroraCyan.copy(alpha = 0.16f), Color.Transparent),
+                            center = Offset(140f, 80f),
+                            radius = 520f
+                        )
+                    )
+                    .background(
+                        Brush.radialGradient(
+                            colors = listOf(AuroraIndigo.copy(alpha = 0.16f), Color.Transparent),
+                            center = Offset(820f, 220f),
+                            radius = 480f
+                        )
+                    )
+                    .border(1.dp, Color.White.copy(alpha = 0.14f), RoundedCornerShape(28.dp))
                     .padding(20.dp)
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(
-                        text = if (te) "విశాఖపట్నం · స్మార్ట్ నీటి వేదిక" else "Visakhapatnam · Civic Aqua",
+                        text = if (te) "విశాఖపట్నం · స్మార్ట్ నీటి వేదిక" else "Visakhapatnam · Civic Water Hub",
                         style = MaterialTheme.typography.labelSmall,
-                        color = LightAqua
+                        color = Color.White.copy(alpha = 0.70f)
                     )
                     Text(
                         text = if (te) "విశాఖపట్నం కోసం స్వచ్ఛమైన తాగునీరు & నీటి సంరక్షణ." else "Clean water access & local resilience for Vizag.",
@@ -423,26 +573,29 @@ private fun HomeScreen(
                         color = Color.White
                     )
                     Text(
-                        text = if (te) "RO హబ్ వద్ద ₹15 పికప్ · కంపెనీలు & గేటెడ్ కమ్యూనిటీలకు పార్ట్‌నర్ బల్క్ డెలివరీ · ట్యాంకర్లు." else "₹15 RO hub self-pickup · Partner bulk delivery for companies & gated communities · Tankers.",
+                        text = if (te) "RO హబ్ వద్ద ₹15 పికప్ · కంపెనీలు & గేటెడ్ కమ్యూనిటీలకు పార్ట్‌నర్ బల్క్ డెలివరీ." else "₹15 RO hub self-pickup · Partner bulk delivery for companies & gated communities.",
                         style = MaterialTheme.typography.bodySmall,
-                        color = Color.White.copy(alpha = 0.88f)
+                        color = Color.White.copy(alpha = 0.78f)
                     )
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         Button(
                             onClick = { onNavigate(1) },
                             colors = ButtonDefaults.buttonColors(
-                                containerColor = AquaCyan,
-                                contentColor = DeepOceanNavy
+                                containerColor = Color.White,
+                                contentColor = ObsidianCanvas
                             ),
-                            shape = RoundedCornerShape(16.dp)
+                            shape = RoundedCornerShape(50)
                         ) {
                             Text(if (te) "నీరు బుక్ చేయండి" else "Book Water", fontWeight = FontWeight.Bold)
                         }
                         OutlinedButton(
                             onClick = { onNavigate(3) },
-                            border = BorderStroke(1.dp, Color.White.copy(alpha = 0.45f)),
-                            colors = ButtonDefaults.outlinedButtonColors(contentColor = Color.White),
-                            shape = RoundedCornerShape(16.dp)
+                            border = BorderStroke(1.dp, Color.White.copy(alpha = 0.28f)),
+                            colors = ButtonDefaults.outlinedButtonColors(
+                                containerColor = Color.White.copy(alpha = 0.08f),
+                                contentColor = Color.White
+                            ),
+                            shape = RoundedCornerShape(50)
                         ) {
                             Text(if (te) "నేర్చుకోండి" else "Learn")
                         }
@@ -450,7 +603,7 @@ private fun HomeScreen(
                 }
             }
         }
-        // Compact single-row weather widget (never takes over Discover)
+        // 2. Asymmetrical Bento Grid: Weather Widget + 4 Quick-Action Tiles
         item {
             CompactWeatherRow(
                 te = te,
@@ -460,115 +613,95 @@ private fun HomeScreen(
                 onRefresh = onRefreshWeather
             )
         }
-        // Interactive Quick Action Tiles
         item {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                listOf(
-                    Triple(if (te) "₹15 క్యాన్" else "₹15 Can", Icons.Filled.WaterDrop) { onNavigate(1) },
-                    Triple(if (te) "వాతావరణం" else "Weather", Icons.Filled.CloudQueue) { onOpenWeather() },
-                    Triple(if (te) "RWH ల్యాబ్" else "RWH Lab", Icons.Filled.MenuBook) { onNavigate(3) },
-                    Triple(if (te) "కమ్యూనిటీ" else "Groups", Icons.Filled.Groups) { onNavigate(2) }
-                ).forEach { (label, icon, action) ->
-                    Card(
-                        modifier = Modifier.weight(1f),
-                        shape = RoundedCornerShape(20.dp),
-                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                        onClick = action
+            val actions = listOf(
+                Triple(if (te) "₹15 క్యాన్" else "₹15 Can", Icons.Filled.WaterDrop, AuroraCyan) to { onNavigate(1) },
+                Triple(if (te) "వాతావరణం" else "Weather", Icons.Filled.CloudQueue, AuroraIndigo) to { onOpenWeather() },
+                Triple(if (te) "RWH ల్యాబ్" else "RWH Lab", Icons.Filled.MenuBook, AuroraEmerald) to { onNavigate(3) },
+                Triple(if (te) "కమ్యూనిటీ" else "Groups", Icons.Filled.Groups, StatusAmber) to { onNavigate(2) }
+            )
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                actions.chunked(2).forEach { pair ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(vertical = 12.dp, horizontal = 6.dp),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(6.dp)
-                        ) {
-                            Box(
+                        pair.forEach { (meta, action) ->
+                            val (label, icon, tint) = meta
+                            Row(
                                 modifier = Modifier
-                                    .size(36.dp)
-                                    .clip(RoundedCornerShape(12.dp))
-                                    .background(MaterialTheme.colorScheme.primaryContainer),
-                                contentAlignment = Alignment.Center
+                                    .weight(1f)
+                                    .clip(RoundedCornerShape(24.dp))
+                                    .background(glassFill)
+                                    .border(1.dp, glassBorder, RoundedCornerShape(24.dp))
+                                    .clickable(onClick = action)
+                                    .padding(horizontal = 14.dp, vertical = 14.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(12.dp)
                             ) {
-                                Icon(
-                                    imageVector = icon,
-                                    contentDescription = label,
-                                    tint = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.size(20.dp)
+                                Box(
+                                    modifier = Modifier
+                                        .size(38.dp)
+                                        .clip(RoundedCornerShape(14.dp))
+                                        .background(tint.copy(alpha = 0.14f)),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Icon(
+                                        imageVector = icon,
+                                        contentDescription = label,
+                                        tint = tint,
+                                        modifier = Modifier.size(20.dp)
+                                    )
+                                }
+                                Text(
+                                    text = label,
+                                    style = MaterialTheme.typography.labelMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    maxLines = 1
                                 )
                             }
-                            Text(
-                                text = label,
-                                style = MaterialTheme.typography.labelSmall,
-                                fontWeight = FontWeight.Bold,
-                                maxLines = 1
-                            )
                         }
                     }
                 }
             }
         }
-        // Bento KPI Summary Row
+        // 3. Unified Translucent Metrics Strip (hairline vertical dividers)
         item {
             Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(24.dp))
+                    .background(glassFill)
+                    .border(1.dp, glassBorder, RoundedCornerShape(24.dp))
+                    .padding(vertical = 14.dp),
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Card(
-                    modifier = Modifier.weight(1f),
-                    shape = RoundedCornerShape(22.dp),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
-                ) {
-                    Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(
-                            text = "${suppliers.size}",
-                            style = MaterialTheme.typography.titleLarge,
-                            color = MaterialTheme.colorScheme.primary
-                        )
-                        Text(
-                            text = if (te) "సరఫరాదారులు" else "Suppliers",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                listOf(
+                    Triple("${suppliers.size}", if (te) "సరఫరాదారులు" else "Suppliers", MaterialTheme.colorScheme.onSurface),
+                    Triple("${bookings.size}", if (te) "బుకింగ్‌లు" else "Bookings", AuroraCyan),
+                    Triple("${reports.size}", if (te) "నివేదికలు" else "Reports", AuroraEmerald)
+                ).forEachIndexed { idx, (value, label, valueColor) ->
+                    if (idx > 0) {
+                        Box(
+                            modifier = Modifier
+                                .width(1.dp)
+                                .height(32.dp)
+                                .background(glassBorder)
                         )
                     }
-                }
-                Card(
-                    modifier = Modifier.weight(1f),
-                    shape = RoundedCornerShape(22.dp),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
-                ) {
-                    Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Column(
+                        modifier = Modifier.weight(1f),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(2.dp)
+                    ) {
                         Text(
-                            text = "${bookings.size}",
+                            text = value,
                             style = MaterialTheme.typography.titleLarge,
-                            color = MaterialTheme.colorScheme.primary
+                            color = valueColor,
+                            fontWeight = FontWeight.ExtraBold
                         )
                         Text(
-                            text = if (te) "బుకింగ్‌లు" else "Bookings",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                }
-                Card(
-                    modifier = Modifier.weight(1f),
-                    shape = RoundedCornerShape(22.dp),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
-                ) {
-                    Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(
-                            text = "${reports.size}",
-                            style = MaterialTheme.typography.titleLarge,
-                            color = MaterialTheme.colorScheme.primary
-                        )
-                        Text(
-                            text = if (te) "నివేదికలు" else "Reports",
+                            text = label,
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -576,73 +709,138 @@ private fun HomeScreen(
                 }
             }
         }
+        // 4. Smarter Active Locality with live glowing dot + horizontal supply bar
         if (activeLocality != null) {
             item {
-                Card(
-                    shape = RoundedCornerShape(24.dp),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
-                ) {
-                    Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text(
-                            text = if (te) "ప్రస్తుత ప్రాంతం · నమూనా డేటా" else "Active Locality · Sample Data",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.primary
-                        )
-                        Text(
-                            text = if (te) activeLocality.nameTe else activeLocality.nameEn,
-                            style = MaterialTheme.typography.titleMedium
-                        )
-                        Text(
-                            text = "Status: ${activeLocality.waterStatus.uppercase()} · Demand: ${activeLocality.demandLevel} · ${activeLocality.dailySupplyHours} hrs/day",
-                            style = MaterialTheme.typography.bodySmall
-                        )
-                        Text(
-                            text = "Suppliers nearby: ${suppliers.count { it.serviceLocalityIdsCsv.contains(activeLocality.id) }} · Reports: ${reports.count { it.localityId == activeLocality.id }}",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
+                val dotColor = when (activeLocality.waterStatus) {
+                    "critical" -> StatusCoral
+                    "limited" -> StatusAmber
+                    else -> StatusEmerald
                 }
-            }
-        }
-        item {
-            Text(
-                text = if (te) "ప్రాంతాన్ని ఎంచుకోండి" else "Select Vizag Locality",
-                style = MaterialTheme.typography.labelMedium
-            )
-        }
-        items(localities, key = { it.id }) { loc ->
-            Card(
-                colors = CardDefaults.cardColors(
-                    containerColor = if (loc.id == activeLocality?.id)
-                        MaterialTheme.colorScheme.surfaceVariant
-                    else MaterialTheme.colorScheme.surface
-                ),
-                onClick = { onSelectLocality(loc.id) }
-            ) {
-                Row(
+                val supplyFraction = (activeLocality.dailySupplyHours / 8.0).coerceIn(0.08, 1.0).toFloat()
+                Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(14.dp),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    verticalAlignment = Alignment.CenterVertically
+                        .clip(RoundedCornerShape(24.dp))
+                        .background(glassFill)
+                        .border(1.dp, dotColor.copy(alpha = 0.35f), RoundedCornerShape(24.dp))
+                        .padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    val statusDot = when (loc.waterStatus) {
-                        "critical" -> Color(0xFFB91C1C)
-                        "limited" -> Color(0xFFB45309)
-                        else -> Color(0xFF0F766E)
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .size(9.dp)
+                                    .shadow(8.dp, CircleShape, ambientColor = dotColor, spotColor = dotColor)
+                                    .clip(CircleShape)
+                                    .background(dotColor)
+                            )
+                            Text(
+                                text = if (te) "ప్రస్తుత ప్రాంతం" else "Active Locality",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        Text(
+                            text = activeLocality.waterStatus.uppercase(),
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = dotColor
+                        )
+                    }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.Bottom
+                    ) {
+                        Text(
+                            text = if (te) activeLocality.nameTe else activeLocality.nameEn,
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Text(
+                            text = "${activeLocality.dailySupplyHours} hrs / 8 hrs",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
                     }
                     Box(
                         modifier = Modifier
-                            .size(10.dp)
+                            .fillMaxWidth()
+                            .height(6.dp)
+                            .clip(RoundedCornerShape(50))
+                            .background(MaterialTheme.colorScheme.outlineVariant)
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxHeight()
+                                .fillMaxWidth(supplyFraction)
+                                .clip(RoundedCornerShape(50))
+                                .background(dotColor)
+                        )
+                    }
+                    Text(
+                        text = "${suppliers.count { it.serviceLocalityIdsCsv.contains(activeLocality.id) }} suppliers · ${reports.count { it.localityId == activeLocality.id }} reports · ${activeLocality.demandLevel} demand",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+        }
+        // 5. Sleek Compact Locality Glass Cards
+        item {
+            Text(
+                text = if (te) "ప్రాంతాన్ని ఎంచుకోండి" else "Select Vizag Locality",
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+        items(localities, key = { it.id }) { loc ->
+            val statusDot = when (loc.waterStatus) {
+                "critical" -> StatusCoral
+                "limited" -> StatusAmber
+                else -> StatusEmerald
+            }
+            val selected = loc.id == activeLocality?.id
+            val frac = (loc.dailySupplyHours / 8.0).coerceIn(0.08, 1.0).toFloat()
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(22.dp))
+                    .background(if (selected) statusDot.copy(alpha = 0.09f) else glassFill)
+                    .border(
+                        1.dp,
+                        if (selected) statusDot.copy(alpha = 0.45f) else glassBorder,
+                        RoundedCornerShape(22.dp)
+                    )
+                    .clickable { onSelectLocality(loc.id) }
+                    .padding(horizontal = 14.dp, vertical = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(9.dp)
+                            .shadow(6.dp, CircleShape, ambientColor = statusDot, spotColor = statusDot)
                             .clip(CircleShape)
                             .background(statusDot)
                     )
                     Column(modifier = Modifier.weight(1f)) {
                         Text(if (te) loc.nameTe else loc.nameEn, fontWeight = FontWeight.Bold)
                         Text(
-                            "Ward ${loc.wardNumber} · ${loc.dailySupplyHours}h/day · ${loc.recordSource}",
+                            "Ward ${loc.wardNumber} · ${loc.dailySupplyHours}h / 8h",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -654,9 +852,23 @@ private fun HomeScreen(
                         color = statusDot
                     )
                 }
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(4.dp)
+                        .clip(RoundedCornerShape(50))
+                        .background(MaterialTheme.colorScheme.outlineVariant)
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxHeight()
+                            .fillMaxWidth(frac)
+                            .clip(RoundedCornerShape(50))
+                            .background(statusDot)
+                    )
+                }
             }
         }
-        item { Spacer(Modifier.height(12.dp)) }
     }
 }
 
@@ -1021,7 +1233,7 @@ private fun BookingScreen(
                 }
             }
         }
-        item { Spacer(Modifier.height(12.dp)) }
+        item { Spacer(Modifier.height(112.dp)) }
     }
 }
 
@@ -1176,7 +1388,7 @@ private fun CommunitiesScreen(
                 }
             }
         }
-        item { Spacer(Modifier.height(12.dp)) }
+        item { Spacer(Modifier.height(112.dp)) }
     }
 }
 
@@ -1247,7 +1459,7 @@ private fun IntelAndMapListScreen(
                 }
             }
         }
-        item { Spacer(Modifier.height(12.dp)) }
+        item { Spacer(Modifier.height(112.dp)) }
     }
 }
 
@@ -1609,6 +1821,6 @@ private fun MoreScreen(
                 )
             }
         }
-        item { Spacer(Modifier.height(16.dp)) }
+        item { Spacer(Modifier.height(112.dp)) }
     }
 }

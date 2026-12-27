@@ -1,4 +1,4 @@
-# Vizag Aqua — Architecture (V3 Liquid-Glass + Local-First)
+# Vizag Aqua — Architecture (Obsidian Liquid-Glass + Local-First)
 
 ## Core Principles
 
@@ -34,7 +34,7 @@ src/
 ├── components/
 │   ├── ui/GlassPrimitives.tsx           # GlassCard, BentoGrid, GlassStatusChip, GlassProgress,
 │   │                                    # GlassSearchBar, GlassServiceCard, GlassModalSheet
-│   ├── AppShell.tsx                     # Frosted top bar, mobile floating dock, bottom APK/demo footer
+│   ├── AppShell.tsx                     # Ambient aurora orbs, translucent top bar, floating pill dock, bottom clearance
 │   ├── OfflineIndicator.tsx             # Offline connectivity notice
 │   ├── PWAInstallButton.tsx             # Direct ./vizag-aqua.apk HEAD check + download
 │   ├── common/
@@ -42,19 +42,19 @@ src/
 │   │   ├── TermsModal.tsx               # EN/TE Terms, dynamic pricing, fulfillment & copyright modal
 │   │   └── AnimatedSplash.tsx           # Floating logo + concentric water ripple launch intro
 │   ├── chatbot/
-│   │   └── AquaBuddyWidget.tsx          # Compact 48px icon-only mascot launcher & glass chat drawer
-│   ├── resident/                        # Discover Bento Home, Booking (Pickup/B2B/Partner),
+│   │   └── AquaBuddyWidget.tsx          # Compact 46px circular liquid-glass bot pinned above dock & glass drawer
+│   ├── resident/                        # Obsidian mesh-glass Hero, asymmetrical Bento Home, Booking (Pickup/B2B/Partner),
 │   │                                    # B2BMarketplace, Suppliers, Reports, Alerts, My Aqua
-│   ├── weather/                         # WeatherCompactCard, AquaWeatherView, WeatherIcon
+│   ├── weather/                         # Neutral-glass Bento WeatherCompactCard, AquaWeatherView, WeatherIcon
 │   ├── awareness/                       # Aqua Awareness Hub, home guides, RWH calculator, quizzes, challenges
 │   ├── communities/                     # Colony/Apartment/Ward communities & tanker splitter
 │   ├── supplier/                        # Registration, vehicles, pricing, queue, reviews
-│   ├── admin/                           # Local demo admin console & Recharts analytics
+│   ├── admin/                           # Local admin console & Recharts analytics
 │   ├── intelligence/                    # Water status, TDS/pH quality, conservation
 │   └── map/                             # Leaflet + OpenStreetMap with Map/List toggle
 ├── App.tsx                              # Central state container wired to IndexedDB & theme cycling
 ├── main.tsx                             # Entry point + SW registration
-└── index.css                            # Tailwind v4 + V3 liquid-glass tokens & @supports fallbacks
+└── index.css                            # Tailwind v4, obsidian #050507, aurora orbs, frosted glass & spring motion
 ```
 
 ## Android Module Structure (`android-kotlin/`)
@@ -82,12 +82,12 @@ app/src/main/
     ├── work/
     │   └── LocalMaintenanceWorker.kt    # WorkManager deferred local checks
     └── ui/
-        ├── Theme.kt                     # V3 tokens (#071B35, #087CA7, #19C7D8, #E7F8FA, #F4FAFC)
+        ├── Theme.kt                     # Obsidian #050507, neutral glass borders/highlights, aurora & status tokens
         ├── AnimatedSplashScreen.kt      # Animated logo + concentric ripple + title splash intro
-        ├── AquaBuddyOverlay.kt          # Compact 48dp icon-only mascot FAB & ModalBottomSheet chat
-        ├── VizagAquaScreens.kt          # 5-area shell, 3-mode Booking, Terms/Copyright dialog & Prototype footer
-        ├── WeatherScreen.kt             # CompactWeatherRow & full Weather/Rain/Alerts screen
-        └── AwarenessScreen.kt           # Native Aqua Awareness screens & RWH calculator
+        ├── AquaBuddyOverlay.kt          # Compact 46dp circular liquid-glass FAB & ModalBottomSheet chat
+        ├── VizagAquaScreens.kt          # AuroraAmbientBackground, FloatingLiquidDock, Bento Home, 112dp clearance
+        ├── WeatherScreen.kt             # Neutral-glass CompactWeatherRow & full Weather/Rain/Alerts screen
+        └── AwarenessScreens.kt          # Native Aqua Awareness screens & RWH calculator
 ```
 
 ## GitHub Pages & PWA Configuration

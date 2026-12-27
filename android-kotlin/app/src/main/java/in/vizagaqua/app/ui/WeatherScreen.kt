@@ -81,29 +81,31 @@ fun CompactWeatherRow(
     val snap = state.data
     Card(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(22.dp),
+        shape = RoundedCornerShape(24.dp),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.72f)
+        ),
         onClick = onOpenWeather
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 14.dp, vertical = 12.dp),
+                .padding(horizontal = 16.dp, vertical = 14.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Box(
                 modifier = Modifier
-                    .clip(RoundedCornerShape(14.dp))
-                    .background(Brush.linearGradient(listOf(DeepOceanNavy, OceanBlue)))
-                    .padding(10.dp),
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(AuroraCyan.copy(alpha = 0.14f))
+                    .padding(11.dp),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
                     imageVector = snap?.let { iconForWmo(it.current.weatherCode) } ?: Icons.Filled.CloudQueue,
                     contentDescription = null,
-                    tint = AquaCyan
+                    tint = AuroraCyan
                 )
             }
             Column(modifier = Modifier.weight(1f)) {
@@ -527,6 +529,6 @@ fun WeatherScreen(
                 }
             }
         }
-        item { Spacer(Modifier.height(16.dp)) }
+        item { Spacer(Modifier.height(112.dp)) }
     }
 }

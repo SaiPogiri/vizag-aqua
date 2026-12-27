@@ -97,33 +97,33 @@ export const AquaBuddyWidget: React.FC<AquaBuddyWidgetProps> = ({ context, onNav
 
   return (
     <>
-      {/* Compact Icon-Only Floating Mascot Launcher */}
+      {/* Compact 46px Liquid-Glass Icon-Only Launcher positioned cleanly above Floating Dock */}
       {!open && (
         <button
           type="button"
           onClick={() => setOpen(true)}
           aria-label={te ? 'ఆక్వా బడ్డీ చాట్‌బాట్ తెరవండి' : 'Open Aqua Buddy chatbot'}
           title={te ? 'ఆక్వా బడ్డీ' : 'Aqua Buddy'}
-          className="va-glow-pulse fixed bottom-24 right-4 z-40 grid h-12 w-12 place-items-center overflow-hidden rounded-full border border-[#19C7D8]/55 bg-black/80 p-0.5 text-white shadow-[0_8px_28px_rgba(7,27,53,0.45),0_0_14px_rgba(25,199,216,0.28)] backdrop-blur-xl transition-transform duration-200 hover:scale-105 hover:border-[#19C7D8]/90 active:scale-95 lg:bottom-6 lg:right-6 cursor-pointer"
+          className="va-glow-pulse va-press fixed bottom-[94px] right-4 z-40 grid h-[46px] w-[46px] place-items-center overflow-hidden rounded-full border border-white/20 bg-black/65 p-0.5 text-white backdrop-blur-2xl hover:scale-105 hover:border-[#00F0FF]/60 lg:bottom-6 lg:right-6 cursor-pointer"
         >
           <img
             src={`${import.meta.env.BASE_URL}aqua-buddy.png`}
             alt="Aqua Buddy"
-            className="h-10 w-10 rounded-full object-cover"
+            className="h-[38px] w-[38px] rounded-full object-cover"
           />
         </button>
       )}
 
-      {/* Glass Chat Drawer */}
+      {/* Obsidian Liquid-Glass Chat Drawer */}
       {open && (
         <div
           role="dialog"
           aria-modal="false"
           aria-label="Aqua Buddy open-source chatbot"
-          className="va-glass-strong fixed inset-x-3 bottom-20 z-50 flex h-[70vh] max-h-[560px] flex-col overflow-hidden rounded-[2rem] border border-[#19C7D8]/30 shadow-2xl sm:left-auto sm:right-6 sm:w-[380px] lg:bottom-6"
+          className="va-glass-strong va-sheet-enter fixed inset-x-3 bottom-[92px] z-50 flex h-[68vh] max-h-[560px] flex-col overflow-hidden rounded-[28px] border border-white/15 shadow-2xl sm:left-auto sm:right-6 sm:w-[380px] lg:bottom-6"
         >
-          {/* Header with animated Aqua Buddy avatar */}
-          <div className="flex items-center justify-between gap-3 bg-gradient-to-r from-[#071B35] via-[#08557F] to-[#087CA7] px-4 py-3 text-white">
+          {/* Sleek Neutral Glass Header */}
+          <div className="flex items-center justify-between gap-3 border-b border-black/[0.08] bg-black/[0.03] px-4 py-3 dark:border-white/10 dark:bg-white/[0.04]">
             <div className="flex items-center gap-3">
               <div className="relative">
                 <img
@@ -134,11 +134,11 @@ export const AquaBuddyWidget: React.FC<AquaBuddyWidgetProps> = ({ context, onNav
                 <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-[#071B35] bg-[#19C7D8]" />
               </div>
               <div className="leading-tight">
-                <div className="flex items-center gap-1.5 text-sm font-extrabold">
+                <div className="flex items-center gap-1.5 text-sm font-extrabold text-[#101828] dark:text-[#f4f4f7]">
                   <span>Aqua Buddy</span>
-                  <Sparkles className="h-3.5 w-3.5 text-[#7de6f0]" />
+                  <Sparkles className="h-3.5 w-3.5 text-[#087CA7] dark:text-[#00F0FF]" />
                 </div>
-                <div className="text-[10px] text-[#d2fbff]">
+                <div className="text-[10px] text-[#667085] dark:text-[#9a9aa6]">
                   {te ? 'ఓపెన్-సోర్స్ · 100% ఆఫ్‌లైన్ · API కీ లేదు' : 'Open-source · Offline · Zero API keys'}
                 </div>
               </div>
@@ -149,7 +149,7 @@ export const AquaBuddyWidget: React.FC<AquaBuddyWidgetProps> = ({ context, onNav
                 type="button"
                 onClick={handleClear}
                 aria-label="Clear chat"
-                className="rounded-xl p-2 text-white/80 hover:bg-white/15 hover:text-white cursor-pointer"
+                className="rounded-xl p-2 text-[#667085] hover:bg-black/5 hover:text-[#101828] dark:text-[#a1a1aa] dark:hover:bg-white/10 dark:hover:text-white cursor-pointer"
               >
                 <Trash2 className="h-4 w-4" />
               </button>
@@ -157,7 +157,7 @@ export const AquaBuddyWidget: React.FC<AquaBuddyWidgetProps> = ({ context, onNav
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close Aqua Buddy"
-                className="rounded-xl p-2 text-white/80 hover:bg-white/15 hover:text-white cursor-pointer"
+                className="rounded-xl p-2 text-[#667085] hover:bg-black/5 hover:text-[#101828] dark:text-[#a1a1aa] dark:hover:bg-white/10 dark:hover:text-white cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -234,20 +234,20 @@ export const AquaBuddyWidget: React.FC<AquaBuddyWidgetProps> = ({ context, onNav
               e.preventDefault();
               sendMessage(input);
             }}
-            className="flex items-center gap-2 border-t border-[#087CA7]/10 bg-white/75 p-3 dark:border-white/10 dark:bg-[#071B35]/80"
+            className="flex items-center gap-2 border-t border-black/[0.08] bg-black/[0.02] p-3 dark:border-white/10 dark:bg-white/[0.03]"
           >
             <input
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder={te ? 'ప్రశ్న అడగండి (ఉదా: క్యాన్ ధర, వర్షం)...' : 'Ask about prices, rain, RWH, leaks…'}
-              className="min-h-[40px] flex-1 rounded-2xl border border-[#087CA7]/20 bg-white px-3.5 text-xs text-[#142D40] focus:border-[#087CA7] focus:outline-none dark:border-white/15 dark:bg-white/5 dark:text-[#eef7fb]"
+              className="min-h-[40px] flex-1 rounded-full border border-black/10 bg-white/80 px-4 text-xs text-[#101828] focus:border-[#087CA7] focus:outline-none dark:border-white/15 dark:bg-white/[0.06] dark:text-[#f4f4f7] dark:focus:border-[#00F0FF]"
             />
             <button
               type="submit"
               disabled={!input.trim()}
               aria-label="Send message"
-              className="va-gradient-cta grid h-10 w-10 shrink-0 place-items-center rounded-2xl text-white disabled:opacity-45 cursor-pointer"
+              className="va-press grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#101828] text-white disabled:opacity-45 dark:bg-white dark:text-[#050507] cursor-pointer"
             >
               <Send className="h-4 w-4" />
             </button>

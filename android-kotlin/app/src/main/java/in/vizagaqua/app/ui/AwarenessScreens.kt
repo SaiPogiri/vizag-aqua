@@ -152,7 +152,7 @@ private fun AwarenessOverview(
                 }
             }
         }
-        item { Spacer(Modifier.height(12.dp)) }
+        item { Spacer(Modifier.height(112.dp)) }
     }
 }
 
@@ -201,7 +201,7 @@ private fun HomeGuidesSection(
                 }
             }
         }
-        item { Spacer(Modifier.height(12.dp)) }
+        item { Spacer(Modifier.height(112.dp)) }
     }
 }
 
@@ -265,7 +265,7 @@ private fun RwhSection(te: Boolean, dataset: AwarenessDataset) {
                 }
             }
         }
-        item { Spacer(Modifier.height(12.dp)) }
+        item { Spacer(Modifier.height(112.dp)) }
     }
 }
 
@@ -350,7 +350,7 @@ private fun LearningQuizSection(
                 }
             }
         }
-        item { Spacer(Modifier.height(12.dp)) }
+        item { Spacer(Modifier.height(112.dp)) }
     }
 }
 
@@ -413,7 +413,7 @@ private fun ChallengesSection(
                 }
             }
         }
-        item { Spacer(Modifier.height(12.dp)) }
+        item { Spacer(Modifier.height(112.dp)) }
     }
 }
 
@@ -447,6 +447,6 @@ private fun VizagKnowledgeSection(te: Boolean, dataset: AwarenessDataset) {
                 }
             }
         }
-        item { Spacer(Modifier.height(12.dp)) }
+        item { Spacer(Modifier.height(112.dp)) }
     }
 }

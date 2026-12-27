@@ -89,12 +89,12 @@ fun AquaBuddyFab(
 
     Box(
         modifier = modifier
-            .size(48.dp)
-            .offset(y = (dy * 0.5f).dp)
-            .shadow(10.dp, CircleShape)
+            .size(46.dp)
+            .offset(y = (dy * 0.45f).dp)
+            .shadow(14.dp, CircleShape, ambientColor = AuroraCyan.copy(alpha = 0.25f), spotColor = Color.Black)
             .clip(CircleShape)
-            .background(Color.Black.copy(alpha = 0.82f))
-            .border(1.5.dp, AquaCyan.copy(alpha = 0.65f), CircleShape)
+            .background(Color(0xB80A0A10))
+            .border(1.dp, Color.White.copy(alpha = 0.22f), CircleShape)
             .clickable(onClick = onClick)
             .padding(3.dp),
         contentAlignment = Alignment.Center
@@ -104,7 +104,7 @@ fun AquaBuddyFab(
             contentDescription = if (te) "ఆక్వా బడ్డీ" else "Aqua Buddy",
             contentScale = ContentScale.Crop,
             modifier = Modifier
-                .size(42.dp)
+                .size(38.dp)
                 .clip(CircleShape)
         )
     }
@@ -157,11 +157,11 @@ fun AquaBuddySheet(
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
     ) {
         Column(modifier = Modifier.fillMaxWidth().padding(bottom = 18.dp)) {
-            // Header
+            // Sleek Obsidian Glass Header
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(Brush.horizontalGradient(listOf(DeepOceanNavy, OceanBlue)))
+                    .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f))
                     .padding(horizontal = 16.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -170,27 +170,39 @@ fun AquaBuddySheet(
                     contentDescription = "Aqua Buddy",
                     contentScale = ContentScale.Crop,
                     modifier = Modifier
-                        .size(42.dp)
-                        .clip(RoundedCornerShape(14.dp))
-                        .border(1.dp, AquaCyan, RoundedCornerShape(14.dp))
+                        .size(40.dp)
+                        .clip(CircleShape)
+                        .border(1.dp, AuroraCyan.copy(alpha = 0.5f), CircleShape)
                 )
                 Spacer(Modifier.width(10.dp))
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("Aqua Buddy", fontWeight = FontWeight.ExtraBold, color = Color.White)
+                    Text(
+                        "Aqua Buddy",
+                        fontWeight = FontWeight.ExtraBold,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
                     Text(
                         if (te) "ఓపెన్-సోర్స్ · 100% ఆఫ్‌లైన్" else "Open-source · Offline · Zero API keys",
                         style = MaterialTheme.typography.labelSmall,
-                        color = LightAqua
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
                 IconButton(onClick = {
                     messages.clear()
                     messages.add(replyAquaBuddy("hello", te, localities, suppliers, weatherState))
                 }) {
-                    Icon(Icons.Filled.DeleteOutline, contentDescription = "Clear", tint = Color.White)
+                    Icon(
+                        Icons.Filled.DeleteOutline,
+                        contentDescription = "Clear",
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
                 }
                 IconButton(onClick = onDismiss) {
-                    Icon(Icons.Filled.Close, contentDescription = "Close", tint = Color.White)
+                    Icon(
+                        Icons.Filled.Close,
+                        contentDescription = "Close",
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
                 }
             }
 
@@ -294,13 +306,17 @@ fun AquaBuddySheet(
                 )
                 Box(
                     modifier = Modifier
-                        .size(48.dp)
-                        .clip(RoundedCornerShape(16.dp))
-                        .background(Brush.linearGradient(listOf(DeepOceanNavy, OceanBlue)))
+                        .size(46.dp)
+                        .clip(CircleShape)
+                        .background(MaterialTheme.colorScheme.primary)
                         .clickable { send(input) },
                     contentAlignment = Alignment.Center
                 ) {
-                    Icon(Icons.Filled.Send, contentDescription = "Send", tint = Color.White)
+                    Icon(
+                        Icons.Filled.Send,
+                        contentDescription = "Send",
+                        tint = MaterialTheme.colorScheme.onPrimary
+                    )
                 }
             }
         }
