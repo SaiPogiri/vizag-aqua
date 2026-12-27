@@ -1,17 +1,17 @@
-# Vizag Aqua — Terms & Conditions, Pricing Policy & Copyright Notice
+# AquaV — Terms & Conditions, Pricing Policy & Copyright Notice
 
 **Effective Date:** December 2026  
-**Platform:** Vizag Aqua (Web PWA & Native Kotlin Android App)  
-**Copyright:** © 2026 Vizag Aqua. All rights reserved.
+**Platform:** AquaV (formerly Vizag Aqua — Web PWA & Native Kotlin Android App)  
+**Copyright:** © 2026 AquaV. All rights reserved.
 
 ---
 
 ## 1. Platform Overview & Prototype Status
 
-Vizag Aqua is a local-first, civic-tech water services and conservation platform for **Visakhapatnam, Andhra Pradesh**.  
+AquaV is a local-first, civic-tech water services and conservation platform for **Visakhapatnam, Andhra Pradesh**.  
 The current public release operates as a **local-first prototype preview**:
 
-- Records created on the app (bookings, bulk quotes, partner submissions, community posts, reports, and learning progress) are stored **exclusively on your device** (`IndexedDB` + `localStorage` on Web; `Room` + `DataStore` on Android).
+- Records created on the app (bookings, subscriptions, delivery proofs, sump/tanker ledger, ward pulse reports, bulk quotes, partner submissions, community posts, reports, and learning progress) are stored **exclusively on your device** (`IndexedDB` + `localStorage` on Web; `Room` + `DataStore` + `SharedPreferences` on Android).
 - No online financial payment is charged and no server-side order dispatch occurs during this preview stage.
 
 ## 2. Dynamic Pricing & Terms of Supply
@@ -40,10 +40,10 @@ The current public release operates as a **local-first prototype preview**:
 
 ## 6. Intellectual Property & Copyright
 
-- **© 2026 Vizag Aqua. All rights reserved.**
-- The Vizag Aqua name, logo, Aqua Buddy mascot artwork, custom UI layouts, documentation, and original code are protected under applicable copyright laws.
+- **© 2026 AquaV. All rights reserved.**
+- The AquaV name, logo, Aqua Buddy mascot artwork, custom UI layouts, documentation, and original code are protected under applicable copyright laws.
 - Third-party open data and libraries remain subject to their respective licenses (including **OpenStreetMap** © contributors under ODbL, **Open-Meteo** weather data, and open-source UI libraries).
 
 ## 7. Updates to Terms
 
-Vizag Aqua may update these Terms & Conditions, pricing guidelines, and platform policies as features transition from prototype preview to full commercial launch.
+AquaV may update these Terms & Conditions, pricing guidelines, and platform policies as features transition from prototype preview to full commercial launch.

@@ -74,4 +74,4 @@ npm run build    # Static GitHub Pages bundle in dist/
 
 ---
 
-© 2026 Vizag Aqua. All rights reserved. Prices shown are indicative and may vary on demand.
+© 2026 AquaV. All rights reserved. Prices shown are indicative and may vary on demand.

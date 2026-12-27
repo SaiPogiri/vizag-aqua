@@ -19,6 +19,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -86,6 +87,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import `in`.vizagaqua.app.R
+import `in`.vizagaqua.app.data.AndroidMarketplaceState
 import `in`.vizagaqua.app.data.AppPrefs
 import `in`.vizagaqua.app.data.BookingEntity
 import `in`.vizagaqua.app.data.CommunityEntity
@@ -97,10 +99,12 @@ import `in`.vizagaqua.app.data.AwarenessProgress
 import `in`.vizagaqua.app.data.NotificationEntity
 import `in`.vizagaqua.app.data.ProductEntity
 import `in`.vizagaqua.app.data.SupplierEntity
+import `in`.vizagaqua.app.data.WardPulseModel
 import `in`.vizagaqua.app.data.WaterQualityEntity
 import `in`.vizagaqua.app.data.WaterReportEntity
 import `in`.vizagaqua.app.data.WeatherLoadState
 import `in`.vizagaqua.app.data.WeatherLocationModel
+import `in`.vizagaqua.app.data.supplierQualityFor
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -134,6 +138,8 @@ fun VizagAquaApp(
     weatherLocation: WeatherLocationModel,
     weatherState: WeatherLoadState,
     weatherLoading: Boolean,
+    marketplaceState: AndroidMarketplaceState,
+    onUpdateMarketplace: ((AndroidMarketplaceState) -> AndroidMarketplaceState) -> Unit,
     onSelectWeatherLocation: (WeatherLocationModel) -> Unit,
     onRefreshWeather: () -> Unit,
     onSaveAwarenessProgress: (AwarenessProgress) -> Unit,
@@ -261,21 +267,43 @@ fun VizagAquaApp(
                         selectedTab = 4
                     },
                     onSelectLocality = onSelectLocality,
-                    onNavigate = { selectedTab = it }
+                    onNavigate = { selectedTab = it },
+                    wardReports = marketplaceState.wardReports,
+                    onSubmitWardReport = { key, name, st ->
+                        onUpdateMarketplace { prev ->
+                            prev.copy(
+                                wardReports = (listOf(
+                                    WardPulseModel("WP-${System.currentTimeMillis()}", key, name, st, System.currentTimeMillis())
+                                ) + prev.wardReports).take(24)
+                            )
+                        }
+                    }
                 )
                 1 -> BookingScreen(
                     te = te,
                     localities = localities,
                     activeLocality = activeLocality,
+                    suppliers = suppliers,
                     products = products,
                     bookings = bookings,
+                    marketplaceState = marketplaceState,
+                    onUpdateMarketplace = onUpdateMarketplace,
                     onCreateBooking = onCreateBooking,
-                    onCancelBooking = { onUpdateBookingStatus(it, "cancelled") }
+                    onCancelBooking = { onUpdateBookingStatus(it, "cancelled") },
+                    onCompleteWithProof = { b, proof ->
+                        onUpdateMarketplace { prev ->
+                            prev.copy(proofs = prev.proofs + (b.id to proof))
+                        }
+                        onUpdateBookingStatus(b, "completed")
+                    }
                 )
                 2 -> CommunitiesScreen(
                     te = te,
                     communities = communities,
                     posts = posts,
+                    marketplaceState = marketplaceState,
+                    onUpdateMarketplace = onUpdateMarketplace,
+                    onBookTanker = { selectedTab = 1 },
                     onToggleJoin = onToggleJoinCommunity,
                     onCreatePost = onCreatePost,
                     onFlagPost = onFlagPost
@@ -527,7 +555,9 @@ private fun HomeScreen(
     onRefreshWeather: () -> Unit,
     onOpenWeather: () -> Unit,
     onSelectLocality: (String) -> Unit,
-    onNavigate: (Int) -> Unit
+    onNavigate: (Int) -> Unit,
+    wardReports: List<WardPulseModel> = emptyList(),
+    onSubmitWardReport: (String, String, String) -> Unit = { _, _, _ -> }
 ) {
     val glassFill = MaterialTheme.colorScheme.surface.copy(alpha = 0.62f)
     val glassBorder = MaterialTheme.colorScheme.outlineVariant
@@ -803,6 +833,14 @@ private fun HomeScreen(
                 }
             }
         }
+        // 4b. Hyperlocal Ward Status & GVMC Civic Fallback (1800 425 0009)
+        item {
+            WardPulseAndGvmcSection(
+                te = te,
+                reports = wardReports,
+                onSubmitReport = onSubmitWardReport
+            )
+        }
         // 5. Sleek Compact Locality Glass Cards
         item {
             Text(
@@ -889,13 +927,18 @@ private fun BookingScreen(
     te: Boolean,
     localities: List<LocalityEntity>,
     activeLocality: LocalityEntity?,
+    suppliers: List<SupplierEntity>,
     products: List<ProductEntity>,
     bookings: List<BookingEntity>,
+    marketplaceState: AndroidMarketplaceState,
+    onUpdateMarketplace: ((AndroidMarketplaceState) -> AndroidMarketplaceState) -> Unit,
     onCreateBooking: (BookingEntity) -> Unit,
-    onCancelBooking: (BookingEntity) -> Unit
+    onCancelBooking: (BookingEntity) -> Unit,
+    onCompleteWithProof: (BookingEntity, `in`.vizagaqua.app.data.DeliveryProofModel) -> Unit
 ) {
     val activeProducts = products.filter { it.active }
-    var hubTab by remember { mutableIntStateOf(0) } // 0=Pickup/Tankers, 1=B2B/Gated, 2=Partner
+    var hubTab by remember { mutableIntStateOf(0) } // 0=Pickup/Tankers, 1=B2B/Gated, 2=Partner, 3=Subscriptions
+    var proofBooking by remember { mutableStateOf<BookingEntity?>(null) }
     var selectedProduct by remember(activeProducts) { mutableStateOf(activeProducts.firstOrNull()) }
     var qty by remember { mutableIntStateOf(1) }
     var address by remember { mutableStateOf("") }
@@ -935,24 +978,53 @@ private fun BookingScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item { Spacer(Modifier.height(4.dp)) }
-        // 3-Mode Marketplace Switch
+        // 4-Mode Marketplace Switch (horizontally scrollable for compact phones)
         item {
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState()),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 listOf(
                     0 to (if (te) "పికప్ / ట్యాంకర్" else "Pickup / Tanker"),
+                    3 to (if (te) "సబ్‌స్క్రిప్షన్లు" else "Subscriptions"),
                     1 to (if (te) "B2B / గేటెడ్" else "B2B / Gated"),
                     2 to (if (te) "పార్ట్‌నర్" else "Partner")
                 ).forEach { (idx, label) ->
                     FilterChip(
-                        modifier = Modifier.weight(1f),
                         selected = hubTab == idx,
                         onClick = { hubTab = idx; feedback = null },
                         label = { Text(label, maxLines = 1, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold) }
                     )
                 }
+            }
+        }
+
+        if (hubTab == 3) {
+            item {
+                SubscriptionsTabSection(
+                    te = te,
+                    suppliers = suppliers,
+                    plans = marketplaceState.plans,
+                    subscriptions = marketplaceState.subscriptions,
+                    onPublishPlan = { plan ->
+                        onUpdateMarketplace { prev -> prev.copy(plans = listOf(plan) + prev.plans) }
+                    },
+                    onCreateSubscription = { sub ->
+                        onUpdateMarketplace { prev -> prev.copy(subscriptions = listOf(sub) + prev.subscriptions) }
+                    },
+                    onUpdateSubscription = { id, updater ->
+                        onUpdateMarketplace { prev ->
+                            prev.copy(subscriptions = prev.subscriptions.map { if (it.id == id) updater(it) else it })
+                        }
+                    },
+                    onCancelSubscription = { id ->
+                        onUpdateMarketplace { prev ->
+                            prev.copy(subscriptions = prev.subscriptions.filterNot { it.id == id })
+                        }
+                    }
+                )
             }
         }
 
@@ -1237,15 +1309,41 @@ private fun BookingScreen(
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
-                    if (b.status == "pending") {
-                        TextButton(onClick = { onCancelBooking(b) }) {
-                            Text(if (te) "రద్దు చేయండి" else "Cancel Booking")
+                    val proof = marketplaceState.proofs[b.id]
+                    if (proof?.verified == true) {
+                        Text(
+                            "✓ OTP Verified (${proof.otpCode})",
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = StatusEmerald
+                        )
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        if (b.status in listOf("pending", "accepted", "preparing", "out_for_delivery")) {
+                            TextButton(onClick = { proofBooking = b }) {
+                                Text(if (te) "OTP ధృవీకరణ" else "Verify Delivery (OTP)", color = AuroraCyan)
+                            }
+                        }
+                        if (b.status == "pending") {
+                            TextButton(onClick = { onCancelBooking(b) }) {
+                                Text(if (te) "రద్దు చేయండి" else "Cancel Booking")
+                            }
                         }
                     }
                 }
             }
         }
         item { Spacer(Modifier.height(112.dp)) }
+    }
+
+    proofBooking?.let { target ->
+        DeliveryProofDialog(
+            bookingId = target.id,
+            address = target.address,
+            existing = marketplaceState.proofs[target.id],
+            onConfirm = { proof -> onCompleteWithProof(target, proof) },
+            onDismiss = { proofBooking = null }
+        )
     }
 }
 
@@ -1254,6 +1352,9 @@ private fun CommunitiesScreen(
     te: Boolean,
     communities: List<CommunityEntity>,
     posts: List<CommunityPostEntity>,
+    marketplaceState: AndroidMarketplaceState,
+    onUpdateMarketplace: ((AndroidMarketplaceState) -> AndroidMarketplaceState) -> Unit,
+    onBookTanker: () -> Unit,
     onToggleJoin: (CommunityEntity) -> Unit,
     onCreatePost: (CommunityPostEntity) -> Unit,
     onFlagPost: (CommunityPostEntity) -> Unit
@@ -1399,6 +1500,23 @@ private fun CommunitiesScreen(
                     }
                 }
             }
+        }
+        item {
+            SocietyWatchmanSection(
+                te = te,
+                sump = marketplaceState.sump,
+                ledger = marketplaceState.ledger,
+                onChangeSump = { next -> onUpdateMarketplace { prev -> prev.copy(sump = next) } },
+                onAddLedgerEntry = { entry ->
+                    onUpdateMarketplace { prev -> prev.copy(ledger = listOf(entry) + prev.ledger) }
+                },
+                onToggleBilled = { id ->
+                    onUpdateMarketplace { prev ->
+                        prev.copy(ledger = prev.ledger.map { if (it.id == id) it.copy(billed = !it.billed) else it })
+                    }
+                },
+                onBookTanker = onBookTanker
+            )
         }
         item { Spacer(Modifier.height(112.dp)) }
     }
@@ -1693,6 +1811,8 @@ private fun MoreScreen(
                     Column(Modifier.weight(1f)) {
                         Text(s.businessName, fontWeight = FontWeight.Bold)
                         Text("${s.operatingHours} · ★ ${s.ratingAvg}", style = MaterialTheme.typography.bodySmall)
+                        Spacer(Modifier.height(4.dp))
+                        QualityTdsBadgeRow(supplierQualityFor(s.id, s.waterTypesCsv), te)
                     }
                     OutlinedButton(onClick = { onToggleSupplierOnline(s) }) {
                         Text(if (s.isOnline) "Online" else "Offline")

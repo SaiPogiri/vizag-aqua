@@ -22,6 +22,8 @@ import `in`.vizagaqua.app.data.AwarenessDataset
 import `in`.vizagaqua.app.data.AwarenessLoader
 import `in`.vizagaqua.app.data.AwarenessProgress
 import `in`.vizagaqua.app.data.AwarenessProgressStore
+import `in`.vizagaqua.app.data.AndroidMarketplaceState
+import `in`.vizagaqua.app.data.MarketplaceStore
 import `in`.vizagaqua.app.data.PreferencesStore
 import `in`.vizagaqua.app.data.SeedLoader
 import `in`.vizagaqua.app.data.VIZAG_WEATHER_DEFAULT
@@ -64,6 +66,7 @@ class MainActivity : ComponentActivity() {
             var weatherLoading by remember { mutableStateOf(false) }
             var showSplash by remember { mutableStateOf(true) }
             var ready by remember { mutableStateOf(false) }
+            var marketplaceState by remember { mutableStateOf(MarketplaceStore.load(applicationContext)) }
             val scope = rememberCoroutineScope()
 
             LaunchedEffect(Unit) {
@@ -116,6 +119,14 @@ class MainActivity : ComponentActivity() {
                         weatherLocation = weatherLocation,
                         weatherState = weatherState,
                         weatherLoading = weatherLoading,
+                        marketplaceState = marketplaceState,
+                        onUpdateMarketplace = { updater ->
+                            val next = updater(marketplaceState)
+                            marketplaceState = next
+                            scope.launch(Dispatchers.IO) {
+                                MarketplaceStore.save(applicationContext, next)
+                            }
+                        },
                         onSelectWeatherLocation = { loc -> weatherLocation = loc },
                         onRefreshWeather = {
                             scope.launch {

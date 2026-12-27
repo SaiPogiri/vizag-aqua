@@ -81,6 +81,7 @@ app/src/main/
     ├── data/
     │   ├── Models.kt                    # Room entities, DAOs, VizagAquaDatabase
     │   ├── AwarenessModels.kt           # Awareness dataset loader & DataStore progress store
+    │   ├── MarketplaceStore.kt          # SharedPreferences + org.json store (plans, subs, OTP proof, sump, ledger, ward pulse)
     │   ├── WeatherService.kt            # Open-Meteo adapter, DataStore cache & water advisories
     │   ├── AquaBuddyEngine.kt           # Offline open-source EN/TE chatbot engine
     │   ├── PreferencesStore.kt          # DataStore Preferences (themeMode, language, largeText)
@@ -88,10 +89,11 @@ app/src/main/
     ├── work/
     │   └── LocalMaintenanceWorker.kt    # WorkManager deferred local checks
     └── ui/
-        ├── Theme.kt                     # Obsidian #050507, neutral glass borders/highlights, aurora & status tokens
-        ├── AnimatedSplashScreen.kt      # Animated logo + concentric ripple + title splash intro
+        ├── Theme.kt                     # Obsidian #050507, neutral glass tokens, root LocalContentColor dark-mode contrast fix
+        ├── AnimatedSplashScreen.kt      # Staged kinetic splash: Aqua -> V (AquaV) -> AquaVizag with ripple rings
         ├── AquaBuddyOverlay.kt          # Compact 46dp circular liquid-glass FAB & ModalBottomSheet chat
-        ├── VizagAquaScreens.kt          # AuroraAmbientBackground, FloatingLiquidDock, Bento Home, 112dp clearance
+        ├── MarketplaceComponents.kt     # Quality/TDS badge, WardPulse & GVMC card, Gate OTP dialog, Subscriptions, Watchman Mode
+        ├── VizagAquaScreens.kt          # AuroraAmbientBackground, FloatingLiquidDock, Bento Home, 4-mode Book, 112dp clearance
         ├── WeatherScreen.kt             # Neutral-glass CompactWeatherRow & full Weather/Rain/Alerts screen
         └── AwarenessScreens.kt          # Native Aqua Awareness screens & RWH calculator
 ```
@@ -100,4 +102,4 @@ app/src/main/
 
 - `vite.config.ts` sets `base: './'` so assets, JSON seeds, PWA icons, and `./vizag-aqua.apk` resolve correctly on both root domains and `/vizag-aqua/`.
 - Workbox precaches JS/CSS/HTML/SVG/JSON (`maximumFileSizeToCacheInBytes: 5 MiB`), caches OpenStreetMap tiles with `StaleWhileRevalidate`, and excludes `.apk` files from `navigateFallback` via `navigateFallbackDenylist: [/^\/api\//, /\.apk$/i]`.
-- Legal, dynamic pricing (*prices may vary on demand*), fulfillment policy, and `© 2026 Vizag Aqua. All rights reserved.` live in `docs/TERMS_AND_PRIVACY.md` and are surfaced via `TermsModal.tsx` (Web) and the `AlertDialog` in `MoreScreen` (Android).
+- Legal, dynamic pricing (*prices may vary on demand*), fulfillment policy, and `© 2026 AquaV. All rights reserved.` live in `docs/TERMS_AND_PRIVACY.md` and are surfaced via `TermsModal.tsx` (Web) and the `AlertDialog` in `MoreScreen` (Android).
